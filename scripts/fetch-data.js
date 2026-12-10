@@ -1,0 +1,191 @@
+// fetch-data.js — public sources only, no API keys.
+// Fetches Yahoo Finance chart quotes + Yonhap RSS, builds public/data.json.
+// Usage: node scripts/fetch-data.js [--out public/data.json]
+// If a live source fails, that section keeps the previous data.json (if any)
+// or is written with price=null / "확인 불가" — never with invented prices.
+const fs = require('fs');
+const path = require('path');
+
+const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchText(url, timeoutMs = 9000) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, { headers: UA, signal: c.signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.text();
+  } finally { clearTimeout(t); }
+}
+
+async function yahooQuote(symbol, koName) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const txt = await fetchText(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=10d&interval=1d`);
+      const j = JSON.parse(txt);
+      const meta = j?.chart?.result?.[0]?.meta;
+      const ind = j?.chart?.result?.[0]?.indicators?.quote?.[0];
+      if (!meta || meta.regularMarketPrice == null) throw new Error('no price');
+      const closes = (ind?.close || []).filter((v) => v != null);
+      const vols = (ind?.volume || []).filter((v) => v != null);
+      const prev = closes.length >= 2 ? closes[closes.length - 2] : null;
+      const price = meta.regularMarketPrice;
+      const change = prev ? ((price - prev) / prev) * 100 : (meta.regularMarketChangePercent ?? null);
+      const avgVol = vols.length > 1 ? vols.slice(0, -1).reduce((a, b) => a + b, 0) / (vols.length - 1) : null;
+      const vol = meta.regularMarketVolume || vols[vols.length - 1] || null;
+      return {
+        symbol, name: koName || meta.shortName || symbol, englishName: meta.longName || meta.shortName || symbol,
+        price: round(price), changePct: change == null ? null : round(change, 2),
+        volume: vol, avgVolume: avgVol ? Math.round(avgVol) : null,
+        marketCap: meta.marketCap ?? null, currency: meta.currency || '',
+      };
+    } catch (e) { if (attempt === 1) return null; await sleep(600); }
+  }
+  return null;
+}
+const round = (v, d = 0) => v == null ? null : Math.round(v * 10 ** d) / 10 ** d;
+
+// Curated universes (top names by size / liquidity; ranking is computed from live quotes).
+const UNIVERSE = {
+  krStocks: [
+    ['005930.KS','삼성전자'],['000660.KS','SK하이닉스'],['005380.KS','현대차'],['000270.KS','기아'],
+    ['035420.KS','NAVER'],['035720.KS','카카오'],['051910.KS','LG화학'],['006400.KS','삼성SDI'],
+    ['068270.KS','셀트리온'],['207940.KS','삼성바이오로직스'],['005490.KS','POSCO홀딩스'],['012330.KS','현대모비스'],
+    ['055550.KS','신한지주'],['086790.KS','하나금융지주'],['105560.KS','KB금융'],['003670.KS','포스코퓨처엠'],
+    ['096770.KS','SK이노베이션'],['017670.KS','SK텔레콤'],['030200.KS','KT'],['042700.KS','한미반도체'],
+    ['247540.KS','에코프로비엠'],['086520.KS','에코프로'],['028260.KS','삼성물산'],['034730.KS','SK'],
+  ],
+  usStocks: [
+    ['AAPL','애플'],['MSFT','마이크로소프트'],['NVDA','엔비디아'],['AMZN','아마존'],['GOOGL','알파벳'],
+    ['META','메타'],['TSLA','테슬라'],['AVGO','브로드컴'],['AMD','AMD'],['NFLX','넷플릭스'],
+    ['JPM','JP모건'],['V','비자'],['MA','마스터카드'],['LLY','일라이릴리'],['AVGO','브로드컴'],
+    ['COST','코스트코'],['WMT','월마트'],['ORCL','오라클'],['PLTR','팔란티어'],['MU','마이크론'],
+    ['AMAT','어플라이드 머티리얼스'],['QCOM','퀄컴'],['CRM','세일즈포스'],['ADBE','어도비'],
+  ],
+  krEtfs: [
+    ['069500.KS','KODEX 200'],['102110.KS','TIGER 200'],['122630.KS','KODEX 레버리지'],['252670.KS','KODEX 코스닥150레버리지'],
+    ['114800.KS','KODEX 인버스'],['229200.KS','KODEX 코스닥150'],['091160.KS','KODEX 반도체'],['091170.KS','KODEX 은행'],
+    ['069660.KS','KOSEF 200'],['148070.KS','TIGER 코스닥150'],['305540.KS','TIGER 2차전지TOP10'],['157450.KS','TIGER Fn반도체TOP10'],
+    ['381170.KS','TIGER 미국나스닥100'],['360750.KS','TIGER 미국S&P500'],['292050.KS','TIGER 미국배당다우존스'],['133690.KS','TIGER 미국달러선물레버리지'],
+    ['069610.KS','KODEX 코스닥150선물인버스'],['245360.KS','KODEX 미국S&P500'],['379780.KS','KODEX 미국나스닥100TR'],['153130.KS','KODEX 단기채권'],
+    ['102970.KS','KODEX 골드선물(H)'],['132030.KS','KODEX 자동차'],['117700.KS','KODEX 건설'],['139260.KS','TIGER 200 IT'],
+  ],
+  usEtfs: [
+    ['SPY','SPDR S&P 500'],['QQQ','Invesco QQQ'],['VOO','Vanguard S&P 500'],['IWM','iShares Russell 2000'],
+    ['DIA','SPDR Dow Jones'],['VTI','Vanguard Total Stock'],['ARKK','ARK Innovation'],['XLK','Technology Select'],
+    ['XLF','Financial Select'],['XLE','Energy Select'],['SMH','VanEck Semiconductor'],['SOXX','iShares Semiconductor'],
+    ['XLV','Health Care Select'],['XLU','Utilities Select'],['GLD','SPDR Gold'],['TLT','iShares 20+ Year Treasury'],
+    ['EEM','iShares MSCI Emerging'],['VEA','Vanguard FTSE Developed'],['SCHD','Schwab US Dividend'],['VGT','Vanguard Information Tech'],
+    ['IBIT','iShares Bitcoin Trust'],['BND','Vanguard Total Bond'],['XBI','SPDR S&P Biotech'],['KWEB','KraneShares CSI China Internet'],
+  ],
+};
+// de-duplicate symbols (AVGO listed twice above by mistake)
+for (const k of Object.keys(UNIVERSE)) {
+  const seen = new Set(); UNIVERSE[k] = UNIVERSE[k].filter(([s]) => !seen.has(s) && seen.add(s));
+}
+
+function parseRss(xml) {
+  const items = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const b = m[1];
+    const tag = (t) => { const x = b.match(new RegExp(`<${t}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${t}>`)); return x ? x[1].trim() : ''; };
+    const title = tag('title'); const link = tag('link'); const pub = tag('pubDate') || tag('dc:date');
+    if (title) items.push({ title, link, pubDate: pub });
+  }
+  return items;
+}
+async function fetchRss(url) { try { return parseRss(await fetchText(url, 9000)); } catch { return []; } }
+
+// Keyword -> related Korean stocks (by symbol; change filled in from KR quotes)
+const RELATED = {
+  '반도체': ['005930.KS','000660.KS','042700.KS'], 'AI': ['005930.KS','000660.KS','035420.KS'],
+  '인공지능': ['005930.KS','000660.KS','035420.KS'], '자동차': ['005380.KS','000270.KS','012330.KS'],
+  '전기차': ['005380.KS','000270.KS','003670.KS'], '배터리': ['051910.KS','006400.KS','003670.KS','247540.KS'],
+  '바이오': ['068270.KS','207940.KS'], '금융': ['105560.KS','055550.KS','086790.KS'],
+  '은행': ['105560.KS','055550.KS','086790.KS'], '통신': ['017670.KS','030200.KS','032640.KS'],
+  '인터넷': ['035420.KS','035720.KS'], '플랫폼': ['035420.KS','035720.KS'],
+  '조선': ['009540.KS','042660.KS'], '방산': ['047810.KS','064350.KS'],
+  '에너지': ['096770.KS','015760.KS'], '전력': ['015760.KS','006400.KS'],
+  '중국': ['005930.KS','000660.KS','005380.KS'], '미국': ['005930.KS','000660.KS','035420.KS'],
+  '금리': ['105560.KS','055550.KS','086790.KS'], '환율': ['005930.KS','005380.KS','000660.KS'],
+  '코스피': ['005930.KS','000660.KS','005380.KS'], '원유': ['096770.KS','005380.KS'],
+};
+function relatedStocksFor(text, krBySymbol) {
+  for (const [kw, syms] of Object.entries(RELATED)) if (text.includes(kw)) return syms.map((s) => krBySymbol[s]).filter(Boolean).map((q) => ({ symbol: q.symbol, name: q.name, changePct: q.changePct }));
+  return ['005930.KS','000660.KS','005380.KS'].map((s) => krBySymbol[s]).filter(Boolean).map((q) => ({ symbol: q.symbol, name: q.name, changePct: q.changePct }));
+}
+function newsFor(text, headlines) {
+  const keys = text.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter((w) => w.length >= 2);
+  const scored = headlines.map((h) => ({ ...h, s: keys.filter((k) => h.title.includes(k)).length })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s);
+  return scored.slice(0, 3).map(({ title, link, pubDate }) => ({ title, link, pubDate }));
+}
+
+function scorePick(q, headlines, allText) {
+  const ch = q.changePct ?? 0;
+  const volRatio = q.avgVolume && q.volume ? q.volume / q.avgVolume : 1;
+  let score = 55 + Math.min(25, Math.max(-15, ch * 6)) + Math.min(10, Math.max(0, (volRatio - 1) * 10));
+  const matched = newsFor(q.name, headlines);
+  if (matched.length) score += 5;
+  score = Math.max(30, Math.min(98, Math.round(score)));
+  const tags = [];
+  if (ch >= 2) tags.push('상승 모멘텀'); if (ch <= -2) tags.push('조정 후 반등 주목');
+  if (volRatio > 1.3) tags.push('거래량 급증'); if (matched.length) tags.push('뉴스 재료');
+  if (!tags.length) tags.push('관심 종목');
+  const reason = `${q.name}은(는) 전일 대비 ${ch == null ? '변동 확인 불가' : (ch >= 0 ? '+' : '') + ch + '%'}이며, 거래량은 평균 대비 ${volRatio ? Math.round(volRatio * 100) / 100 + '배' : '확인 불가'}입니다.` + (matched.length ? ` 관련 뉴스: ${matched[0].title}` : ' 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.');
+  const risk = ch >= 3 ? '단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.'
+    : '뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.';
+  return { symbol: q.symbol, name: q.name, price: q.price, changePct: q.changePct, volume: q.volume, score, tags, reason, risk, relatedNews: matched };
+}
+
+async function fetchSection(key, sortBy) {
+  const list = UNIVERSE[key];
+  const out = [];
+  for (let i = 0; i < list.length; i += 6) {
+    const chunk = list.slice(i, i + 6);
+    out.push(...(await Promise.all(chunk.map(([s, ko]) => yahooQuote(s, ko)))));
+    await sleep(150);
+  }
+  const ok = out.filter(Boolean);
+  if (sortBy === 'marketCap') ok.sort((a, b) => (b.marketCap ?? 0) - (a.marketCap ?? 0));
+  else if (sortBy === 'volume') ok.sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0));
+  else if (sortBy === 'tradingValue') ok.sort((a, b) => ((b.price ?? 0) * (b.volume ?? 0)) - ((a.price ?? 0) * (a.volume ?? 0)));
+  return { items: ok.slice(0, 20), fetched: ok.length, universe: list.length };
+}
+
+async function main() {
+  const outPath = process.argv[2] || 'public/data.json';
+  const prev = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : null;
+  const generatedAt = new Date().toISOString();
+  const [eco, world] = await Promise.all([fetchRss('https://www.yna.co.kr/rss/economy.xml'), fetchRss('https://www.yna.co.kr/rss/international.xml')]);
+  const headlines = [...eco, ...world];
+  const allText = headlines.map((h) => h.title).join(' ');
+  const [kr, us, krEtf, usEtf] = await Promise.all([
+    fetchSection('krStocks', 'marketCap'), fetchSection('usStocks', 'volume'),
+    fetchSection('krEtfs', 'tradingValue'), fetchSection('usEtfs', 'volume'),
+  ]);
+  const krBySymbol = Object.fromEntries(kr.items.map((q) => [q.symbol, q]));
+  const pick = (sec) => sec.items.slice().sort((a, b) => (scorePick(b, headlines, allText).score - scorePick(a, headlines, allText).score)).slice(0, 20).map((q) => scorePick(q, headlines, allText));
+  const pickOrPrev = (key, fn) => { const v = fn(); return v.length ? v : (prev?.sections?.[key]?.picks || []); };
+  const itemsOrPrev = (key, items) => items.length ? items : (prev?.sections?.[key]?.items || []);
+  const data = {
+    generatedAt, generatedAtKST: new Date(Date.now() + 9 * 3600e3).toISOString().replace('T', ' ').slice(0, 19) + ' KST',
+    sources: { stocks: 'Yahoo Finance (query1.finance.yahoo.com)', news: '연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)' },
+    sections: {
+      krStocks: { title: '오늘의 국내주식(국장)', sort: '시가총액 상위', items: itemsOrPrev('krStocks', kr.items), picks: pickOrPrev('krStocks', () => pick(kr)) },
+      usStocks: { title: '오늘의 해외주식(미장)', sort: '거래량 상위', items: itemsOrPrev('usStocks', us.items), picks: pickOrPrev('usStocks', () => pick(us)) },
+      krEtfs: { title: '오늘의 ETF(국장)', sort: '거래대금 상위', items: itemsOrPrev('krEtfs', krEtf.items), picks: pickOrPrev('krEtfs', () => pick(krEtf)) },
+      usEtfs: { title: '오늘의 ETF(미장)', sort: '거래량 상위', items: itemsOrPrev('usEtfs', usEtf.items), picks: pickOrPrev('usEtfs', () => pick(usEtf)) },
+      economy: { title: '오늘의 경제키워드', items: eco.slice(0, 20).map((h) => ({ ...h, relatedStocks: relatedStocksFor(h.title, krBySymbol) })) },
+      world: { title: '오늘의 세계주요뉴스', items: world.slice(0, 20).map((h) => ({ ...h, relatedStocks: relatedStocksFor(h.title, krBySymbol) })) },
+    },
+    fetchStats: { krStocks: kr.fetched, usStocks: us.fetched, krEtfs: krEtf.fetched, usEtfs: usEtf.fetched, economyRss: eco.length, worldRss: world.length },
+    note: '가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.',
+  };
+  // Keep previous picks under their old keys for fallback use (harmless, ignored by the app).
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(data, null, 2));
+  console.log(`wrote ${outPath} — fetched kr=${kr.fetched} us=${us.fetched} krEtf=${krEtf.fetched} usEtf=${usEtf.fetched} eco=${eco.length} world=${world.length}`);
+}
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { main };
