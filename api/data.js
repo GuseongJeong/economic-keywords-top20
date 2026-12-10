@@ -1,0 +1,74 @@
+// api/data.js — Vercel Serverless Function (Node, no deps).
+// GET /api/data -> fresh JSON from Yahoo Finance + Yonhap RSS.
+// No API keys. On live-source failure it returns { error, fallback:true }
+// and the frontend falls back to public/data.json (daily GitHub Action snapshot).
+const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function fetchText(url, ms = 8000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { headers: UA, signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.text(); }
+  finally { clearTimeout(t); }
+}
+async function quote(symbol, ko) {
+  for (let a = 0; a < 2; a++) {
+    try {
+      const j = JSON.parse(await fetchText(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=10d&interval=1d`));
+      const m = j?.chart?.result?.[0]?.meta, ind = j?.chart?.result?.[0]?.indicators?.quote?.[0];
+      if (!m || m.regularMarketPrice == null) throw new Error('no price');
+      const closes = (ind?.close || []).filter((v) => v != null), vols = (ind?.volume || []).filter((v) => v != null);
+      const prev = closes.length >= 2 ? closes[closes.length - 2] : null;
+      const price = m.regularMarketPrice;
+      return { symbol, name: ko, price: Math.round(price), changePct: prev ? Math.round(((price - prev) / prev) * 10000) / 100 : (m.regularMarketChangePercent ?? null), volume: m.regularMarketVolume || vols[vols.length - 1] || null, avgVolume: vols.length > 1 ? Math.round(vols.slice(0, -1).reduce((x, y) => x + y, 0) / (vols.length - 1)) : null, currency: m.currency || '' };
+    } catch { await sleep(500); }
+  }
+  return null;
+}
+const U = {
+  krStocks: [['005930.KS','삼성전자'],['000660.KS','SK하이닉스'],['005380.KS','현대차'],['000270.KS','기아'],['035420.KS','NAVER'],['035720.KS','카카오'],['051910.KS','LG화학'],['006400.KS','삼성SDI'],['068270.KS','셀트리온'],['207940.KS','삼성바이오로직스'],['005490.KS','POSCO홀딩스'],['012330.KS','현대모비스'],['055550.KS','신한지주'],['086790.KS','하나금융지주'],['105560.KS','KB금융'],['003670.KS','포스코퓨처엠'],['096770.KS','SK이노베이션'],['017670.KS','SK텔레콤'],['030200.KS','KT'],['042700.KS','한미반도체'],['247540.KS','에코프로비엠'],['086520.KS','에코프로'],['028260.KS','삼성물산'],['034730.KS','SK']],
+  usStocks: [['AAPL','애플'],['MSFT','마이크로소프트'],['NVDA','엔비디아'],['AMZN','아마존'],['GOOGL','알파벳'],['META','메타'],['TSLA','테슬라'],['AVGO','브로드컴'],['AMD','AMD'],['NFLX','넷플릭스'],['JPM','JP모건'],['V','비자'],['MA','마스터카드'],['LLY','일라이릴리'],['COST','코스트코'],['WMT','월마트'],['ORCL','오라클'],['PLTR','팔란티어'],['MU','마이크론'],['AMAT','어플라이드 머티리얼스'],['QCOM','퀄컴'],['CRM','세일즈포스'],['ADBE','어도비']],
+  krEtfs: [['069500.KS','KODEX 200'],['102110.KS','TIGER 200'],['122630.KS','KODEX 레버리지'],['252670.KS','KODEX 코스닥150레버리지'],['114800.KS','KODEX 인버스'],['229200.KS','KODEX 코스닥150'],['091160.KS','KODEX 반도체'],['091170.KS','KODEX 은행'],['069660.KS','KOSEF 200'],['148070.KS','TIGER 코스닥150'],['305540.KS','TIGER 2차전지TOP10'],['157450.KS','TIGER Fn반도체TOP10'],['381170.KS','TIGER 미국나스닥100'],['360750.KS','TIGER 미국S&P500'],['292050.KS','TIGER 미국배당다우존스'],['133690.KS','TIGER 미국달러선물레버리지'],['069610.KS','KODEX 코스닥150선물인버스'],['245360.KS','KODEX 미국S&P500'],['379780.KS','KODEX 미국나스닥100TR'],['153130.KS','KODEX 단기채권'],['102970.KS','KODEX 골드선물(H)'],['132030.KS','KODEX 자동차'],['117700.KS','KODEX 건설'],['139260.KS','TIGER 200 IT']],
+  usEtfs: [['SPY','SPDR S&P 500'],['QQQ','Invesco QQQ'],['VOO','Vanguard S&P 500'],['IWM','iShares Russell 2000'],['DIA','SPDR Dow Jones'],['VTI','Vanguard Total Stock'],['ARKK','ARK Innovation'],['XLK','Technology Select'],['XLF','Financial Select'],['XLE','Energy Select'],['SMH','VanEck Semiconductor'],['SOXX','iShares Semiconductor'],['XLV','Health Care Select'],['XLU','Utilities Select'],['GLD','SPDR Gold'],['TLT','iShares 20+ Year Treasury'],['EEM','iShares MSCI Emerging'],['VEA','Vanguard FTSE Developed'],['SCHD','Schwab US Dividend'],['VGT','Vanguard Information Tech'],['IBIT','iShares Bitcoin Trust'],['BND','Vanguard Total Bond'],['XBI','SPDR S&P Biotech'],['KWEB','KraneShares CSI China Internet']],
+};
+function rss(xml) { const out=[]; for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) { const b=m[1]; const t=(x)=>{const y=b.match(new RegExp(`<${x}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${x}>`)); return y?y[1].trim():'';}; if(t('title')) out.push({title:t('title'),link:t('link'),pubDate:t('pubDate')}); } return out; }
+async function section(key, sortBy) {
+  const out=[]; for (let i=0;i<U[key].length;i+=6){ out.push(...await Promise.all(U[key].slice(i,i+6).map(([s,ko])=>quote(s,ko)))); await sleep(120); }
+  const ok=out.filter(Boolean);
+  if (sortBy==='volume') ok.sort((a,b)=>(b.volume??0)-(a.volume??0));
+  if (sortBy==='tradingValue') ok.sort((a,b)=>((b.price??0)*(b.volume??0))-((a.price??0)*(a.volume??0)));
+  return ok.slice(0,20);
+}
+function pick(q, headlines) {
+  const ch=q.changePct??0, vr=q.avgVolume&&q.volume?q.volume/q.avgVolume:1;
+  let score=Math.max(30,Math.min(98,Math.round(55+Math.min(25,Math.max(-15,ch*6))+Math.min(10,Math.max(0,(vr-1)*10)))));
+  const news=headlines.filter(h=>h.title.includes(q.name)).slice(0,3); if(news.length) score=Math.min(98,score+5);
+  const tags=[]; if(ch>=2)tags.push('상승 모멘텀'); if(vr>1.3)tags.push('거래량 급증'); if(news.length)tags.push('뉴스 재료'); if(!tags.length)tags.push('관심 종목');
+  return {symbol:q.symbol,name:q.name,price:q.price,changePct:q.changePct,volume:q.volume,score,tags,
+    reason:`${q.name}은(는) 전일 대비 ${ch>=0?'+':''}${ch}%이며, 거래량은 평균 대비 ${vr?Math.round(vr*100)/100+'배':'확인 불가'}입니다.`+(news.length?` 관련 뉴스: ${news[0].title}`:''),
+    risk:'뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.', relatedNews:news};
+}
+module.exports = async (req, res) => {
+  try {
+    const [eco, world] = await Promise.all([
+      fetchText('https://www.yna.co.kr/rss/economy.xml').then(rss).catch(()=>[]),
+      fetchText('https://www.yna.co.kr/rss/international.xml').then(rss).catch(()=>[]),
+    ]);
+    const headlines=[...eco,...world];
+    const [kr,us,krE,usE] = await Promise.all([section('krStocks'),section('usStocks','volume'),section('krEtfs','tradingValue'),section('usEtfs','volume')]);
+    if (!kr.length && !us.length) return res.status(502).json({error:'live sources unavailable', fallback:true});
+    const krBy=Object.fromEntries(kr.map(q=>[q.symbol,q]));
+    const rel=(t)=>{const m={'반도체':['005930.KS','000660.KS','042700.KS'],'자동차':['005380.KS','000270.KS','012330.KS'],'배터리':['051910.KS','006400.KS','003670.KS'],'바이오':['068270.KS','207940.KS'],'금융':['105560.KS','055550.KS','086790.KS'],'인터넷':['035420.KS','035720.KS']}; for(const[k,v]of Object.entries(m)) if(t.includes(k)) return v.map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct})); return ['005930.KS','000660.KS','005380.KS'].map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct}));};
+    const data={generatedAt:new Date().toISOString(), generatedAtKST:new Date(Date.now()+9*3600e3).toISOString().replace('T',' ').slice(0,19)+' KST',
+      sources:{stocks:'Yahoo Finance (query1.finance.yahoo.com)', news:'연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)'},
+      sections:{
+        krStocks:{title:'오늘의 국내주식(국장)',sort:'시가총액 상위(유니버스 순)',items:kr,picks:kr.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
+        usStocks:{title:'오늘의 해외주식(미장)',sort:'거래량 상위',items:us,picks:us.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
+        krEtfs:{title:'오늘의 ETF(국장)',sort:'거래대금 상위',items:krE,picks:krE.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
+        usEtfs:{title:'오늘의 ETF(미장)',sort:'거래량 상위',items:usE,picks:usE.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
+        economy:{title:'오늘의 경제키워드',items:eco.slice(0,20).map(h=>({...h,relatedStocks:rel(h.title)}))},
+        world:{title:'오늘의 세계주요뉴스',items:world.slice(0,20).map(h=>({...h,relatedStocks:rel(h.title)}))},
+      },
+      note:'가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.'};
+    res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');
+    res.status(200).json(data);
+  } catch(e){ res.status(502).json({error:String(e), fallback:true}); }
+};
