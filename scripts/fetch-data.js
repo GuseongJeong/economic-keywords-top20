@@ -38,7 +38,8 @@ async function yahooQuote(symbol, koName) {
         symbol, name: koName || meta.shortName || symbol, englishName: meta.longName || meta.shortName || symbol,
         price: round(price), changePct: change == null ? null : round(change, 2),
         volume: vol, avgVolume: avgVol ? Math.round(avgVol) : null,
-        marketCap: meta.marketCap ?? null, currency: meta.currency || '',
+        marketCap: meta.marketCap ?? null, tradingValue: (price != null && vol != null) ? Math.round(price * vol) : null,
+        currency: meta.currency || '',
       };
     } catch (e) { if (attempt === 1) return null; await sleep(600); }
   }
@@ -170,9 +171,10 @@ async function main() {
   const itemsOrPrev = (key, items) => items.length ? items : (prev?.sections?.[key]?.items || []);
   const data = {
     generatedAt, generatedAtKST: new Date(Date.now() + 9 * 3600e3).toISOString().replace('T', ' ').slice(0, 19) + ' KST',
+    picksSource: 'rule', // 'gemini' once analyze-picks.js replaces picks with AI-written ones
     sources: { stocks: 'Yahoo Finance (query1.finance.yahoo.com)', news: '연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)' },
     sections: {
-      krStocks: { title: '오늘의 국내주식(국장)', sort: '시가총액 상위', items: itemsOrPrev('krStocks', kr.items), picks: pickOrPrev('krStocks', () => pick(kr)) },
+      krStocks: { title: '오늘의 국내주식(국장)', sort: '시가총액 상위(대형주 유니버스 순)', orderingNote: 'Yahoo 차트 응답에는 시가총액이 없어, 대형주 유니버스 안에서 시총이 확인되는 종목 순으로 정렬하고 나머지는 유니버스 순서를 유지합니다.', items: itemsOrPrev('krStocks', kr.items), picks: pickOrPrev('krStocks', () => pick(kr)) },
       usStocks: { title: '오늘의 해외주식(미장)', sort: '거래량 상위', items: itemsOrPrev('usStocks', us.items), picks: pickOrPrev('usStocks', () => pick(us)) },
       krEtfs: { title: '오늘의 ETF(국장)', sort: '거래대금 상위', items: itemsOrPrev('krEtfs', krEtf.items), picks: pickOrPrev('krEtfs', () => pick(krEtf)) },
       usEtfs: { title: '오늘의 ETF(미장)', sort: '거래량 상위', items: itemsOrPrev('usEtfs', usEtf.items), picks: pickOrPrev('usEtfs', () => pick(usEtf)) },
@@ -186,6 +188,20 @@ async function main() {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(data, null, 2));
   console.log(`wrote ${outPath} — fetched kr=${kr.fetched} us=${us.fetched} krEtf=${krEtf.fetched} usEtf=${usEtf.fetched} eco=${eco.length} world=${world.length}`);
+  // AI picks (optional): if GEMINI_API_KEY is set, replace rule-based picks
+  // with Gemini-written ones in the same shape. analyze-picks.js exits 0
+  // and leaves the file untouched on any failure / missing key, so the
+  // daily refresh never fails because of AI.
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const { spawnSync } = require('child_process');
+      const r = spawnSync(process.execPath, [path.join(__dirname, 'analyze-picks.js'), outPath], { encoding: 'utf8', timeout: 180000, env: process.env });
+      if (r.stdout) console.log(r.stdout.trim());
+      if (r.stderr) console.log('analyze-picks stderr:', r.stderr.slice(0, 500));
+    } catch (e) { console.log('analyze-picks skipped:', String(e).slice(0, 200)); }
+  } else {
+    console.log('analyze-picks skipped: no GEMINI_API_KEY (rule-based picks kept)');
+  }
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
 module.exports = { main };
