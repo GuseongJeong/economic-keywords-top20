@@ -18,7 +18,7 @@ async function quote(symbol, ko) {
       const closes = (ind?.close || []).filter((v) => v != null), vols = (ind?.volume || []).filter((v) => v != null);
       const prev = closes.length >= 2 ? closes[closes.length - 2] : null;
       const price = m.regularMarketPrice;
-      return { symbol, name: ko, price: Math.round(price), changePct: prev ? Math.round(((price - prev) / prev) * 10000) / 100 : (m.regularMarketChangePercent ?? null), volume: m.regularMarketVolume || vols[vols.length - 1] || null, avgVolume: vols.length > 1 ? Math.round(vols.slice(0, -1).reduce((x, y) => x + y, 0) / (vols.length - 1)) : null, currency: m.currency || '' };
+      return { symbol, name: ko, price: Math.round(price), changePct: prev ? Math.round(((price - prev) / prev) * 10000) / 100 : (m.regularMarketChangePercent ?? null), volume: m.regularMarketVolume || vols[vols.length - 1] || null, avgVolume: vols.length > 1 ? Math.round(vols.slice(0, -1).reduce((x, y) => x + y, 0) / (vols.length - 1)) : null, marketCap: m.marketCap ?? null, tradingValue: (price != null && (m.regularMarketVolume || vols[vols.length - 1])) ? Math.round(price * (m.regularMarketVolume || vols[vols.length - 1])) : null, currency: m.currency || '' };
     } catch { await sleep(500); }
   }
   return null;
@@ -58,9 +58,10 @@ module.exports = async (req, res) => {
     const krBy=Object.fromEntries(kr.map(q=>[q.symbol,q]));
     const rel=(t)=>{const m={'반도체':['005930.KS','000660.KS','042700.KS'],'자동차':['005380.KS','000270.KS','012330.KS'],'배터리':['051910.KS','006400.KS','003670.KS'],'바이오':['068270.KS','207940.KS'],'금융':['105560.KS','055550.KS','086790.KS'],'인터넷':['035420.KS','035720.KS']}; for(const[k,v]of Object.entries(m)) if(t.includes(k)) return v.map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct})); return ['005930.KS','000660.KS','005380.KS'].map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct}));};
     const data={generatedAt:new Date().toISOString(), generatedAtKST:new Date(Date.now()+9*3600e3).toISOString().replace('T',' ').slice(0,19)+' KST',
+      picksSource:'rule',
       sources:{stocks:'Yahoo Finance (query1.finance.yahoo.com)', news:'연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)'},
       sections:{
-        krStocks:{title:'오늘의 국내주식(국장)',sort:'시가총액 상위(유니버스 순)',items:kr,picks:kr.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
+        krStocks:{title:'오늘의 국내주식(국장)',sort:'시가총액 상위(대형주 유니버스 순)',orderingNote:'Yahoo 차트 응답에는 시가총액이 없어, 대형주 유니버스 안에서 시총이 확인되는 종목 순으로 정렬하고 나머지는 유니버스 순서를 유지합니다.',items:kr,picks:kr.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
         usStocks:{title:'오늘의 해외주식(미장)',sort:'거래량 상위',items:us,picks:us.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
         krEtfs:{title:'오늘의 ETF(국장)',sort:'거래대금 상위',items:krE,picks:krE.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
         usEtfs:{title:'오늘의 ETF(미장)',sort:'거래량 상위',items:usE,picks:usE.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
@@ -68,6 +69,18 @@ module.exports = async (req, res) => {
         world:{title:'오늘의 세계주요뉴스',items:world.slice(0,20).map(h=>({...h,relatedStocks:rel(h.title)}))},
       },
       note:'가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.'};
+    // Optional AI picks: one batched Gemini call for all 4 sections.
+    // Any failure / timeout / missing key keeps the rule-based picks above.
+    if (process.env.GEMINI_API_KEY) {
+      try {
+        const { analyzePicks } = require('../scripts/analyze-picks.js');
+        const deadline = Promise.race([
+          analyzePicks(data, process.env.GEMINI_API_KEY, { batchAll: true, timeoutMs: 8000 }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('gemini timeout')), 9000)),
+        ]);
+        await deadline;
+      } catch (e) { /* keep rule-based picks */ }
+    }
     res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');
     res.status(200).json(data);
   } catch(e){ res.status(502).json({error:String(e), fallback:true}); }
