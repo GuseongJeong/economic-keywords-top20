@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: '20'
       - name: Fetch live data
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: node scripts/fetch-data.js public/data.json
       - name: Commit updated data
         run: |
@@ -26,3 +29,4 @@ jobs:
           git add public/data.json
           git diff --cached --quiet || git commit -m "chore: daily data refresh $(date -u +%Y-%m-%d)"
           git push
+
