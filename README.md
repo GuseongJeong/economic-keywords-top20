@@ -1,5 +1,11 @@
 # 오늘의 경제 키워드 TOP 20 — Vercel 배포 패키지
 
+> **v2 (2026-12-11) — 최종 Muse 버전과 최대한 가깝게 업그레이드**
+> - 화면: 날짜 헤더, 3열×2행 탭, 섹션별 기준 문구, 종목마다 시총·거래대금 표시, 네이버 증권 / Yahoo Finance 원문 링크 버튼, 하단 ‘이 페이지, 이렇게 만들었어요’ 접기 설명, 항상 보이는 주의 문구(최종 버전 문구 포함).
+> - ‘내일 주목’: **Gemini AI 분석이 가능**해졌습니다. `GEMINI_API_KEY`가 있으면 Gemini가 점수·태그·이유(40자 이내)·리스크·관련 뉴스를 써줍니다. 키가 없거나 API가 실패하면 기존 규칙 기반 신호로 돌아가 목록이 비지 않습니다. 화면에는 ‘AI 분석’ / ‘규칙 신호’ 배지가 표시됩니다.
+> - 경제 키워드·세계 뉴스: AI가 있으면 제목 한 문장 요약을 함께 보여줍니다.
+> - 데이터 모양은 v1과 같습니다. 새로 생긴 필드는 `picksSource` (`gemini`|`rule`), picks의 `ai: true`, 뉴스 항목의 `summary`, 종목의 `tradingValue`뿐입니다.
+
 한국어 웹앱입니다. Muse에서 만든 ‘오늘의 경제 키워드 TOP 20’ 페이지를 **독립 실행형**으로 다시 만든 것입니다. GitHub에 올리고 Vercel에 연결하면 누구나 공개 링크로 열 수 있습니다.
 
 ## 이 페이지에 있는 것
@@ -24,7 +30,8 @@
 |---|---|
 | `index.html` | 화면 전체 (탭, 토글, 펼치기, 관련주, 주의 문구). 빌드 과정이 없습니다. |
 | `public/data.json` | 2026-12-11 06:57 KST에 실제로 가져온 스냅샷 (Yahoo + 연합뉴스). 매일 아침 GitHub Actions가 새로 만듭니다. |
-| `scripts/fetch-data.js` | 데이터를 가져오는 스크립트 (Node 18+, 의존성 없음). GitHub Actions가 매일 실행합니다. |
+| `scripts/analyze-picks.js` | **v2 새로 추가.** Gemini API로 ‘내일 주목’ 점수·태그·이유·리스크·관련 뉴스와 뉴스 한 문장 요약을 만듭니다. Node 18+, 의존성 없음. 키가 없거나 실패하면 종료 코드 0으로 끝나고 파일을 건드리지 않아 규칙 기반 신호가 유지됩니다. |
+| `scripts/fetch-data.js` | 데이터를 가져오는 스크립트 (Node 18+, 의존성 없음). GitHub Actions가 매일 실행합니다. 가져온 뒤 `GEMINI_API_KEY`가 있으면 `analyze-picks.js`를 실행합니다. |
 | `api/data.js` | Vercel 서버리스 함수 `GET /api/data` — 새로고침 버튼이 호출하는 실시간 데이터 API. 키가 필요 없습니다. |
 | `api/refresh.js` | Vercel Cron 대상. 서버리스에는 저장 공간이 없어 데이터를 직접 저장하지 않고, 외부 소스 연결 상태를 확인만 합니다. |
 | `vercel.json` | Vercel Cron: 매일 23:00 UTC (= 08:00 KST)에 `/api/refresh` 호출. |
@@ -57,31 +64,44 @@
 - 실행이 끝나면 `public/data.json`의 `generatedAtKST`가 새 시간으로 바뀌고, Vercel이 자동으로 재배포합니다.
 - Vercel Cron(`/api/refresh`)은 Hobby 요금제에서 하루 1회까지만 허용되므로, 위 GitHub Actions가 주 새로고침 수단입니다.
 
-## 환경 변수
+## 환경 변수 — Gemini AI 키 (선택, v2)
 
-**필수 환경 변수는 없습니다.** API 키·비밀값이 필요 없습니다.
+**키가 없어도 페이지는 돌아갑니다.** 키가 없을 때는 ‘내일 주목’이 규칙 기반 신호로 표시됩니다.
 
-- 선택 사항도 없습니다. Yahoo Finance와 연합뉴스 RSS는 공개 소스라 키 없이 호출합니다.
-- 나중에 유료 뉴스·주가 API를 쓰게 되면, 그때 Vercel **Settings → Environment Variables**에 키를 넣고 코드에서 읽도록 바꾸면 됩니다. 키를 코드나 GitHub에 직접 적지 마세요.
+키를 만드는 법 (본인이 직접, 채팅에 키를 적지 마세요):
+1. [Google AI Studio](https://aistudio.google.com)에 Google 계정으로 로그인합니다.
+2. **Get API key → Create API key**를 눌러 키를 만듭니다. 신용카드는 필요 없습니다.
+3. 키 페이지에서 **Restrict to Gemini API only**로 제한하는 것이 좋습니다.
+
+키를 저장하는 법 (코드에 절대 적지 마세요):
+- **GitHub Actions (매일 아침 분석용):** 저장소 → Settings → Secrets and variables → Actions → New repository secret → 이름 `GEMINI_API_KEY`, 값에 키를 넣습니다. 워크플로(`.github/workflows/refresh.yml`)는 이 비밀값을 `env: GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}`로만 읽습니다. 비밀이 없어도 워크플로는 규칙 신호로 정상 동작합니다. 모델을 바꾸려면 Actions Variables에 `GEMINI_MODEL`을 넣으면 됩니다.
+- **Vercel (새로고침 버튼 실시간 분석용):** Vercel 프로젝트 → Settings → Environment Variables → 이름 `GEMINI_API_KEY`, 값에 키를 넣고, Production에 적용한 뒤 Redeploy합니다. `/api/data`가 이 값을 읽습니다. 없으면 규칙 신호로 돌아갑니다.
+
+사용하는 모델: 기본 `gemini-2.5-flash` (무료 티어 Flash 모델). 모델이 퇴역하거나 404가 나면 `gemini-2.0-flash`, `gemini-2.0-flash-lite` 순으로 자동 전환합니다. `GEMINI_MODEL` 환경 변수로 다른 모델을 지정할 수 있습니다. Google은 무료 티어 모델·한도를 자주 바꾸므로, 한도는 AI Studio에서 확인하세요.
+
+무료 티어 한도 (참고, 프로젝트마다 다를 수 있음): Gemini 2.5 Flash 기준 분당 10건, 하루 500건 수준으로 안내된 적이 있습니다. 이 페이지는 매일 아침 섹션 4개 + 뉴스 요약 1건 = 5건, 새로고침 버튼은 1건(묶음 호출)을 쓰므로 무료 한도 안에 충분히 들어갑니다. 429(한도 초과)가 나면 규칙 신호로 돌아갑니다. 무료 티어의 프롬프트·응답은 Google 제품 개선에 쓰일 수 있다는 점도 알아두세요.
+
+**필수 환경 변수는 없습니다.** 그 외 API 키·비밀값이 필요 없습니다. Yahoo Finance와 연합뉴스 RSS는 공개 소스라 키 없이 호출합니다.
 
 ## 로컬 테스트
 
 ```bash
-node scripts/fetch-data.js public/data.json   # 실시간 데이터 다시 가져오기
+node scripts/fetch-data.js public/data.json   # 실시간 데이터 다시 가져오기 (키가 있으면 Gemini 분석까지)
+node scripts/analyze-picks.js public/data.json # Gemini 분석만 다시 실행 (키 없으면 종료 코드 0, 파일 변경 없음)
 npm test                                       # 6개 섹션 비어 있지 않은지 확인
 npx --yes serve -l 3000 .                      # http://localhost:3000 으로 열기
-node --check api/data.js && node --check api/refresh.js && node --check scripts/fetch-data.js
+node --check api/data.js && node --check api/refresh.js && node --check scripts/fetch-data.js && node --check scripts/analyze-picks.js
 ```
 
 2026-12-11 로컬 테스트 결과: `npm test` 통과, 6개 섹션 모두 20개씩 채워짐 (국내주식 1위 삼성전자 186,900원 +2.47%, `public/data.json` 기준).
 
-## Muse 버전과 비교한 한계
+## Muse 버전과 비교한 한계 (v2 이후)
 
-- **Muse 버전의 ‘내일 주목’ 분석은 AI가 뉴스·테마·실적을 문장으로 분석**했습니다. 이 배포판은 같은 근거를 **투명한 규칙(등락률·거래량·뉴스 매칭)으로 계산**합니다. 설명은 더 단순하지만, 왜 그 점수인지 재현할 수 있습니다.
-- **국내주식 순위는 시가총액 상위**가 목표이나, Yahoo 차트 API 응답에 시가총액 필드가 없어 **대형주 유니버스 순서**로 표시됩니다. 실제 시가총액 순서는 다를 수 있으니, 화면에는 ‘시가총액 상위(유니버스 순)’로 표기했습니다.
+- **‘내일 주목’ AI 분석:** v2부터 Gemini 키가 있으면 AI가 이유·리스크를 씁니다. 다만 Muse 버전의 AI와 모델·프롬프트가 달라 문장과 점수가 완전히 같지는 않습니다. 키가 없으면 규칙 기반 신호가 나옵니다.
+- **국내주식 순위는 시가총액 상위**가 목표이나, Yahoo 차트 API 응답에는 시가총액이 실제로 들어 있지 않습니다 (`marketCap: null`). 그래서 대형주 유니버스 순서를 유지하고, 화면과 데이터에 ‘시가총액 상위(대형주 유니버스 순)’으로 표기합니다. 시총·거래대금은 확인되는 값만 표시하고, 없으면 ‘확인 불가’로 표시합니다. 가격은 지어내지 않습니다.
 - **Yahoo Finance는 공식 API가 아니라 공개 차트 엔드포인트**를 씁니다. 요청이 많으면 일시적으로 429(너무 많은 요청)가 날 수 있습니다. 그때는 `public/data.json` 스냅샷이 표시되고, 목록이 비지는 않습니다. 가격은 ‘확인 불가’로 표시되며, 지어낸 가격을 넣지 않습니다.
-- **Vercel Cron만으로는 데이터를 저장할 수 없습니다.** 그래서 매일 새로고침은 GitHub Actions → `public/data.json` 커밋 → Vercel 자동 재배포 흐름으로 구현했습니다. 새로고침 버튼은 `/api/data`를 통해 실시간으로 다시 가져옵니다.
-- **실시간 분석(키워드 클릭 시 AI 분석)은 없습니다.** 관련 콘텐츠는 클릭 시 `/api/data`의 규칙 기반 신호 + 연합뉴스 링크로 제공합니다.
+- **Vercel Cron만으로는 데이터를 저장할 수 없습니다.** 그래서 매일 새로고침은 GitHub Actions → `public/data.json` 커밋 → Vercel 자동 재배포 흐름으로 구현했습니다. 새로고침 버튼은 `/api/data`를 통해 실시간으로 다시 가져옵니다. `/api/data`의 Gemini 호출은 9초 안에 끝나지 않으면 규칙 신호로 돌아갑니다.
+- **실시간 분석(키워드 클릭 시 AI 분석)은 없습니다.** 관련 콘텐츠는 클릭 시 규칙 기반 신호 + 연합뉴스 링크로 제공하고, 뉴스 한 문장 요약은 매일 아침 Gemini가 미리 만들어 둔 것입니다.
 - 연합뉴스 RSS는 제목·링크·발행시간만 제공합니다. 기사 본문 요약은 포함하지 않습니다.
 
 ## 주의
