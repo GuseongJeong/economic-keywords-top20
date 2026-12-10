@@ -8,11 +8,14 @@
 :root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--acc:#0f766e;--up:#dc2626;--down:#2563eb}
 *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
 header{padding:20px 16px 8px;max-width:960px;margin:0 auto}
-h1{font-size:24px;margin:0 0 6px} .sub{color:var(--mut);font-size:13px;line-height:1.6}
+.date{color:var(--mut);font-size:13px}
+h1{font-size:24px;margin:4px 0 6px} .sub{color:var(--mut);font-size:13px;line-height:1.6}
 main{max-width:960px;margin:0 auto;padding:8px 16px 32px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.tabs button{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:999px;cursor:pointer;font-size:14px}
+.headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.tabs button{border:1px solid var(--line);background:#fff;padding:10px 8px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600}
 .tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.section-meta{color:var(--mut);font-size:12px;margin:0 0 10px}
 .toggle{display:flex;gap:8px;margin:6px 0 12px}
 .toggle button{flex:1;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-weight:600}
 .toggle button.active{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -23,47 +26,67 @@ main{max-width:960px;margin:0 auto;padding:8px 16px 32px}
 .rank{color:var(--mut);width:28px;display:inline-block} .name{font-weight:700}
 .price{font-variant-numeric:tabular-nums;white-space:nowrap}
 .up{color:var(--up)} .down{color:var(--down)}
+.subline{font-size:12px;color:var(--mut);margin-top:4px}
+.pickscore{font-weight:800;color:var(--up)}
 .detail{margin-top:10px;background:#f9fafb;border-radius:10px;padding:12px;font-size:14px;line-height:1.65}
 .tag{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0}
 .score{font-weight:800;color:var(--acc)}
 .meta{font-size:12px;color:var(--mut);margin-top:8px}
+.badge{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
+.badge.rule{background:#f3f4f6;color:#4b5563}
 .caution{position:sticky;bottom:0;background:#fef3c7;border:1px solid #f59e0b;border-radius:12px;padding:14px;margin-top:20px;font-size:13px;line-height:1.7}
-button.refresh{padding:10px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-weight:700}
+button.refresh{padding:10px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-weight:700;white-space:nowrap}
 a{color:#0f766e}
+a.btn{display:inline-block;margin-top:8px;border:1px solid var(--acc);border-radius:8px;padding:6px 10px;text-decoration:none;font-weight:600}
+details.howto{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.7;color:#374151}
+details.howto summary{cursor:pointer;font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
 <header>
-  <h1>오늘의 경제 키워드 TOP 20</h1>
-  <p class="sub">국내주식 · 해외주식 · 국내 ETF · 해외 ETF · 경제 키워드 · 세계 주요 뉴스 — 각 20개씩<br>
-  <span id="dataInfo">데이터를 불러오는 중…</span></p>
-  <button class="refresh" id="refreshBtn">🔄 새로고침</button>
+  <div class="date" id="todayDate"></div>
+  <div class="headrow">
+    <div>
+      <h1>오늘의 경제 키워드 TOP 20</h1>
+      <p class="sub">오늘의 순위와 함께, 뉴스·테마·실적을 분석한 내일 주목 종목 TOP 20도 보여줘요.<br>
+      국내주식 · 해외주식 · 국내 ETF · 해외 ETF · 경제 키워드 · 세계 주요 뉴스 — 각 20개씩<br>
+      <span id="dataInfo">데이터를 불러오는 중…</span></p>
+    </div>
+    <button class="refresh" id="refreshBtn">🔄 새로고침</button>
+  </div>
 </header>
 <main>
   <div class="tabs" id="tabs"></div>
+  <p class="section-meta" id="sectionMeta"></p>
   <div class="toggle" id="toggle" style="display:none">
     <button id="btnToday" class="active">오늘의 TOP 20</button>
     <button id="btnPick">내일 주목 TOP 20</button>
   </div>
   <div class="card" id="list"></div>
+  <details class="howto">
+    <summary>이 페이지, 이렇게 만들었어요</summary>
+    <p>이 페이지는 매일 아침 08:00 KST에 GitHub Actions가 Yahoo Finance(주가·ETF)와 연합뉴스 RSS(경제·세계 뉴스)에서 최신 데이터를 가져와 만듭니다. 가져온 데이터는 저장소에 저장되고 Vercel이 자동으로 다시 배포합니다. 새로고침 버튼을 누르면 <code>/api/data</code>에서 실시간 데이터를 다시 가져옵니다.</p>
+    <p>‘내일 주목’은 등락률·거래량·관련 뉴스를 종합한 뒤, Gemini AI가 있는 경우 AI가 이유·리스크·관련 뉴스를 한 문장씩 써서 점수를 매깁니다. AI 키가 없으면 규칙으로 계산한 신호를 보여줍니다. 화면에는 AI 분석인지 규칙 신호인지 표시됩니다. 어떤 경우에도 상승을 보장하지 않으며, 투자 권유가 아닙니다.</p>
+    <p>국내주식 순위는 시가총액 상위가 목표입니다. Yahoo 차트 응답에는 시가총액이 들어 있지 않을 때가 많아, 그럴 때는 대형주 유니버스 순서를 유지하고 화면에 그렇게 표기합니다. 가격은 실시간 체결가와 다를 수 있습니다.</p>
+  </details>
   <div class="caution" role="note">
-    <b>⚠️ 주의 — 꼭 읽어주세요</b><br>
+    <b>⚠️ 꼭 읽어주세요 — 투자 주의</b><br>
+    주목 점수는 종목끼리 비교한 상대 점수예요. AI 분석은 상승을 보장하지 않으니 참고만 하고, 투자 판단은 본인 책임이에요.<br>
     이 페이지의 ‘내일 주목’은 <b>오를 가능성을 보여주는 신호</b>일 뿐, 내일 상승을 <b>보장하지 않습니다</b>. 투자 권유가 아니며, 투자 판단과 그에 따른 책임은 <b>본인에게 있습니다</b>. 가격·뉴스는 표시된 출처·시간 기준이며, 실시간 체결가와 다를 수 있습니다.
   </div>
   <p class="meta" id="srcInfo"></p>
 </main>
 <script>
 const SECTIONS = [
-  {key:'krStocks', label:'국내주식(국장)', hasPick:true},
-  {key:'usStocks', label:'해외주식(미장)', hasPick:true},
-  {key:'krEtfs', label:'ETF(국장)', hasPick:true},
-  {key:'usEtfs', label:'ETF(미장)', hasPick:true},
-  {key:'economy', label:'경제키워드', hasPick:false},
-  {key:'world', label:'세계주요뉴스', hasPick:false},
+  {key:'krStocks', label:'국내주식', hasPick:true, meta:'시가총액 상위 · 코스피+코스닥 합산 · 네이버 증권', source:'naver'},
+  {key:'usStocks', label:'해외주식', hasPick:true, meta:'거래량 상위 · 가장 최근 미국장 기준 · Yahoo Finance', source:'yahoo'},
+  {key:'krEtfs', label:'ETF 국장', hasPick:true, meta:'거래대금 상위 · 네이버 금융', source:'naver'},
+  {key:'usEtfs', label:'ETF 미장', hasPick:true, meta:'거래량 상위 · 가장 최근 미국장 기준 · Yahoo Finance', source:'yahoo'},
+  {key:'economy', label:'경제 키워드', hasPick:false, meta:'연합뉴스 경제 기사 헤드라인에서 뽑은 키워드 20 · 누르면 관련주 표시', source:'yna'},
+  {key:'world', label:'세계 뉴스', hasPick:false, meta:'연합뉴스 세계 기사 중 주요 20건 · 누르면 관련주 표시', source:'yna'},
 ];
-const FALLBACK = { generatedAtKST:'연결 실패 — 기본 목록', sources:{stocks:'Yahoo Finance', news:'연합뉴스 RSS'},
+const FALLBACK = { generatedAtKST:'연결 실패 — 기본 목록', picksSource:'rule', sources:{stocks:'Yahoo Finance', news:'연합뉴스 RSS'},
   sections: Object.fromEntries(SECTIONS.map(s=> [s.key, {title:s.label, items: [], picks: []}])) };
-// 종목명만 표시하는 최후의 기본 목록 (가격은 절대 지어내지 않음)
 const NAME_ONLY = {
   krStocks:['삼성전자','SK하이닉스','현대차','기아','NAVER','카카오','LG화학','삼성SDI','셀트리온','삼성바이오로직스','POSCO홀딩스','현대모비스','신한지주','하나금융지주','KB금융','포스코퓨처엠','SK이노베이션','SK텔레콤','KT','한미반도체'],
   usStocks:['애플','마이크로소프트','엔비디아','아마존','알파벳','메타','테슬라','브로드컴','AMD','넷플릭스','JP모건','비자','마스터카드','일라이릴리','코스트코','월마트','오라클','팔란티어','마이크론','퀄컴'],
@@ -75,6 +98,32 @@ const $ = s => document.querySelector(s);
 const fmt = n => n==null ? '확인 불가' : Number(n).toLocaleString('ko-KR');
 const pct = n => n==null ? '확인 불가' : (n>=0?'+':'') + n.toFixed(2) + '%';
 const cls = n => n==null ? '' : n>=0 ? 'up' : 'down';
+const arrow = n => n==null ? '' : n>=0 ? '▲' : '▼';
+// 큰 금액을 조/억 단위로 읽기 쉽게 표시 (예: 1,091조 5,002억원)
+function fmtBig(n, currency){
+  if (n==null) return '확인 불가';
+  const unit = currency === 'KRW' ? '원' : '';
+  if (n >= 1e12) { const jo = Math.floor(n/1e12); const eok = Math.floor((n%1e12)/1e8); return `${jo.toLocaleString()}조 ${eok.toLocaleString()}억${unit}`; }
+  if (n >= 1e8) return `${Math.round(n/1e8).toLocaleString()}억${unit}`;
+  return `${Number(n).toLocaleString()}${unit}`;
+}
+function sourceUrl(it, secKey){
+  if (!it.symbol) return null;
+  if (it.symbol.endsWith('.KS')) return `https://finance.naver.com/item/main.naver?code=${it.symbol.replace('.KS','')}`;
+  return `https://finance.yahoo.com/quote/${encodeURIComponent(it.symbol)}`;
+}
+function sourceLabel(secKey){
+  const s = SECTIONS.find(x=>x.key===secKey);
+  return s?.source==='naver' ? '네이버 증권에서 보기 ↗' : s?.source==='yahoo' ? 'Yahoo Finance에서 보기 ↗' : null;
+}
+// 오늘 날짜를 한국 시간으로 표시 (예: 12월 11일 금요일)
+(function setDate(){
+  try {
+    const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
+    const wd = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'][now.getDay()];
+    $('#todayDate').textContent = `${now.getMonth()+1}월 ${now.getDate()}일 ${wd}`;
+  } catch(e){}
+})();
 
 async function loadData(fresh=false){
   $('#dataInfo').textContent = '데이터를 불러오는 중…';
@@ -87,9 +136,11 @@ async function loadData(fresh=false){
 }
 function render(){
   const sec = data.sections[cur];
+  const secDef = SECTIONS.find(s=>s.key===cur);
   $('#dataInfo').textContent = `데이터 기준: ${data.generatedAtKST || '확인 불가'} · 출처: ${data.sources?.stocks || ''} / ${data.sources?.news || ''}`;
-  $('#srcInfo').textContent = '출처: 주가·ETF Yahoo Finance, 뉴스 연합뉴스 RSS. 내일 주목은 거래량·상승 흐름·뉴스를 종합한 가능성 신호입니다.';
-  const hasPick = SECTIONS.find(s=>s.key===cur).hasPick;
+  $('#sectionMeta').textContent = secDef.meta + (sec.sort ? ` · ${sec.sort}` : '') + (sec.orderingNote ? ` — ${sec.orderingNote}` : '');
+  $('#srcInfo').textContent = '출처: 주가·ETF Yahoo Finance, 뉴스 연합뉴스 RSS. 내일 주목은 거래량·상승 흐름·뉴스를 종합한 가능성 신호입니다.' + (data.picksSource==='gemini' ? ' 이번 내일 주목은 Gemini AI 분석입니다.' : ' 이번 내일 주목은 규칙 기반 신호입니다 (AI 키가 없을 때).');
+  const hasPick = secDef.hasPick;
   $('#toggle').style.display = hasPick ? 'flex' : 'none';
   $('#btnToday').classList.toggle('active', mode==='today');
   $('#btnPick').classList.toggle('active', mode==='pick');
@@ -101,24 +152,36 @@ function render(){
 }
 function rowHtml(it,i){
   const isNews = cur==='economy' || cur==='world';
-  const title = it.title || it.name; const price = isNews ? '' : `<span class="price">${fmt(it.price)} ${it.currency||''}</span>`;
-  const ch = isNews ? '' : `<span class="price ${cls(it.changePct)}">${pct(it.changePct)}</span>`;
+  const title = it.title || it.name;
+  const price = isNews ? '' : `<span class="price">${fmt(it.price)} ${it.currency||''}</span>`;
+  const ch = isNews ? '' : `<span class="price ${cls(it.changePct)}">${arrow(it.changePct)} ${pct(it.changePct)}</span>`;
+  let sub = '';
+  if (!isNews) {
+    if (mode==='pick' && it.score!=null) {
+      sub = `<div class="subline"><span class="pickscore">주목 점수 ${it.score}</span> ${(it.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}<br>시총 ${fmtBig(it.marketCap, it.currency)} · 거래대금 ${fmtBig(it.tradingValue, it.currency)}</div>`;
+    } else {
+      sub = `<div class="subline">시총 ${fmtBig(it.marketCap, it.currency)} · 거래대금 ${fmtBig(it.tradingValue, it.currency)} · 거래량 ${it.volume?fmt(it.volume):'확인 불가'}</div>`;
+    }
+  }
   let detail='';
+  const url = sourceUrl(it, cur);
   if (mode==='pick' && it.score!=null) {
     detail = `<div class="detail" style="display:none">
-      <div>주목 점수: <span class="score">${it.score}점</span> ${(it.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div>주목 점수: <span class="score">${it.score}점</span> ${(it.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')} <span class="badge ${data.picksSource==='gemini'?'':'rule'}">${data.picksSource==='gemini'?'AI 분석':'규칙 신호'}</span></div>
       <div><b>이유:</b> ${it.reason||''}</div><div><b>리스크:</b> ${it.risk||''}</div>
       ${(it.relatedNews||[]).length?`<div><b>관련 뉴스:</b><ul>${it.relatedNews.map(n=>`<li><a href="${n.link}" target="_blank" rel="noopener">${n.title}</a></li>`).join('')}</ul></div>`:''}
+      ${url?`<a class="btn" href="${url}" target="_blank" rel="noopener">${sourceLabel(cur)}</a>`:''}
     </div>`;
   } else if (isNews) {
     detail = `<div class="detail" style="display:none">
-      ${it.link?`<a href="${it.link}" target="_blank" rel="noopener">원문 보기 (연합뉴스)</a>`:''}
-      ${(it.relatedStocks||[]).length?`<div style="margin-top:8px"><b>관련주:</b><ul>${it.relatedStocks.map(s=>`<li>${s.name} <span class="${cls(s.changePct)}">${pct(s.changePct)}</span></li>`).join('')}</ul></div>`:'<div>관련주는 확인되지 않았습니다.</div>'}
+      ${it.summary?`<div><b>요약:</b> ${it.summary}</div>`:''}
+      ${it.link?`<a href="${it.link}" target="_blank" rel="noopener">${cur==='world'?'기사 원문 보기 ↗':'관련 기사 보기 ↗'}</a>`:''}
+      ${(it.relatedStocks||[]).length?`<div style="margin-top:8px"><b>관련주:</b><ul>${it.relatedStocks.map(s=>`<li>${s.name} <span class="${cls(s.changePct)}">${arrow(s.changePct)} ${pct(s.changePct)}</span></li>`).join('')}</ul></div>`:'<div>관련주는 확인되지 않았습니다.</div>'}
       <div class="meta">${it.pubDate||''}</div></div>`;
   } else {
-    detail = `<div class="detail" style="display:none">종목코드: ${it.symbol||''} · 거래량: ${it.volume?fmt(it.volume):'확인 불가'}${it.englishName?` · ${it.englishName}`:''}</div>`;
+    detail = `<div class="detail" style="display:none">종목코드: ${it.symbol||''} · 거래량: ${it.volume?fmt(it.volume):'확인 불가'}${it.englishName?` · ${it.englishName}`:''}<br>시총 ${fmtBig(it.marketCap, it.currency)} · 거래대금 ${fmtBig(it.tradingValue, it.currency)}${url?`<br><a class="btn" href="${url}" target="_blank" rel="noopener">${sourceLabel(cur)}</a>`:''}</div>`;
   }
-  return `<div class="row"><div class="top"><span><span class="rank">${i+1}</span><span class="name">${title}</span></span><span>${price} ${ch}</span></div>${detail}</div>`;
+  return `<div class="row"><div class="top"><span><span class="rank">${i+1}</span><span class="name">${title}</span></span><span>${price} ${ch}</span></div>${sub}${detail}</div>`;
 }
 $('#btnToday').onclick=()=>{mode='today';render()};
 $('#btnPick').onclick=()=>{mode='pick';render()};
