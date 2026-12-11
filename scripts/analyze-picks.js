@@ -17,9 +17,15 @@
 const fs = require('fs');
 
 const DEFAULT_MODELS = [
-  'gemini-2.5-flash',      // primary: stable Flash, free tier
-  'gemini-2.0-flash',      // fallback if 2.5 is retired / unavailable
-  'gemini-2.0-flash-lite', // last resort: highest free-tier volume
+  // 2026-12-11 verified: 2.5 models 404 for newly created keys — Google keeps
+  // them free only for projects that already used them. Use the rolling
+  // alias first so a future model rotation does not break the daily run.
+  'gemini-flash-latest', // alias: always the current Flash model
+  'gemini-3.8-flash',    // current Flash, free tier
+  'gemini-3.5-flash-lite', // current Flash-Lite, free tier
+  'gemini-3-flash-preview', // preview Flash, free tier
+  'gemini-2.5-flash',    // kept last: free only for older projects
+  'gemini-2.5-flash-lite',
 ];
 const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL, ...DEFAULT_MODELS] : DEFAULT_MODELS)
   .filter((m, i, a) => m && a.indexOf(m) === i);
