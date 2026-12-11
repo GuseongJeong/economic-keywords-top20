@@ -12,9 +12,13 @@
 //   only writes score/tags/reason/risk and picks related news from the
 //   headlines already in data.json (links are taken from data, never
 //   invented by the model).
+//   Also adds a one-sentence summary to economy/world news items, and
+//   picks related stocks per headline from the candidate universe in
+//   related-universe.js (validated: only listed symbols are ever used).
 // Env: GEMINI_API_KEY (required), GEMINI_MODEL (optional override).
 // No dependencies, Node 18+ (global fetch).
 const fs = require('fs');
+const { RELATED_UNIVERSE, RELATED_BY_SYMBOL } = require('./related-universe');
 
 const DEFAULT_MODELS = [
   // 2026-12-11 verified: 2.5 models 404 for newly created keys — Google keeps
@@ -164,7 +168,86 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
   } catch (e) { console.log('analyze-picks: news summaries skipped:', String(e).slice(0, 120)); }
 
   if (aiCount > 0) data.picksSource = 'gemini';
-  return aiCount;
+
+  // Gemini-picked related stocks for economy/world headlines. Independent
+  // of the picks above: runs even if picks failed. Any failure keeps the
+  // rule-based related stocks already in the data; changePct for symbols
+  // outside the section-1 universe is filled in by the caller (fetch-data
+  // / api/data.js) from live quotes.
+  let relatedCount = 0;
+  try {
+    relatedCount = await analyzeRelated(data, apiKey, { timeoutMs, batchAll });
+    if (relatedCount > 0) console.log(`analyze-picks: AI related stocks applied to ${relatedCount} headlines`);
+  } catch (e) { console.log('analyze-picks: related stocks skipped:', String(e).slice(0, 120)); }
+  return aiCount + relatedCount;
+}
+
+// Validate + apply Gemini's related-stock picks for one news section.
+// aiItems: [{n: 1-based headline number, stocks: [{symbol, reason}]}].
+// `offset` is the headline-number base for the section (0 per-section,
+// 20 for world in a combined 1-40 call). Only symbols in the candidate
+// universe are kept; anything invented is dropped. Headlines with no
+// valid pick keep their rule-based relatedStocks. Returns the number of
+// headlines that got AI related stocks. Pure function — unit-tested.
+function applyRelated(data, aiItems, key, offset = 0) {
+  const items = data.sections?.[key]?.items || [];
+  if (!items.length || !Array.isArray(aiItems)) return 0;
+  const krBySymbol = new Map((data.sections?.krStocks?.items || []).map((q) => [q.symbol, q]));
+  let applied = 0;
+  for (const it of aiItems) {
+    const idx = Number(it.n) - 1 - offset;
+    if (!Number.isInteger(idx) || idx < 0 || idx >= items.length) continue;
+    const seen = new Set(); const out = [];
+    for (const s of (Array.isArray(it.stocks) ? it.stocks : [])) {
+      const cand = RELATED_BY_SYMBOL[s?.symbol];
+      if (!cand || seen.has(s.symbol)) continue; // drop invented / duplicate symbols
+      seen.add(s.symbol);
+      const q = krBySymbol.get(s.symbol);
+      out.push({ symbol: s.symbol, name: cand.name, changePct: q ? q.changePct : null, ...(s.reason ? { why: trunc(s.reason, 25) } : {}) });
+      if (out.length >= 3) break;
+    }
+    if (out.length) { items[idx].relatedStocks = out; applied++; }
+  }
+  return applied;
+}
+
+async function analyzeRelated(data, apiKey, opts = {}) {
+  const timeoutMs = opts.timeoutMs || 15000;
+  const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.themes.join(', ')}]`).join('\n');
+  const buildPrompt = (heads) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다, 관련이 깊은 한국 주식 종목을 최대 3개 골라주세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요. 관련이 약하면 빈 배열로 두세요. JSON만 출력하세요. 형식: {"items":[{"n":1,"stocks":[{"symbol":"종목코드","reason":"왜 관련 있는지 25자 이내 한국어 한 문장"}]}]} n은 제목 번호입니다.
+후보 종목 (이름, 코드, 테마):
+${candText}
+제목:
+${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
+  if (opts.batchAll) {
+    // api/data.js: one call for both sections (serverless time limit).
+    const heads = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
+    if (!heads.length) return 0;
+    const { text, model } = await callGemini(buildPrompt(heads), apiKey, timeoutMs);
+    const parsed = extractJson(text);
+    const items = parsed?.items || [];
+    const applied = applyRelated(data, items.filter((it) => Number(it.n) <= 20), 'economy', 0)
+      + applyRelated(data, items.filter((it) => Number(it.n) > 20), 'world', 20);
+    console.log(`analyze-picks: related batched via ${model}, headlines with AI related stocks: ${applied}`);
+    return applied;
+  }
+  let applied = 0;
+  for (const key of ['economy', 'world']) {
+    const items = data.sections?.[key]?.items || [];
+    if (!items.length) continue;
+    try {
+      const { text, model } = await callGemini(buildPrompt(items), apiKey, timeoutMs);
+      const parsed = extractJson(text);
+      const n = applyRelated(data, parsed?.items, key, 0);
+      applied += n;
+      console.log(`analyze-picks: related ${key} via ${model}, headlines with AI related stocks: ${n}`);
+    } catch (e) {
+      console.log(`analyze-picks: related ${key} failed:`, String(e).slice(0, 120));
+      if (e.fatal) throw e; // bad key: the other section would fail the same way
+    }
+    await sleep(1000); // stay well under free-tier RPM
+  }
+  return applied;
 }
 
 async function main() {
@@ -176,7 +259,7 @@ async function main() {
   catch (e) { console.error('analyze-picks: cannot read', outPath, String(e)); return; } // exit 0: keep existing file
   try {
     const n = await analyzePicks(data, apiKey);
-    if (n > 0) { fs.writeFileSync(outPath, JSON.stringify(data, null, 2)); console.log(`analyze-picks: wrote ${outPath} with ${n} AI picks`); }
+    if (n > 0) { fs.writeFileSync(outPath, JSON.stringify(data, null, 2)); console.log(`analyze-picks: wrote ${outPath} with ${n} AI items (picks + related stocks)`); }
     else console.log('analyze-picks: Gemini returned no usable picks, keeping rule-based picks');
   } catch (e) {
     console.log('analyze-picks: Gemini failed, keeping rule-based picks:', String(e).slice(0, 200));
@@ -184,4 +267,4 @@ async function main() {
   }
 }
 if (require.main === module) main();
-module.exports = { analyzePicks, MODELS };
+module.exports = { analyzePicks, analyzeRelated, applyRelated, MODELS };
