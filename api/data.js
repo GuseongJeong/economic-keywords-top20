@@ -4,7 +4,7 @@
 // No API keys. On live-source failure it returns { error, fallback:true }
 // and the frontend falls back to public/data.json (daily GitHub Action snapshot).
 const { naverSection, naverQuotes } = require('../scripts/naver.js');
-const { RELATED_BY_SYMBOL } = require('../scripts/related-universe.js');
+const { RELATED_BY_SYMBOL, isUsSymbol } = require('../scripts/related-universe.js');
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url, ms = 8000) {
@@ -96,15 +96,17 @@ module.exports = async (req, res) => {
         await deadline;
       } catch (e) { /* keep rule-based picks */ }
     }
-    // Fill changePct for Gemini-picked related stocks (Naver batch first,
-    // Yahoo per-symbol fallback); drop unquotable symbols, restore the
+    // Fill changePct/price for Gemini-picked related stocks (Naver batch
+    // first for Korean symbols only, Yahoo per-symbol for US symbols and
+    // anything Naver missed); drop unquotable symbols, restore the
     // rule-based list for headlines left empty. No-op on no-key runs.
     try {
       const need = new Set();
       for (const key of ['economy', 'world']) for (const it of data.sections[key].items) for (const s of (it.relatedStocks || [])) if (s.changePct == null && s.symbol) need.add(s.symbol);
       if (need.size) {
         const quotes = {};
-        try { Object.assign(quotes, await naverQuotes([...need])); } catch { /* Yahoo fallback below */ }
+        const krNeed = [...need].filter((s) => !isUsSymbol(s));
+        try { if (krNeed.length) Object.assign(quotes, await naverQuotes(krNeed)); } catch { /* Yahoo fallback below */ }
         const missing = [...need].filter((s) => !quotes[s]);
         for (let i = 0; i < missing.length; i += 6) {
           await Promise.all(missing.slice(i, i + 6).map(async (s) => { const q = await quote(s, RELATED_BY_SYMBOL[s]?.name || s); if (q) quotes[s] = q; }));
@@ -112,7 +114,12 @@ module.exports = async (req, res) => {
         for (const key of ['economy', 'world']) {
           data.sections[key].items.forEach((it, idx) => {
             const kept = (it.relatedStocks || []).filter((s) => {
-              if (quotes[s.symbol]) { s.changePct = quotes[s.symbol].changePct; return true; }
+              if (quotes[s.symbol]) {
+                s.changePct = quotes[s.symbol].changePct;
+                if (quotes[s.symbol].price != null) s.price = quotes[s.symbol].price;
+                s.currency = quotes[s.symbol].currency || (isUsSymbol(s.symbol) ? 'USD' : 'KRW');
+                return true;
+              }
               return s.changePct != null;
             });
             it.relatedStocks = kept.length ? kept : ruleRelated[key][idx];
