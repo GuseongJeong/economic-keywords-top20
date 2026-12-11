@@ -56,6 +56,7 @@ button.row{display:block;width:100%;text-align:left;background:none;border:none;
 .change{font-size:14px;font-weight:700;white-space:nowrap;margin-top:2px;font-variant-numeric:tabular-nums}
 .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--dim)}
 .news-title{font-size:16px;font-weight:700;line-height:1.4}
+.rel-why{font-size:12px;color:var(--dim);font-weight:400}
 .news-sub{font-size:14px;color:var(--dim);line-height:1.5;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .detail{padding:0 4px 16px 44px;font-size:14px;line-height:20px}
 .detail p{margin:0 0 6px}
@@ -277,7 +278,7 @@ function newsRowHtml(it,i){
   const title = it.title || it.name;
   const meta = `연합뉴스 · ${fmtNewsDate(it.pubDate)}`;
   const sub = it.summary ? `<div class="news-sub">${esc(it.summary)}</div>` : '';
-  const related = (it.relatedStocks||[]).map(s=>`${esc(s.name)} <span class="${cls(s.changePct)}">${arrow(s.changePct)} ${fmtPct(s.changePct)}</span>`).join(' · ');
+  const related = (it.relatedStocks||[]).map(s=>`${esc(s.name)} <span class="${cls(s.changePct)}">${arrow(s.changePct)} ${fmtPct(s.changePct)}</span>${s.why?` <span class="rel-why">(${esc(s.why)})</span>`:''}`).join(' · ');
   const linkLabel = cur==='world' ? '기사 원문 보기' : '관련 기사 보기';
   const detailInner = `${it.summary?`<p>${esc(it.summary)}</p>`:''}${related?`<p>관련주: ${related}</p>`:'<p>관련주는 확인되지 않았습니다.</p>'}${it.link?`<a class="srcbtn" href="${esc(it.link)}" target="_blank" rel="noopener">${linkLabel}</a>`:''}`;
   return `<div class="item"><button class="row" aria-expanded="false"><div class="row-top"><div class="row-left"><span class="rank${i<3?' top3':''}">${i+1}</span><span class="row-body"><span class="news-title">${esc(title)}</span>${sub}<div class="row-meta">${meta}</div></span></div></div></button><div class="detail" style="display:none">${detailInner}</div></div>`;
