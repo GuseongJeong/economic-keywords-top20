@@ -1,7 +1,9 @@
 // api/data.js — Vercel Serverless Function (Node, no deps).
-// GET /api/data -> fresh JSON from Yahoo Finance + Yonhap RSS.
+// GET /api/data -> fresh JSON from Naver (Korean stocks/ETFs, real market
+// cap) with Yahoo Finance fallback, Yahoo for US stocks/ETFs, Yonhap RSS.
 // No API keys. On live-source failure it returns { error, fallback:true }
 // and the frontend falls back to public/data.json (daily GitHub Action snapshot).
+const { naverSection } = require('../scripts/naver.js');
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url, ms = 8000) {
@@ -33,9 +35,18 @@ function rss(xml) { const out=[]; for (const m of xml.matchAll(/<item>([\s\S]*?)
 async function section(key, sortBy) {
   const out=[]; for (let i=0;i<U[key].length;i+=6){ out.push(...await Promise.all(U[key].slice(i,i+6).map(([s,ko])=>quote(s,ko)))); await sleep(120); }
   const ok=out.filter(Boolean);
+  if (sortBy==='marketCap') ok.sort((a,b)=>(b.marketCap??0)-(a.marketCap??0));
   if (sortBy==='volume') ok.sort((a,b)=>(b.volume??0)-(a.volume??0));
   if (sortBy==='tradingValue') ok.sort((a,b)=>((b.price??0)*(b.volume??0))-((a.price??0)*(a.volume??0)));
   return ok.slice(0,20);
+}
+// Korean section: Naver first (real market cap), Yahoo fallback on any failure.
+async function krSection(key, sortBy) {
+  try {
+    const n = await naverSection(U[key], sortBy);
+    if (n.items.length) return { items: n.items, source: 'naver' };
+  } catch { /* fall through to Yahoo */ }
+  return { items: await section(key, sortBy), source: 'yahoo' };
 }
 function pick(q, headlines) {
   const ch=q.changePct??0, vr=q.avgVolume&&q.volume?q.volume/q.avgVolume:1;
@@ -53,22 +64,24 @@ module.exports = async (req, res) => {
       fetchText('https://www.yna.co.kr/rss/international.xml').then(rss).catch(()=>[]),
     ]);
     const headlines=[...eco,...world];
-    const [kr,us,krE,usE] = await Promise.all([section('krStocks'),section('usStocks','volume'),section('krEtfs','tradingValue'),section('usEtfs','volume')]);
-    if (!kr.length && !us.length) return res.status(502).json({error:'live sources unavailable', fallback:true});
-    const krBy=Object.fromEntries(kr.map(q=>[q.symbol,q]));
+    const [kr,us,krE,usE] = await Promise.all([krSection('krStocks','marketCap'),section('usStocks','volume'),krSection('krEtfs','tradingValue'),section('usEtfs','volume')]);
+    if (!kr.items.length && !us.length) return res.status(502).json({error:'live sources unavailable', fallback:true});
+    const krItems = kr.items, krEItems = krE.items;
+    const krSourceName = (kr.source === 'naver' || krE.source === 'naver') ? 'naver' : 'yahoo';
+    const krBy=Object.fromEntries(krItems.map(q=>[q.symbol,q]));
     const rel=(t)=>{const m={'반도체':['005930.KS','000660.KS','042700.KS'],'자동차':['005380.KS','000270.KS','012330.KS'],'배터리':['051910.KS','006400.KS','003670.KS'],'바이오':['068270.KS','207940.KS'],'금융':['105560.KS','055550.KS','086790.KS'],'인터넷':['035420.KS','035720.KS']}; for(const[k,v]of Object.entries(m)) if(t.includes(k)) return v.map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct})); return ['005930.KS','000660.KS','005380.KS'].map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct}));};
     const data={generatedAt:new Date().toISOString(), generatedAtKST:new Date(Date.now()+9*3600e3).toISOString().replace('T',' ').slice(0,19)+' KST',
       picksSource:'rule',
-      sources:{stocks:'Yahoo Finance (query1.finance.yahoo.com)', news:'연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)'},
+      sources:{stocks: krSourceName === 'naver' ? '네이버 증권 (국내주식·ETF) / Yahoo Finance (해외주식·ETF)' : 'Yahoo Finance (query1.finance.yahoo.com)', news:'연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)'},
       sections:{
-        krStocks:{title:'오늘의 국내주식(국장)',sort:'시가총액 상위(대형주 유니버스 순)',orderingNote:'Yahoo 차트 응답에는 시가총액이 없어, 대형주 유니버스 안에서 시총이 확인되는 종목 순으로 정렬하고 나머지는 유니버스 순서를 유지합니다.',items:kr,picks:kr.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
+        krStocks:{title:'오늘의 국내주식(국장)',sort:'시가총액 상위',orderingNote: kr.source === 'naver' ? '네이버 증권 실시간 시세 기준 시가총액 상위 20개입니다.' : 'Yahoo 차트 응답에는 시가총액이 없어, 대형주 유니버스 안에서 시총이 확인되는 종목 순으로 정렬하고 나머지는 유니버스 순서를 유지합니다.',items:krItems,picks:krItems.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
         usStocks:{title:'오늘의 해외주식(미장)',sort:'거래량 상위',items:us,picks:us.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
-        krEtfs:{title:'오늘의 ETF(국장)',sort:'거래대금 상위',items:krE,picks:krE.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
+        krEtfs:{title:'오늘의 ETF(국장)',sort:'거래대금 상위',items:krEItems,picks:krEItems.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
         usEtfs:{title:'오늘의 ETF(미장)',sort:'거래량 상위',items:usE,picks:usE.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
         economy:{title:'오늘의 경제키워드',items:eco.slice(0,20).map(h=>({...h,relatedStocks:rel(h.title)}))},
         world:{title:'오늘의 세계주요뉴스',items:world.slice(0,20).map(h=>({...h,relatedStocks:rel(h.title)}))},
       },
-      note:'가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.'};
+      note: krSourceName === 'naver' ? '가격·등락률은 네이버 증권(국내주식·ETF)·Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.' : '가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.'};
     // Optional AI picks: one batched Gemini call for all 4 sections.
     // Any failure / timeout / missing key keeps the rule-based picks above.
     if (process.env.GEMINI_API_KEY) {
