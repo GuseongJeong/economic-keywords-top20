@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const { naverSection, naverQuotes } = require('./naver');
-const { RELATED_BY_SYMBOL } = require('./related-universe');
+const { RELATED_BY_SYMBOL, isUsSymbol } = require('./related-universe');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -235,7 +235,12 @@ async function fillRelatedQuotes(saved, ruleData) {
   for (const key of ['economy', 'world']) for (const it of (saved.sections?.[key]?.items || [])) for (const s of (it.relatedStocks || [])) if (s.changePct == null && s.symbol) need.add(s.symbol);
   if (!need.size) return { filled: 0, restored: 0 };
   const quotes = {};
-  try { Object.assign(quotes, await naverQuotes([...need])); } catch (e) { console.log('related quotes: naver failed, Yahoo fallback:', String(e).slice(0, 120)); }
+  // Naver realtime only serves Korean symbols (.KS/.KQ) — US symbols go
+  // straight to Yahoo. Splitting avoids useless Naver calls for tickers
+  // like NVDA that Naver can never quote.
+  const krNeed = [...need].filter((s) => !isUsSymbol(s));
+  const usNeed = [...need].filter(isUsSymbol);
+  try { if (krNeed.length) Object.assign(quotes, await naverQuotes(krNeed)); } catch (e) { console.log('related quotes: naver failed, Yahoo fallback:', String(e).slice(0, 120)); }
   const missing = [...need].filter((s) => !quotes[s]);
   for (let i = 0; i < missing.length; i += 6) {
     await Promise.all(missing.slice(i, i + 6).map(async (s) => { const q = await yahooQuote(s, RELATED_BY_SYMBOL[s]?.name || s); if (q) quotes[s] = q; }));
@@ -244,7 +249,13 @@ async function fillRelatedQuotes(saved, ruleData) {
   for (const key of ['economy', 'world']) {
     saved.sections[key].items.forEach((it, idx) => {
       const kept = (it.relatedStocks || []).filter((s) => {
-        if (quotes[s.symbol]) { s.changePct = quotes[s.symbol].changePct; filled++; return true; }
+        if (quotes[s.symbol]) {
+          s.changePct = quotes[s.symbol].changePct;
+          if (quotes[s.symbol].price != null) s.price = quotes[s.symbol].price;
+          // Naver quotes carry no currency field; Yahoo returns USD/KRW.
+          s.currency = quotes[s.symbol].currency || (isUsSymbol(s.symbol) ? 'USD' : 'KRW');
+          filled++; return true;
+        }
         return s.changePct != null; // keep entries that already had a change
       });
       it.relatedStocks = kept.length ? kept : (ruleData.sections[key].items[idx]?.relatedStocks || []);
