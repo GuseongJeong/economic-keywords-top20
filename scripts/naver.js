@@ -101,4 +101,36 @@ async function naverSection(universeList, sortBy) {
   return { items: out.slice(0, 20), fetched: out.length, universe: universeList.length };
 }
 
-module.exports = { naverSection, naverRealtime, naverAvgVolume };
+// Lightweight realtime quotes for arbitrary symbols (Gemini-picked related
+// stocks). No per-symbol avgVolume fetch — only price/changePct are needed.
+// Returns { symbol: {symbol, price, changePct, volume, marketCap, tradingValue} }.
+// A chunk with no valid codes is skipped, never throws the whole call.
+async function naverQuotes(symbols) {
+  if (process.env.NAVER_DISABLE === '1') throw new Error('naver disabled by NAVER_DISABLE=1');
+  const out = {};
+  const codes = [...new Set(symbols)];
+  for (let i = 0; i < codes.length; i += 10) {
+    const chunk = codes.slice(i, i + 10);
+    try {
+      const txt = await fetchText(`https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:${chunk.map((s) => s.replace(/\.(KS|KQ)$/, '')).join(',')}`);
+      const datas = JSON.parse(txt)?.result?.areas?.[0]?.datas || [];
+      for (const d of datas) {
+        if (d.nv == null || d.pcv == null) continue;
+        const sym = chunk.find((s) => s.replace(/\.(KS|KQ)$/, '') === d.cd);
+        if (!sym) continue;
+        const price = Number(d.nv), prev = Number(d.pcv);
+        out[sym] = {
+          symbol: sym, price: round(price),
+          changePct: prev ? round(((price - prev) / prev) * 100, 2) : null,
+          volume: d.aq != null ? Number(d.aq) : null,
+          marketCap: d.countOfListedStock != null ? Math.round(price * Number(d.countOfListedStock)) : null,
+          tradingValue: d.aa != null ? Math.round(Number(d.aa)) : null,
+        };
+      }
+    } catch (e) { console.log('naverQuotes chunk skipped:', String(e).slice(0, 120)); }
+    await sleep(120);
+  }
+  return out;
+}
+
+module.exports = { naverSection, naverRealtime, naverAvgVolume, naverQuotes };
