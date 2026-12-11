@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T00:03:13.223Z",
-  "generatedAtKST": "2026-12-11 09:03:16 KST",
+  "generatedAt": "2026-12-11T08:29:10.754Z",
+  "generatedAtKST": "2026-12-11 17:29:21 KST",
   "picksSource": "rule",
   "sources": {
     "stocks": "Yahoo Finance (query1.finance.yahoo.com)",
@@ -16,551 +16,526 @@
           "symbol": "005930.KS",
           "name": "삼성전자",
           "englishName": "Samsung Electronics Co., Ltd.",
-          "price": 186900,
-          "changePct": 2.47,
-          "volume": 25155133,
-          "avgVolume": 17452281,
+          "price": 175900,
+          "changePct": -5.89,
+          "volume": 16586206,
+          "avgVolume": 18308153,
           "marketCap": null,
-          "tradingValue": 4701494357700,
+          "tradingValue": 2917513635400,
           "currency": "KRW"
         },
         {
           "symbol": "000660.KS",
           "name": "SK하이닉스",
           "englishName": "SK hynix Inc.",
-          "price": 1268000,
-          "changePct": 3.17,
-          "volume": 3310399,
-          "avgVolume": 4225261,
+          "price": 1165000,
+          "changePct": -8.12,
+          "volume": 3196040,
+          "avgVolume": 4123610,
           "marketCap": null,
-          "tradingValue": 4197585932000,
+          "tradingValue": 3723386600000,
           "currency": "KRW"
         },
         {
           "symbol": "005380.KS",
           "name": "현대차",
           "englishName": "Hyundai Motor Company",
-          "price": 278000,
-          "changePct": 1.28,
-          "volume": 525176,
-          "avgVolume": 533533,
+          "price": 271500,
+          "changePct": -2.34,
+          "volume": 702124,
+          "avgVolume": 532605,
           "marketCap": null,
-          "tradingValue": 145998928000,
+          "tradingValue": 190626666000,
           "currency": "KRW"
         },
         {
           "symbol": "000270.KS",
           "name": "기아",
           "englishName": "Kia Corporation",
-          "price": 98200,
-          "changePct": 0.2,
-          "volume": 839173,
-          "avgVolume": 1126089,
+          "price": 97400,
+          "changePct": -0.81,
+          "volume": 736249,
+          "avgVolume": 1094209,
           "marketCap": null,
-          "tradingValue": 82406788600,
+          "tradingValue": 71710652600,
           "currency": "KRW"
         },
         {
           "symbol": "035420.KS",
           "name": "NAVER",
           "englishName": "NAVER Corporation",
-          "price": 164500,
-          "changePct": 0.49,
-          "volume": 777225,
-          "avgVolume": 590516,
+          "price": 159000,
+          "changePct": -3.34,
+          "volume": 763346,
+          "avgVolume": 611261,
           "marketCap": null,
-          "tradingValue": 127853512500,
+          "tradingValue": 121372014000,
           "currency": "KRW"
         },
         {
           "symbol": "035720.KS",
           "name": "카카오",
           "englishName": "Kakao Corp.",
-          "price": 32000,
-          "changePct": 2.56,
-          "volume": 1674374,
-          "avgVolume": 1198088,
+          "price": 30350,
+          "changePct": -5.16,
+          "volume": 1861081,
+          "avgVolume": 1251008,
           "marketCap": null,
-          "tradingValue": 53579968000,
+          "tradingValue": 56483808350,
           "currency": "KRW"
         },
         {
           "symbol": "051910.KS",
           "name": "LG화학",
           "englishName": "LG Chem, Ltd.",
-          "price": 260000,
-          "changePct": 0.78,
-          "volume": 249073,
-          "avgVolume": 194599,
+          "price": 246000,
+          "changePct": -5.38,
+          "volume": 206196,
+          "avgVolume": 200652,
           "marketCap": null,
-          "tradingValue": 64758980000,
+          "tradingValue": 50724216000,
           "currency": "KRW"
         },
         {
           "symbol": "006400.KS",
           "name": "삼성SDI",
           "englishName": "Samsung SDI Co., Ltd.",
-          "price": 473000,
-          "changePct": 2.16,
-          "volume": 949647,
-          "avgVolume": 508194,
+          "price": 453500,
+          "changePct": -4.12,
+          "volume": 349084,
+          "avgVolume": 557244,
           "marketCap": null,
-          "tradingValue": 449183031000,
+          "tradingValue": 158309594000,
           "currency": "KRW"
         },
         {
           "symbol": "068270.KS",
           "name": "셀트리온",
           "englishName": "Celltrion, Inc.",
-          "price": 220500,
-          "changePct": -0.68,
-          "volume": 525914,
-          "avgVolume": 495838,
+          "price": 217500,
+          "changePct": -1.36,
+          "volume": 460351,
+          "avgVolume": 499180,
           "marketCap": null,
-          "tradingValue": 115964037000,
+          "tradingValue": 100126342500,
           "currency": "KRW"
         },
         {
           "symbol": "207940.KS",
           "name": "삼성바이오로직스",
           "englishName": "Samsung Biologics Co.,Ltd.",
-          "price": 1460000,
-          "changePct": 2.1,
-          "volume": 95045,
-          "avgVolume": 69316,
+          "price": 1447000,
+          "changePct": -0.89,
+          "volume": 55585,
+          "avgVolume": 72174,
           "marketCap": null,
-          "tradingValue": 138765700000,
+          "tradingValue": 80431495000,
           "currency": "KRW"
         },
         {
           "symbol": "005490.KS",
           "name": "POSCO홀딩스",
           "englishName": "POSCO Holdings Inc.",
-          "price": 286000,
-          "changePct": -0.35,
-          "volume": 298867,
-          "avgVolume": 274632,
+          "price": 277000,
+          "changePct": -3.15,
+          "volume": 234100,
+          "avgVolume": 277324,
           "marketCap": null,
-          "tradingValue": 85475962000,
+          "tradingValue": 64845700000,
           "currency": "KRW"
         },
         {
           "symbol": "012330.KS",
           "name": "현대모비스",
           "englishName": "Hyundai Mobis Co.,Ltd",
-          "price": 382000,
-          "changePct": 1.46,
-          "volume": 594788,
-          "avgVolume": 336691,
+          "price": 374000,
+          "changePct": -2.09,
+          "volume": 589130,
+          "avgVolume": 365369,
           "marketCap": null,
-          "tradingValue": 227209016000,
+          "tradingValue": 220334620000,
           "currency": "KRW"
         },
         {
           "symbol": "055550.KS",
           "name": "신한지주",
           "englishName": "Shinhan Financial Group Co., Ltd.",
-          "price": 91500,
-          "changePct": -1.29,
-          "volume": 1713595,
-          "avgVolume": 1060856,
+          "price": 85300,
+          "changePct": -6.78,
+          "volume": 1496652,
+          "avgVolume": 1133383,
           "marketCap": null,
-          "tradingValue": 156793942500,
+          "tradingValue": 127664415600,
           "currency": "KRW"
         },
         {
           "symbol": "086790.KS",
           "name": "하나금융지주",
           "englishName": "Hana Financial Group Inc.",
-          "price": 125500,
-          "changePct": -0.95,
-          "volume": 994319,
-          "avgVolume": 941780,
+          "price": 114000,
+          "changePct": -9.16,
+          "volume": 1053124,
+          "avgVolume": 947618,
           "marketCap": null,
-          "tradingValue": 124787034500,
+          "tradingValue": 120056136000,
           "currency": "KRW"
         },
         {
           "symbol": "105560.KS",
           "name": "KB금융",
           "englishName": "KB Financial Group Inc.",
-          "price": 153200,
-          "changePct": -0.58,
-          "volume": 1023244,
-          "avgVolume": 925382,
+          "price": 143400,
+          "changePct": -6.4,
+          "volume": 1169896,
+          "avgVolume": 936255,
           "marketCap": null,
-          "tradingValue": 156760980800,
+          "tradingValue": 167763086400,
           "currency": "KRW"
         },
         {
           "symbol": "003670.KS",
           "name": "포스코퓨처엠",
           "englishName": "Posco Future M Co., Ltd.",
-          "price": 188400,
-          "changePct": 2.28,
-          "volume": 369934,
-          "avgVolume": 304290,
+          "price": 181000,
+          "changePct": -3.93,
+          "volume": 230171,
+          "avgVolume": 311584,
           "marketCap": null,
-          "tradingValue": 69695565600,
+          "tradingValue": 41660951000,
           "currency": "KRW"
         },
         {
           "symbol": "096770.KS",
           "name": "SK이노베이션",
           "englishName": "SK Innovation Co., Ltd.",
-          "price": 98800,
-          "changePct": -0.8,
-          "volume": 433393,
-          "avgVolume": 417684,
+          "price": 94500,
+          "changePct": -4.35,
+          "volume": 436248,
+          "avgVolume": 419429,
           "marketCap": null,
-          "tradingValue": 42819228400,
+          "tradingValue": 41225436000,
           "currency": "KRW"
         },
         {
           "symbol": "017670.KS",
           "name": "SK텔레콤",
           "englishName": "SK Telecom Co., Ltd.",
-          "price": 73400,
-          "changePct": 2.37,
-          "volume": 1213438,
-          "avgVolume": 1298335,
+          "price": 71800,
+          "changePct": -2.18,
+          "volume": 424870,
+          "avgVolume": 1288902,
           "marketCap": null,
-          "tradingValue": 89066349200,
+          "tradingValue": 30505666000,
           "currency": "KRW"
         },
         {
           "symbol": "030200.KS",
           "name": "KT",
           "englishName": "KT Corporation",
-          "price": 45800,
-          "changePct": -0.76,
-          "volume": 929783,
-          "avgVolume": 653068,
+          "price": 45300,
+          "changePct": -1.09,
+          "volume": 357589,
+          "avgVolume": 683814,
           "marketCap": null,
-          "tradingValue": 42584061400,
+          "tradingValue": 16198781700,
           "currency": "KRW"
         },
         {
           "symbol": "042700.KS",
           "name": "한미반도체",
           "englishName": "HANMI Semiconductor Co., Ltd.",
-          "price": 170400,
-          "changePct": -0.64,
-          "volume": 1143750,
-          "avgVolume": 660007,
+          "price": 158900,
+          "changePct": -6.75,
+          "volume": 1404634,
+          "avgVolume": 713756,
           "marketCap": null,
-          "tradingValue": 194895000000,
+          "tradingValue": 223196342600,
           "currency": "KRW"
         }
       ],
       "picks": [
         {
-          "symbol": "000660.KS",
-          "name": "SK하이닉스",
-          "price": 1268000,
-          "changePct": 3.17,
-          "volume": 3310399,
-          "score": 79,
+          "symbol": "000270.KS",
+          "name": "기아",
+          "price": 97400,
+          "changePct": -0.81,
+          "volume": 736249,
+          "score": 50,
           "tags": [
-            "상승 모멘텀",
-            "뉴스 재료"
+            "관심 종목"
           ],
-          "reason": "SK하이닉스은(는) 전일 대비 +3.17%이며, 거래량은 평균 대비 0.78배입니다. 관련 뉴스: SK하이닉스, 日도쿄대서 첫 테크세미나…韓日 첨단기술교류 확대",
-          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
-          "relatedNews": [
-            {
-              "title": "SK하이닉스, 日도쿄대서 첫 테크세미나…韓日 첨단기술교류 확대",
-              "link": "https://www.yna.co.kr/view/AKR20261210110300073",
-              "pubDate": "Thu, 10 Dec 2026 13:25:20 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "006400.KS",
-          "name": "삼성SDI",
-          "price": 473000,
-          "changePct": 2.16,
-          "volume": 949647,
-          "score": 77,
-          "tags": [
-            "상승 모멘텀",
-            "거래량 급증"
-          ],
-          "reason": "삼성SDI은(는) 전일 대비 +2.16%이며, 거래량은 평균 대비 1.87배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "005930.KS",
-          "name": "삼성전자",
-          "price": 186900,
-          "changePct": 2.47,
-          "volume": 25155133,
-          "score": 74,
-          "tags": [
-            "상승 모멘텀",
-            "거래량 급증"
-          ],
-          "reason": "삼성전자은(는) 전일 대비 +2.47%이며, 거래량은 평균 대비 1.44배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "035720.KS",
-          "name": "카카오",
-          "price": 32000,
-          "changePct": 2.56,
-          "volume": 1674374,
-          "score": 74,
-          "tags": [
-            "상승 모멘텀",
-            "거래량 급증"
-          ],
-          "reason": "카카오은(는) 전일 대비 +2.56%이며, 거래량은 평균 대비 1.4배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "기아은(는) 전일 대비 -0.81%이며, 거래량은 평균 대비 0.67배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "207940.KS",
           "name": "삼성바이오로직스",
-          "price": 1460000,
-          "changePct": 2.1,
-          "volume": 95045,
-          "score": 71,
+          "price": 1447000,
+          "changePct": -0.89,
+          "volume": 55585,
+          "score": 50,
           "tags": [
-            "상승 모멘텀",
+            "관심 종목"
+          ],
+          "reason": "삼성바이오로직스은(는) 전일 대비 -0.89%이며, 거래량은 평균 대비 0.77배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "042700.KS",
+          "name": "한미반도체",
+          "price": 158900,
+          "changePct": -6.75,
+          "volume": 1404634,
+          "score": 50,
+          "tags": [
+            "조정 후 반등 주목",
             "거래량 급증"
           ],
-          "reason": "삼성바이오로직스은(는) 전일 대비 +2.1%이며, 거래량은 평균 대비 1.37배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "한미반도체은(는) 전일 대비 -6.75%이며, 거래량은 평균 대비 1.97배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "012330.KS",
           "name": "현대모비스",
-          "price": 382000,
-          "changePct": 1.46,
-          "volume": 594788,
-          "score": 71,
+          "price": 374000,
+          "changePct": -2.09,
+          "volume": 589130,
+          "score": 49,
           "tags": [
+            "조정 후 반등 주목",
             "거래량 급증"
           ],
-          "reason": "현대모비스은(는) 전일 대비 +1.46%이며, 거래량은 평균 대비 1.77배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "003670.KS",
-          "name": "포스코퓨처엠",
-          "price": 188400,
-          "changePct": 2.28,
-          "volume": 369934,
-          "score": 71,
-          "tags": [
-            "상승 모멘텀"
-          ],
-          "reason": "포스코퓨처엠은(는) 전일 대비 +2.28%이며, 거래량은 평균 대비 1.22배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "017670.KS",
-          "name": "SK텔레콤",
-          "price": 73400,
-          "changePct": 2.37,
-          "volume": 1213438,
-          "score": 69,
-          "tags": [
-            "상승 모멘텀"
-          ],
-          "reason": "SK텔레콤은(는) 전일 대비 +2.37%이며, 거래량은 평균 대비 0.93배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "005380.KS",
-          "name": "현대차",
-          "price": 278000,
-          "changePct": 1.28,
-          "volume": 525176,
-          "score": 63,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "현대차은(는) 전일 대비 +1.28%이며, 거래량은 평균 대비 0.98배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "051910.KS",
-          "name": "LG화학",
-          "price": 260000,
-          "changePct": 0.78,
-          "volume": 249073,
-          "score": 62,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "LG화학은(는) 전일 대비 +0.78%이며, 거래량은 평균 대비 1.28배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "035420.KS",
-          "name": "NAVER",
-          "price": 164500,
-          "changePct": 0.49,
-          "volume": 777225,
-          "score": 61,
-          "tags": [
-            "거래량 급증"
-          ],
-          "reason": "NAVER은(는) 전일 대비 +0.49%이며, 거래량은 평균 대비 1.32배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "현대모비스은(는) 전일 대비 -2.09%이며, 거래량은 평균 대비 1.61배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "030200.KS",
           "name": "KT",
-          "price": 45800,
-          "changePct": -0.76,
-          "volume": 929783,
-          "score": 60,
-          "tags": [
-            "거래량 급증",
-            "뉴스 재료"
-          ],
-          "reason": "KT은(는) 전일 대비 -0.76%이며, 거래량은 평균 대비 1.42배입니다. 관련 뉴스: [동정] 방경만 KT&G 사장, 한국기업거버넌스대상 경영자 부문 수상",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "[동정] 방경만 KT&G 사장, 한국기업거버넌스대상 경영자 부문 수상",
-              "link": "https://www.yna.co.kr/view/AKR20261210078000030",
-              "pubDate": "Thu, 10 Dec 2026 11:19:51 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "105560.KS",
-          "name": "KB금융",
-          "price": 153200,
-          "changePct": -0.58,
-          "volume": 1023244,
-          "score": 58,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "KB금융은(는) 전일 대비 -0.58%이며, 거래량은 평균 대비 1.11배입니다. 관련 뉴스: KB금융 계열사 CEO 인사…손보 등 3곳 교체·4곳 연임 추천",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "KB금융 계열사 CEO 인사…손보 등 3곳 교체·4곳 연임 추천",
-              "link": "https://www.yna.co.kr/view/AKR20261210117200002",
-              "pubDate": "Thu, 10 Dec 2026 13:51:40 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "042700.KS",
-          "name": "한미반도체",
-          "price": 170400,
-          "changePct": -0.64,
-          "volume": 1143750,
-          "score": 58,
-          "tags": [
-            "거래량 급증"
-          ],
-          "reason": "한미반도체은(는) 전일 대비 -0.64%이며, 거래량은 평균 대비 1.73배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "000270.KS",
-          "name": "기아",
-          "price": 98200,
-          "changePct": 0.2,
-          "volume": 839173,
-          "score": 56,
+          "price": 45300,
+          "changePct": -1.09,
+          "volume": 357589,
+          "score": 48,
           "tags": [
             "관심 종목"
           ],
-          "reason": "기아은(는) 전일 대비 +0.2%이며, 거래량은 평균 대비 0.75배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "086790.KS",
-          "name": "하나금융지주",
-          "price": 125500,
-          "changePct": -0.95,
-          "volume": 994319,
-          "score": 55,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "하나금융지주은(는) 전일 대비 -0.95%이며, 거래량은 평균 대비 1.06배입니다. 관련 뉴스: 대신증권 \"1월 금융주, 은행 가장 선호…하나금융지주 최선호\"",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "대신증권 \"1월 금융주, 은행 가장 선호…하나금융지주 최선호\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211028100008",
-              "pubDate": "Fri, 11 Dec 2026 08:50:25 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "005490.KS",
-          "name": "POSCO홀딩스",
-          "price": 286000,
-          "changePct": -0.35,
-          "volume": 298867,
-          "score": 54,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "POSCO홀딩스은(는) 전일 대비 -0.35%이며, 거래량은 평균 대비 1.09배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "055550.KS",
-          "name": "신한지주",
-          "price": 91500,
-          "changePct": -1.29,
-          "volume": 1713595,
-          "score": 53,
-          "tags": [
-            "거래량 급증"
-          ],
-          "reason": "신한지주은(는) 전일 대비 -1.29%이며, 거래량은 평균 대비 1.62배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "KT은(는) 전일 대비 -1.09%이며, 거래량은 평균 대비 0.52배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "068270.KS",
           "name": "셀트리온",
-          "price": 220500,
-          "changePct": -0.68,
-          "volume": 525914,
-          "score": 52,
+          "price": 217500,
+          "changePct": -1.36,
+          "volume": 460351,
+          "score": 47,
           "tags": [
             "관심 종목"
           ],
-          "reason": "셀트리온은(는) 전일 대비 -0.68%이며, 거래량은 평균 대비 1.06배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "셀트리온은(는) 전일 대비 -1.36%이며, 거래량은 평균 대비 0.92배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "035720.KS",
+          "name": "카카오",
+          "price": 30350,
+          "changePct": -5.16,
+          "volume": 1861081,
+          "score": 45,
+          "tags": [
+            "조정 후 반등 주목",
+            "거래량 급증"
+          ],
+          "reason": "카카오은(는) 전일 대비 -5.16%이며, 거래량은 평균 대비 1.49배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "005380.KS",
+          "name": "현대차",
+          "price": 271500,
+          "changePct": -2.34,
+          "volume": 702124,
+          "score": 44,
+          "tags": [
+            "조정 후 반등 주목",
+            "거래량 급증"
+          ],
+          "reason": "현대차은(는) 전일 대비 -2.34%이며, 거래량은 평균 대비 1.32배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "055550.KS",
+          "name": "신한지주",
+          "price": 85300,
+          "changePct": -6.78,
+          "volume": 1496652,
+          "score": 43,
+          "tags": [
+            "조정 후 반등 주목",
+            "거래량 급증"
+          ],
+          "reason": "신한지주은(는) 전일 대비 -6.78%이며, 거래량은 평균 대비 1.32배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "035420.KS",
+          "name": "NAVER",
+          "price": 159000,
+          "changePct": -3.34,
+          "volume": 763346,
+          "score": 42,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "NAVER은(는) 전일 대비 -3.34%이며, 거래량은 평균 대비 1.25배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "105560.KS",
+          "name": "KB금융",
+          "price": 143400,
+          "changePct": -6.4,
+          "volume": 1169896,
+          "score": 42,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KB금융은(는) 전일 대비 -6.4%이며, 거래량은 평균 대비 1.25배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "017670.KS",
+          "name": "SK텔레콤",
+          "price": 71800,
+          "changePct": -2.18,
+          "volume": 424870,
+          "score": 42,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "SK텔레콤은(는) 전일 대비 -2.18%이며, 거래량은 평균 대비 0.33배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "086790.KS",
+          "name": "하나금융지주",
+          "price": 114000,
+          "changePct": -9.16,
+          "volume": 1053124,
+          "score": 41,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "하나금융지주은(는) 전일 대비 -9.16%이며, 거래량은 평균 대비 1.11배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "005930.KS",
+          "name": "삼성전자",
+          "price": 175900,
+          "changePct": -5.89,
+          "volume": 16586206,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "삼성전자은(는) 전일 대비 -5.89%이며, 거래량은 평균 대비 0.91배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "000660.KS",
+          "name": "SK하이닉스",
+          "price": 1165000,
+          "changePct": -8.12,
+          "volume": 3196040,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "SK하이닉스은(는) 전일 대비 -8.12%이며, 거래량은 평균 대비 0.78배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "051910.KS",
+          "name": "LG화학",
+          "price": 246000,
+          "changePct": -5.38,
+          "volume": 206196,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "LG화학은(는) 전일 대비 -5.38%이며, 거래량은 평균 대비 1.03배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "006400.KS",
+          "name": "삼성SDI",
+          "price": 453500,
+          "changePct": -4.12,
+          "volume": 349084,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "삼성SDI은(는) 전일 대비 -4.12%이며, 거래량은 평균 대비 0.63배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "005490.KS",
+          "name": "POSCO홀딩스",
+          "price": 277000,
+          "changePct": -3.15,
+          "volume": 234100,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "POSCO홀딩스은(는) 전일 대비 -3.15%이며, 거래량은 평균 대비 0.84배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "003670.KS",
+          "name": "포스코퓨처엠",
+          "price": 181000,
+          "changePct": -3.93,
+          "volume": 230171,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "포스코퓨처엠은(는) 전일 대비 -3.93%이며, 거래량은 평균 대비 0.74배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "096770.KS",
           "name": "SK이노베이션",
-          "price": 98800,
-          "changePct": -0.8,
-          "volume": 433393,
-          "score": 51,
+          "price": 94500,
+          "changePct": -4.35,
+          "volume": 436248,
+          "score": 40,
           "tags": [
-            "관심 종목"
+            "조정 후 반등 주목"
           ],
-          "reason": "SK이노베이션은(는) 전일 대비 -0.8%이며, 거래량은 평균 대비 1.04배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "SK이노베이션은(는) 전일 대비 -4.35%이며, 거래량은 평균 대비 1.04배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         }
@@ -818,20 +793,13 @@
           "price": 323,
           "changePct": 1.99,
           "volume": 55448506,
-          "score": 82,
+          "score": 77,
           "tags": [
-            "거래량 급증",
-            "뉴스 재료"
+            "거래량 급증"
           ],
-          "reason": "브로드컴은(는) 전일 대비 +1.99%이며, 거래량은 평균 대비 2.21배입니다. 관련 뉴스: 뉴욕증시, CPI·브로드컴 실적 소화하며 혼조 출발",
+          "reason": "브로드컴은(는) 전일 대비 +1.99%이며, 거래량은 평균 대비 2.21배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "뉴욕증시, CPI·브로드컴 실적 소화하며 혼조 출발",
-              "link": "https://www.yna.co.kr/view/AKR20261211000400009",
-              "pubDate": "Fri, 11 Dec 2026 00:05:22 +0900"
-            }
-          ]
+          "relatedNews": []
         },
         {
           "symbol": "NFLX",
@@ -904,63 +872,6 @@
           "relatedNews": []
         },
         {
-          "symbol": "V",
-          "name": "비자",
-          "price": 431,
-          "changePct": -2.09,
-          "volume": 4680877,
-          "score": 47,
-          "tags": [
-            "조정 후 반등 주목",
-            "뉴스 재료"
-          ],
-          "reason": "비자은(는) 전일 대비 -2.09%이며, 거래량은 평균 대비 0.77배입니다. 관련 뉴스: 영국, 에리트레아인 방문비자 중단…불법 이주민 송환 압박",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "영국, 에리트레아인 방문비자 중단…불법 이주민 송환 압박",
-              "link": "https://www.yna.co.kr/view/AKR20261211003200085",
-              "pubDate": "Fri, 11 Dec 2026 01:44:58 +0900"
-            },
-            {
-              "title": "美11월 소비자물가, 유가 하락에 오름세 꺾여…전월 대비 0.1%↓(종합)",
-              "link": "https://www.yna.co.kr/view/AKR20261210203252072",
-              "pubDate": "Thu, 10 Dec 2026 23:53:28 +0900"
-            },
-            {
-              "title": "[2보] 美 11월 소비자물가 전월 대비 0.1%↓…예상치 부합",
-              "link": "https://www.yna.co.kr/view/AKR20261210203251072",
-              "pubDate": "Thu, 10 Dec 2026 22:44:14 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "NVDA",
-          "name": "엔비디아",
-          "price": 126,
-          "changePct": -5.46,
-          "volume": 263043196,
-          "score": 45,
-          "tags": [
-            "조정 후 반등 주목",
-            "뉴스 재료"
-          ],
-          "reason": "엔비디아은(는) 전일 대비 -5.46%이며, 거래량은 평균 대비 1배입니다. 관련 뉴스: 엔비디아, 해외 데이터센터 AI칩 공급 개편…소유권 갖고 통제",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "엔비디아, 해외 데이터센터 AI칩 공급 개편…소유권 갖고 통제",
-              "link": "https://www.yna.co.kr/view/AKR20261211006900091",
-              "pubDate": "Fri, 11 Dec 2026 05:51:43 +0900"
-            },
-            {
-              "title": "中 업체 '엔비디아 칩 찾아 삼만리'…美 본토 임대 모색",
-              "link": "https://www.yna.co.kr/view/AKR20261210141100009",
-              "pubDate": "Thu, 10 Dec 2026 15:24:07 +0900"
-            }
-          ]
-        },
-        {
           "symbol": "AMAT",
           "name": "어플라이드 머티리얼스",
           "price": 297,
@@ -1006,6 +917,20 @@
           "relatedNews": []
         },
         {
+          "symbol": "V",
+          "name": "비자",
+          "price": 431,
+          "changePct": -2.09,
+          "volume": 4680877,
+          "score": 42,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "비자은(는) 전일 대비 -2.09%이며, 거래량은 평균 대비 0.77배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
           "symbol": "AAPL",
           "name": "애플",
           "price": 341,
@@ -1044,6 +969,20 @@
             "조정 후 반등 주목"
           ],
           "reason": "세일즈포스은(는) 전일 대비 -3.06%이며, 거래량은 평균 대비 1.1배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "NVDA",
+          "name": "엔비디아",
+          "price": 126,
+          "changePct": -5.46,
+          "volume": 263043196,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "엔비디아은(는) 전일 대비 -5.46%이며, 거래량은 평균 대비 1배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
@@ -1141,582 +1080,522 @@
           "symbol": "069500.KS",
           "name": "KODEX 200",
           "englishName": "KODEX 200",
-          "price": 83695,
-          "changePct": 2.04,
-          "volume": 16811182,
-          "avgVolume": 21913353,
+          "price": 78885,
+          "changePct": -5.75,
+          "volume": 16328381,
+          "avgVolume": 21346445,
           "marketCap": null,
-          "tradingValue": 1407011877490,
+          "tradingValue": 1288064335185,
           "currency": "KRW"
         },
         {
           "symbol": "122630.KS",
           "name": "KODEX 레버리지",
           "englishName": "Kodex Leverage",
-          "price": 58780,
-          "changePct": 4.08,
-          "volume": 23906824,
-          "avgVolume": 24152716,
+          "price": 51775,
+          "changePct": -11.92,
+          "volume": 19177200,
+          "avgVolume": 24125395,
           "marketCap": null,
-          "tradingValue": 1405243114720,
+          "tradingValue": 992899530000,
           "currency": "KRW"
         },
         {
           "symbol": "114800.KS",
           "name": "KODEX 인버스",
           "englishName": "Samsung Kodex Inverse ETF - Equity-Derivatives",
-          "price": 1232,
-          "changePct": -2.07,
-          "volume": 887509685,
-          "avgVolume": 1239239599,
+          "price": 1307,
+          "changePct": 6.09,
+          "volume": 732699770,
+          "avgVolume": 1200158497,
           "marketCap": null,
-          "tradingValue": 1093411931920,
-          "currency": "KRW"
-        },
-        {
-          "symbol": "252670.KS",
-          "name": "KODEX 코스닥150레버리지",
-          "englishName": "Samsung Kodex F Kospi 200 Inverse2x ETF",
-          "price": 103,
-          "changePct": -2.83,
-          "volume": 6884966237,
-          "avgVolume": 8280865634,
-          "marketCap": null,
-          "tradingValue": 709151522411,
-          "currency": "KRW"
-        },
-        {
-          "symbol": "229200.KS",
-          "name": "KODEX 코스닥150",
-          "englishName": "KODEX KOSDAQ 150",
-          "price": 11835,
-          "changePct": 1.02,
-          "volume": 45549107,
-          "avgVolume": 50283138,
-          "marketCap": null,
-          "tradingValue": 539073681345,
-          "currency": "KRW"
-        },
-        {
-          "symbol": "102110.KS",
-          "name": "TIGER 200",
-          "englishName": "Mirae Asset TIGER 200 ETF",
-          "price": 83535,
-          "changePct": 2.15,
-          "volume": 6136915,
-          "avgVolume": 8707333,
-          "marketCap": null,
-          "tradingValue": 512647194525,
+          "tradingValue": 957638599390,
           "currency": "KRW"
         },
         {
           "symbol": "360750.KS",
           "name": "TIGER 미국S&P500",
           "englishName": "Mirae Asset Maps Management - Mirae Asset Tiger S&P500 ETF",
-          "price": 23630,
-          "changePct": 0.17,
-          "volume": 21233827,
-          "avgVolume": 24464935,
+          "price": 23095,
+          "changePct": -2.26,
+          "volume": 21069617,
+          "avgVolume": 24105923,
           "marketCap": null,
-          "tradingValue": 501755332010,
+          "tradingValue": 486602804615,
+          "currency": "KRW"
+        },
+        {
+          "symbol": "229200.KS",
+          "name": "KODEX 코스닥150",
+          "englishName": "KODEX KOSDAQ 150",
+          "price": 11250,
+          "changePct": -4.94,
+          "volume": 37573610,
+          "avgVolume": 49757134,
+          "marketCap": null,
+          "tradingValue": 422703112500,
           "currency": "KRW"
         },
         {
           "symbol": "133690.KS",
           "name": "TIGER 미국달러선물레버리지",
           "englishName": "Mirae Asset TIGER USA NASDAQ 100 ETF",
-          "price": 155000,
-          "changePct": 0.57,
-          "volume": 2849010,
-          "avgVolume": 3372406,
+          "price": 151275,
+          "changePct": -2.4,
+          "volume": 2641696,
+          "avgVolume": 3314251,
           "marketCap": null,
-          "tradingValue": 441596550000,
+          "tradingValue": 399622562400,
+          "currency": "KRW"
+        },
+        {
+          "symbol": "102110.KS",
+          "name": "TIGER 200",
+          "englishName": "Mirae Asset TIGER 200 ETF",
+          "price": 78600,
+          "changePct": -5.91,
+          "volume": 4513425,
+          "avgVolume": 8421731,
+          "marketCap": null,
+          "tradingValue": 354755205000,
           "currency": "KRW"
         },
         {
           "symbol": "091160.KS",
           "name": "KODEX 반도체",
           "englishName": "Kodex Semicon",
-          "price": 91625,
-          "changePct": 1.96,
-          "volume": 1616532,
-          "avgVolume": 2086406,
+          "price": 85340,
+          "changePct": -6.86,
+          "volume": 1630422,
+          "avgVolume": 2034198,
           "marketCap": null,
-          "tradingValue": 148114744500,
+          "tradingValue": 139140213480,
+          "currency": "KRW"
+        },
+        {
+          "symbol": "252670.KS",
+          "name": "KODEX 코스닥150레버리지",
+          "englishName": "Samsung Kodex F Kospi 200 Inverse2x ETF",
+          "price": 115,
+          "changePct": 11.65,
+          "volume": 385159580,
+          "avgVolume": 8125765701,
+          "marketCap": null,
+          "tradingValue": 44293351700,
           "currency": "KRW"
         },
         {
           "symbol": "381170.KS",
           "name": "TIGER 미국나스닥100",
           "englishName": "Mirae Asset Maps Management - Tiger US Tech Top 10 Index ETF",
-          "price": 25855,
-          "changePct": 0.23,
-          "volume": 1158911,
-          "avgVolume": 859018,
+          "price": 25145,
+          "changePct": -2.75,
+          "volume": 818198,
+          "avgVolume": 892339,
           "marketCap": null,
-          "tradingValue": 29963643905,
+          "tradingValue": 20573588710,
           "currency": "KRW"
         },
         {
           "symbol": "139260.KS",
           "name": "TIGER 200 IT",
           "englishName": "Mirae Asset TIGER 200 IT ETF",
-          "price": 102035,
-          "changePct": 2.5,
-          "volume": 98337,
-          "avgVolume": 270714,
+          "price": 94790,
+          "changePct": -7.1,
+          "volume": 142437,
+          "avgVolume": 251561,
           "marketCap": null,
-          "tradingValue": 10033815795,
-          "currency": "KRW"
-        },
-        {
-          "symbol": "102970.KS",
-          "name": "KODEX 골드선물(H)",
-          "englishName": "Samsung Kodex Securities ETF - Equity",
-          "price": 15710,
-          "changePct": 2.15,
-          "volume": 444620,
-          "avgVolume": 912861,
-          "marketCap": null,
-          "tradingValue": 6984980200,
-          "currency": "KRW"
-        },
-        {
-          "symbol": "117700.KS",
-          "name": "KODEX 건설",
-          "englishName": "KODEX Constructions",
-          "price": 6035,
-          "changePct": 0.92,
-          "volume": 1081859,
-          "avgVolume": 1615785,
-          "marketCap": null,
-          "tradingValue": 6529019065,
-          "currency": "KRW"
-        },
-        {
-          "symbol": "091170.KS",
-          "name": "KODEX 은행",
-          "englishName": "Kodex Banks",
-          "price": 14840,
-          "changePct": -1.13,
-          "volume": 403438,
-          "avgVolume": 420305,
-          "marketCap": null,
-          "tradingValue": 5987019920,
-          "currency": "KRW"
-        },
-        {
-          "symbol": "305540.KS",
-          "name": "TIGER 2차전지TOP10",
-          "englishName": "Mirae Asset Management - Tiger Secondary Battery ETF",
-          "price": 16545,
-          "changePct": 1.13,
-          "volume": 232298,
-          "avgVolume": 545815,
-          "marketCap": null,
-          "tradingValue": 3843370410,
+          "tradingValue": 13501603230,
           "currency": "KRW"
         },
         {
           "symbol": "069660.KS",
           "name": "KOSEF 200",
           "englishName": "KOSEF 200",
-          "price": 83525,
-          "changePct": 2.38,
-          "volume": 33596,
-          "avgVolume": 78587,
+          "price": 78450,
+          "changePct": -6.08,
+          "volume": 90245,
+          "avgVolume": 73588,
           "marketCap": null,
-          "tradingValue": 2806105900,
+          "tradingValue": 7079720250,
           "currency": "KRW"
         },
         {
-          "symbol": "379780.KS",
-          "name": "KODEX 미국나스닥100TR",
-          "englishName": "KB Rise S&P 500 Etf",
-          "price": 20655,
-          "changePct": 0.12,
-          "volume": 130295,
-          "avgVolume": 182009,
+          "symbol": "117700.KS",
+          "name": "KODEX 건설",
+          "englishName": "KODEX Constructions",
+          "price": 5775,
+          "changePct": -4.31,
+          "volume": 1096577,
+          "avgVolume": 1556460,
           "marketCap": null,
-          "tradingValue": 2691243225,
+          "tradingValue": 6332732175,
+          "currency": "KRW"
+        },
+        {
+          "symbol": "091170.KS",
+          "name": "KODEX 은행",
+          "englishName": "Kodex Banks",
+          "price": 13945,
+          "changePct": -6.03,
+          "volume": 424916,
+          "avgVolume": 418431,
+          "marketCap": null,
+          "tradingValue": 5925453620,
+          "currency": "KRW"
+        },
+        {
+          "symbol": "102970.KS",
+          "name": "KODEX 골드선물(H)",
+          "englishName": "Samsung Kodex Securities ETF - Equity",
+          "price": 14925,
+          "changePct": -5,
+          "volume": 294540,
+          "avgVolume": 860834,
+          "marketCap": null,
+          "tradingValue": 4396009500,
+          "currency": "KRW"
+        },
+        {
+          "symbol": "305540.KS",
+          "name": "TIGER 2차전지TOP10",
+          "englishName": "Mirae Asset Management - Tiger Secondary Battery ETF",
+          "price": 15900,
+          "changePct": -3.9,
+          "volume": 258805,
+          "avgVolume": 510980,
+          "marketCap": null,
+          "tradingValue": 4114999500,
           "currency": "KRW"
         },
         {
           "symbol": "132030.KS",
           "name": "KODEX 자동차",
           "englishName": "Samsung KODEX Gold Futures Special Asset ETF - Gold-Derivatives (H)",
-          "price": 21020,
-          "changePct": 0.53,
-          "volume": 121097,
-          "avgVolume": 133350,
+          "price": 20325,
+          "changePct": -3.31,
+          "volume": 186875,
+          "avgVolume": 131989,
           "marketCap": null,
-          "tradingValue": 2545458940,
+          "tradingValue": 3798234375,
           "currency": "KRW"
         },
         {
-          "symbol": "157450.KS",
-          "name": "TIGER Fn반도체TOP10",
-          "englishName": "Mirae Asset TIGER Money Market ETF",
-          "price": 110775,
-          "changePct": 0.02,
-          "volume": 19925,
-          "avgVolume": 9095,
+          "symbol": "379780.KS",
+          "name": "KODEX 미국나스닥100TR",
+          "englishName": "KB Rise S&P 500 Etf",
+          "price": 20190,
+          "changePct": -2.25,
+          "volume": 135329,
+          "avgVolume": 176263,
           "marketCap": null,
-          "tradingValue": 2207191875,
+          "tradingValue": 2732292510,
           "currency": "KRW"
         },
         {
           "symbol": "153130.KS",
           "name": "KODEX 단기채권",
           "englishName": "KODEX KRW Cash",
-          "price": 113455,
-          "changePct": 0.03,
-          "volume": 10844,
-          "avgVolume": 17658,
+          "price": 113460,
+          "changePct": 0,
+          "volume": 16965,
+          "avgVolume": 16901,
           "marketCap": null,
-          "tradingValue": 1230306020,
+          "tradingValue": 1924848900,
+          "currency": "KRW"
+        },
+        {
+          "symbol": "148070.KS",
+          "name": "TIGER 코스닥150",
+          "englishName": "KOSEF 10yr KTB",
+          "price": 111130,
+          "changePct": 0.73,
+          "volume": 15206,
+          "avgVolume": 23243,
+          "marketCap": null,
+          "tradingValue": 1689842780,
           "currency": "KRW"
         }
       ],
       "picks": [
         {
-          "symbol": "122630.KS",
-          "name": "KODEX 레버리지",
-          "price": 58780,
-          "changePct": 4.08,
-          "volume": 23906824,
-          "score": 84,
+          "symbol": "114800.KS",
+          "name": "KODEX 인버스",
+          "price": 1307,
+          "changePct": 6.09,
+          "volume": 732699770,
+          "score": 80,
           "tags": [
-            "상승 모멘텀",
-            "뉴스 재료"
+            "상승 모멘텀"
           ],
-          "reason": "KODEX 레버리지은(는) 전일 대비 +4.08%이며, 거래량은 평균 대비 0.99배입니다. 관련 뉴스: 미 FBI 국장, 트럼프 관세유예 날 '반도체X3 레버리지' 베팅",
+          "reason": "KODEX 인버스은(는) 전일 대비 +6.09%이며, 거래량은 평균 대비 0.61배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
-          "relatedNews": [
-            {
-              "title": "미 FBI 국장, 트럼프 관세유예 날 '반도체X3 레버리지' 베팅",
-              "link": "https://www.yna.co.kr/view/AKR20261210135800009",
-              "pubDate": "Thu, 10 Dec 2026 14:56:20 +0900"
-            }
-          ]
+          "relatedNews": []
         },
         {
-          "symbol": "091160.KS",
-          "name": "KODEX 반도체",
-          "price": 91625,
-          "changePct": 1.96,
-          "volume": 1616532,
-          "score": 72,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "KODEX 반도체은(는) 전일 대비 +1.96%이며, 거래량은 평균 대비 0.77배입니다. 관련 뉴스: KB증권 \"반도체, 中 증설 차질 불가피…공급 부족 장기화할 듯\"",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "KB증권 \"반도체, 中 증설 차질 불가피…공급 부족 장기화할 듯\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211029900008",
-              "pubDate": "Fri, 11 Dec 2026 08:52:25 +0900"
-            },
-            {
-              "title": "AMRO, 내년 한국 성장률 4.0%로 상향…\"반도체 수요 강세 유지\"(종합)",
-              "link": "https://www.yna.co.kr/view/AKR20261210126351002",
-              "pubDate": "Thu, 10 Dec 2026 16:33:55 +0900"
-            },
-            {
-              "title": "코스피, 美반도체 강세에 1.7% 상승 5,351 마감…코스닥 1%대↑(종합)",
-              "link": "https://www.yna.co.kr/view/AKR20261210149451008",
-              "pubDate": "Thu, 10 Dec 2026 16:04:37 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "139260.KS",
-          "name": "TIGER 200 IT",
-          "price": 102035,
-          "changePct": 2.5,
-          "volume": 98337,
-          "score": 70,
+          "symbol": "252670.KS",
+          "name": "KODEX 코스닥150레버리지",
+          "price": 115,
+          "changePct": 11.65,
+          "volume": 385159580,
+          "score": 80,
           "tags": [
             "상승 모멘텀"
           ],
-          "reason": "TIGER 200 IT은(는) 전일 대비 +2.5%이며, 거래량은 평균 대비 0.36배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "reason": "KODEX 코스닥150레버리지은(는) 전일 대비 +11.65%이며, 거래량은 평균 대비 0.05배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
           "relatedNews": []
         },
         {
-          "symbol": "069660.KS",
-          "name": "KOSEF 200",
-          "price": 83525,
-          "changePct": 2.38,
-          "volume": 33596,
-          "score": 69,
-          "tags": [
-            "상승 모멘텀"
-          ],
-          "reason": "KOSEF 200은(는) 전일 대비 +2.38%이며, 거래량은 평균 대비 0.43배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "102110.KS",
-          "name": "TIGER 200",
-          "price": 83535,
-          "changePct": 2.15,
-          "volume": 6136915,
-          "score": 68,
-          "tags": [
-            "상승 모멘텀"
-          ],
-          "reason": "TIGER 200은(는) 전일 대비 +2.15%이며, 거래량은 평균 대비 0.7배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "102970.KS",
-          "name": "KODEX 골드선물(H)",
-          "price": 15710,
-          "changePct": 2.15,
-          "volume": 444620,
-          "score": 68,
-          "tags": [
-            "상승 모멘텀"
-          ],
-          "reason": "KODEX 골드선물(H)은(는) 전일 대비 +2.15%이며, 거래량은 평균 대비 0.49배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "069500.KS",
-          "name": "KODEX 200",
-          "price": 83695,
-          "changePct": 2.04,
-          "volume": 16811182,
-          "score": 67,
-          "tags": [
-            "상승 모멘텀"
-          ],
-          "reason": "KODEX 200은(는) 전일 대비 +2.04%이며, 거래량은 평균 대비 0.77배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "117700.KS",
-          "name": "KODEX 건설",
-          "price": 6035,
-          "changePct": 0.92,
-          "volume": 1081859,
-          "score": 66,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "KODEX 건설은(는) 전일 대비 +0.92%이며, 거래량은 평균 대비 0.67배입니다. 관련 뉴스: 정부, 국내 건설사 중미 인프라 수주 지원…시장 다변화",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "정부, 국내 건설사 중미 인프라 수주 지원…시장 다변화",
-              "link": "https://www.yna.co.kr/view/AKR20261210120400002",
-              "pubDate": "Thu, 10 Dec 2026 15:00:00 +0900"
-            },
-            {
-              "title": "10월 건설수주, 민간 호조로 75%↑…체감경기 지수는 부진",
-              "link": "https://www.yna.co.kr/view/AKR20261210107200003",
-              "pubDate": "Thu, 10 Dec 2026 12:56:55 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "157450.KS",
-          "name": "TIGER Fn반도체TOP10",
-          "price": 110775,
-          "changePct": 0.02,
-          "volume": 19925,
-          "score": 65,
-          "tags": [
-            "거래량 급증"
-          ],
-          "reason": "TIGER Fn반도체TOP10은(는) 전일 대비 +0.02%이며, 거래량은 평균 대비 2.19배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "132030.KS",
-          "name": "KODEX 자동차",
-          "price": 21020,
-          "changePct": 0.53,
-          "volume": 121097,
-          "score": 63,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "KODEX 자동차은(는) 전일 대비 +0.53%이며, 거래량은 평균 대비 0.91배입니다. 관련 뉴스: [경제스냅] 손해보험 사회공헌협의회, 섬 지역 자동차 경정비 키트 지원",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "[경제스냅] 손해보험 사회공헌협의회, 섬 지역 자동차 경정비 키트 지원",
-              "link": "https://www.yna.co.kr/view/AKR20261210125900002",
-              "pubDate": "Thu, 10 Dec 2026 14:23:47 +0900"
-            },
-            {
-              "title": "'中자동차 상륙금지법' 美하원 통과…中 \"공급망안정 훼손\" 반발(종합)",
-              "link": "https://www.yna.co.kr/view/AKR20261210054851009",
-              "pubDate": "Thu, 10 Dec 2026 16:21:36 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "305540.KS",
-          "name": "TIGER 2차전지TOP10",
-          "price": 16545,
-          "changePct": 1.13,
-          "volume": 232298,
-          "score": 62,
+          "symbol": "148070.KS",
+          "name": "TIGER 코스닥150",
+          "price": 111130,
+          "changePct": 0.73,
+          "volume": 15206,
+          "score": 59,
           "tags": [
             "관심 종목"
           ],
-          "reason": "TIGER 2차전지TOP10은(는) 전일 대비 +1.13%이며, 거래량은 평균 대비 0.43배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "229200.KS",
-          "name": "KODEX 코스닥150",
-          "price": 11835,
-          "changePct": 1.02,
-          "volume": 45549107,
-          "score": 61,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "KODEX 코스닥150은(는) 전일 대비 +1.02%이며, 거래량은 평균 대비 0.91배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "381170.KS",
-          "name": "TIGER 미국나스닥100",
-          "price": 25855,
-          "changePct": 0.23,
-          "volume": 1158911,
-          "score": 60,
-          "tags": [
-            "거래량 급증"
-          ],
-          "reason": "TIGER 미국나스닥100은(는) 전일 대비 +0.23%이며, 거래량은 평균 대비 1.35배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "133690.KS",
-          "name": "TIGER 미국달러선물레버리지",
-          "price": 155000,
-          "changePct": 0.57,
-          "volume": 2849010,
-          "score": 58,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "TIGER 미국달러선물레버리지은(는) 전일 대비 +0.57%이며, 거래량은 평균 대비 0.84배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "360750.KS",
-          "name": "TIGER 미국S&P500",
-          "price": 23630,
-          "changePct": 0.17,
-          "volume": 21233827,
-          "score": 56,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "TIGER 미국S&P500은(는) 전일 대비 +0.17%이며, 거래량은 평균 대비 0.87배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "379780.KS",
-          "name": "KODEX 미국나스닥100TR",
-          "price": 20655,
-          "changePct": 0.12,
-          "volume": 130295,
-          "score": 56,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "KODEX 미국나스닥100TR은(는) 전일 대비 +0.12%이며, 거래량은 평균 대비 0.72배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "TIGER 코스닥150은(는) 전일 대비 +0.73%이며, 거래량은 평균 대비 0.65배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "153130.KS",
           "name": "KODEX 단기채권",
-          "price": 113455,
-          "changePct": 0.03,
-          "volume": 10844,
+          "price": 113460,
+          "changePct": 0,
+          "volume": 16965,
           "score": 55,
           "tags": [
             "관심 종목"
           ],
-          "reason": "KODEX 단기채권은(는) 전일 대비 +0.03%이며, 거래량은 평균 대비 0.61배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "KODEX 단기채권은(는) 전일 대비 +0%이며, 거래량은 평균 대비 1배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "132030.KS",
+          "name": "KODEX 자동차",
+          "price": 20325,
+          "changePct": -3.31,
+          "volume": 186875,
+          "score": 44,
+          "tags": [
+            "조정 후 반등 주목",
+            "거래량 급증"
+          ],
+          "reason": "KODEX 자동차은(는) 전일 대비 -3.31%이며, 거래량은 평균 대비 1.42배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "069660.KS",
+          "name": "KOSEF 200",
+          "price": 78450,
+          "changePct": -6.08,
+          "volume": 90245,
+          "score": 42,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KOSEF 200은(는) 전일 대비 -6.08%이며, 거래량은 평균 대비 1.23배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "379780.KS",
+          "name": "KODEX 미국나스닥100TR",
+          "price": 20190,
+          "changePct": -2.25,
+          "volume": 135329,
+          "score": 42,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KODEX 미국나스닥100TR은(는) 전일 대비 -2.25%이며, 거래량은 평균 대비 0.77배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "360750.KS",
+          "name": "TIGER 미국S&P500",
+          "price": 23095,
+          "changePct": -2.26,
+          "volume": 21069617,
+          "score": 41,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "TIGER 미국S&P500은(는) 전일 대비 -2.26%이며, 거래량은 평균 대비 0.87배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "133690.KS",
+          "name": "TIGER 미국달러선물레버리지",
+          "price": 151275,
+          "changePct": -2.4,
+          "volume": 2641696,
+          "score": 41,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "TIGER 미국달러선물레버리지은(는) 전일 대비 -2.4%이며, 거래량은 평균 대비 0.8배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "069500.KS",
+          "name": "KODEX 200",
+          "price": 78885,
+          "changePct": -5.75,
+          "volume": 16328381,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KODEX 200은(는) 전일 대비 -5.75%이며, 거래량은 평균 대비 0.76배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "122630.KS",
+          "name": "KODEX 레버리지",
+          "price": 51775,
+          "changePct": -11.92,
+          "volume": 19177200,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KODEX 레버리지은(는) 전일 대비 -11.92%이며, 거래량은 평균 대비 0.79배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "229200.KS",
+          "name": "KODEX 코스닥150",
+          "price": 11250,
+          "changePct": -4.94,
+          "volume": 37573610,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KODEX 코스닥150은(는) 전일 대비 -4.94%이며, 거래량은 평균 대비 0.76배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "102110.KS",
+          "name": "TIGER 200",
+          "price": 78600,
+          "changePct": -5.91,
+          "volume": 4513425,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "TIGER 200은(는) 전일 대비 -5.91%이며, 거래량은 평균 대비 0.54배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "091160.KS",
+          "name": "KODEX 반도체",
+          "price": 85340,
+          "changePct": -6.86,
+          "volume": 1630422,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KODEX 반도체은(는) 전일 대비 -6.86%이며, 거래량은 평균 대비 0.8배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "381170.KS",
+          "name": "TIGER 미국나스닥100",
+          "price": 25145,
+          "changePct": -2.75,
+          "volume": 818198,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "TIGER 미국나스닥100은(는) 전일 대비 -2.75%이며, 거래량은 평균 대비 0.92배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "139260.KS",
+          "name": "TIGER 200 IT",
+          "price": 94790,
+          "changePct": -7.1,
+          "volume": 142437,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "TIGER 200 IT은(는) 전일 대비 -7.1%이며, 거래량은 평균 대비 0.57배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "117700.KS",
+          "name": "KODEX 건설",
+          "price": 5775,
+          "changePct": -4.31,
+          "volume": 1096577,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KODEX 건설은(는) 전일 대비 -4.31%이며, 거래량은 평균 대비 0.7배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "091170.KS",
           "name": "KODEX 은행",
-          "price": 14840,
-          "changePct": -1.13,
-          "volume": 403438,
-          "score": 53,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "KODEX 은행은(는) 전일 대비 -1.13%이며, 거래량은 평균 대비 0.96배입니다. 관련 뉴스: 대신증권 \"1월 금융주, 은행 가장 선호…하나금융지주 최선호\"",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "대신증권 \"1월 금융주, 은행 가장 선호…하나금융지주 최선호\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211028100008",
-              "pubDate": "Fri, 11 Dec 2026 08:50:25 +0900"
-            },
-            {
-              "title": "한국은행 \"충남 20대 인구 연평균 1천600명 수도권 등으로 유출\"",
-              "link": "https://www.yna.co.kr/view/AKR20261210142500063",
-              "pubDate": "Thu, 10 Dec 2026 17:00:02 +0900"
-            },
-            {
-              "title": "창원시의회, 경남·부산은행 합병 반대 건의안 채택",
-              "link": "https://www.yna.co.kr/view/AKR20261210157400052",
-              "pubDate": "Thu, 10 Dec 2026 16:18:14 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "114800.KS",
-          "name": "KODEX 인버스",
-          "price": 1232,
-          "changePct": -2.07,
-          "volume": 887509685,
-          "score": 43,
-          "tags": [
-            "조정 후 반등 주목"
-          ],
-          "reason": "KODEX 인버스은(는) 전일 대비 -2.07%이며, 거래량은 평균 대비 0.72배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "252670.KS",
-          "name": "KODEX 코스닥150레버리지",
-          "price": 103,
-          "changePct": -2.83,
-          "volume": 6884966237,
+          "price": 13945,
+          "changePct": -6.03,
+          "volume": 424916,
           "score": 40,
           "tags": [
             "조정 후 반등 주목"
           ],
-          "reason": "KODEX 코스닥150레버리지은(는) 전일 대비 -2.83%이며, 거래량은 평균 대비 0.83배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "KODEX 은행은(는) 전일 대비 -6.03%이며, 거래량은 평균 대비 1.02배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "102970.KS",
+          "name": "KODEX 골드선물(H)",
+          "price": 14925,
+          "changePct": -5,
+          "volume": 294540,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "KODEX 골드선물(H)은(는) 전일 대비 -5%이며, 거래량은 평균 대비 0.34배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "305540.KS",
+          "name": "TIGER 2차전지TOP10",
+          "price": 15900,
+          "changePct": -3.9,
+          "volume": 258805,
+          "score": 40,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "TIGER 2차전지TOP10은(는) 전일 대비 -3.9%이며, 거래량은 평균 대비 0.51배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         }
@@ -1969,37 +1848,6 @@
       ],
       "picks": [
         {
-          "symbol": "TLT",
-          "name": "iShares 20+ Year Treasury",
-          "price": 82,
-          "changePct": 0.59,
-          "volume": 48851183,
-          "score": 68,
-          "tags": [
-            "거래량 급증",
-            "뉴스 재료"
-          ],
-          "reason": "iShares 20+ Year Treasury은(는) 전일 대비 +0.59%이며, 거래량은 평균 대비 1.46배입니다. 관련 뉴스: 대구 법원 연호동 신청사 내년 12월 착공·2031년 5월 준공 목표",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "대구 법원 연호동 신청사 내년 12월 착공·2031년 5월 준공 목표",
-              "link": "https://www.yna.co.kr/view/AKR20261210170500053",
-              "pubDate": "Thu, 10 Dec 2026 17:04:11 +0900"
-            },
-            {
-              "title": "한국은행 \"충남 20대 인구 연평균 1천600명 수도권 등으로 유출\"",
-              "link": "https://www.yna.co.kr/view/AKR20261210142500063",
-              "pubDate": "Thu, 10 Dec 2026 17:00:02 +0900"
-            },
-            {
-              "title": "무역협회, 2026 한-인도 비즈니스 포럼 개최",
-              "link": "https://www.yna.co.kr/view/AKR20261210160400003",
-              "pubDate": "Thu, 10 Dec 2026 16:18:21 +0900"
-            }
-          ]
-        },
-        {
           "symbol": "BND",
           "name": "Vanguard Total Bond",
           "price": 71,
@@ -2010,6 +1858,20 @@
             "거래량 급증"
           ],
           "reason": "Vanguard Total Bond은(는) 전일 대비 +0.17%이며, 거래량은 평균 대비 1.78배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "TLT",
+          "name": "iShares 20+ Year Treasury",
+          "price": 82,
+          "changePct": 0.59,
+          "volume": 48851183,
+          "score": 63,
+          "tags": [
+            "거래량 급증"
+          ],
+          "reason": "iShares 20+ Year Treasury은(는) 전일 대비 +0.59%이며, 거래량은 평균 대비 1.46배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
@@ -2028,33 +1890,6 @@
           "relatedNews": []
         },
         {
-          "symbol": "SPY",
-          "name": "SPDR S&P 500",
-          "price": 704,
-          "changePct": -2.93,
-          "volume": 69000076,
-          "score": 51,
-          "tags": [
-            "조정 후 반등 주목",
-            "거래량 급증",
-            "뉴스 재료"
-          ],
-          "reason": "SPDR S&P 500은(는) 전일 대비 -2.93%이며, 거래량은 평균 대비 1.6배입니다. 관련 뉴스: \"딥시크, 몸값 2천500억달러 목표로 내년 2월 상장 추진\"",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "\"딥시크, 몸값 2천500억달러 목표로 내년 2월 상장 추진\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211020700009",
-              "pubDate": "Fri, 11 Dec 2026 08:36:30 +0900"
-            },
-            {
-              "title": "'불륜의 대가' 젠슨황 연봉 1달러…주식보상 2천500억원 박탈(종합3보)",
-              "link": "https://www.yna.co.kr/view/AKR20261210027353009",
-              "pubDate": "Thu, 10 Dec 2026 17:04:29 +0900"
-            }
-          ]
-        },
-        {
           "symbol": "XLE",
           "name": "Energy Select",
           "price": 62,
@@ -2069,30 +1904,19 @@
           "relatedNews": []
         },
         {
-          "symbol": "VOO",
-          "name": "Vanguard S&P 500",
-          "price": 647,
-          "changePct": -2.91,
-          "volume": 12985359,
-          "score": 48,
+          "symbol": "SPY",
+          "name": "SPDR S&P 500",
+          "price": 704,
+          "changePct": -2.93,
+          "volume": 69000076,
+          "score": 46,
           "tags": [
             "조정 후 반등 주목",
-            "뉴스 재료"
+            "거래량 급증"
           ],
-          "reason": "Vanguard S&P 500은(는) 전일 대비 -2.91%이며, 거래량은 평균 대비 1.27배입니다. 관련 뉴스: \"딥시크, 몸값 2천500억달러 목표로 내년 2월 상장 추진\"",
+          "reason": "SPDR S&P 500은(는) 전일 대비 -2.93%이며, 거래량은 평균 대비 1.6배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "\"딥시크, 몸값 2천500억달러 목표로 내년 2월 상장 추진\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211020700009",
-              "pubDate": "Fri, 11 Dec 2026 08:36:30 +0900"
-            },
-            {
-              "title": "'불륜의 대가' 젠슨황 연봉 1달러…주식보상 2천500억원 박탈(종합3보)",
-              "link": "https://www.yna.co.kr/view/AKR20261210027353009",
-              "pubDate": "Thu, 10 Dec 2026 17:04:29 +0900"
-            }
-          ]
+          "relatedNews": []
         },
         {
           "symbol": "IWM",
@@ -2228,6 +2052,20 @@
           "relatedNews": []
         },
         {
+          "symbol": "VOO",
+          "name": "Vanguard S&P 500",
+          "price": 647,
+          "changePct": -2.91,
+          "volume": 12985359,
+          "score": 43,
+          "tags": [
+            "조정 후 반등 주목"
+          ],
+          "reason": "Vanguard S&P 500은(는) 전일 대비 -2.91%이며, 거래량은 평균 대비 1.27배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
           "symbol": "GLD",
           "name": "SPDR Gold",
           "price": 338,
@@ -2301,867 +2139,11 @@
     },
     "economy": {
       "title": "오늘의 경제키워드",
-      "items": [
-        {
-          "title": "중기중앙회, 중소기업 AI 전환 활성화 정책과제 15건 제안",
-          "link": "https://www.yna.co.kr/view/AKR20261211028700030",
-          "pubDate": "Fri, 11 Dec 2026 08:55:22 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": 0.49
-            }
-          ]
-        },
-        {
-          "title": "KB증권 \"반도체, 中 증설 차질 불가피…공급 부족 장기화할 듯\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211029900008",
-          "pubDate": "Fri, 11 Dec 2026 08:52:25 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "042700.KS",
-              "name": "한미반도체",
-              "changePct": -0.64
-            }
-          ]
-        },
-        {
-          "title": "대신증권 \"1월 금융주, 은행 가장 선호…하나금융지주 최선호\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211028100008",
-          "pubDate": "Fri, 11 Dec 2026 08:50:25 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "105560.KS",
-              "name": "KB금융",
-              "changePct": -0.58
-            },
-            {
-              "symbol": "055550.KS",
-              "name": "신한지주",
-              "changePct": -1.29
-            },
-            {
-              "symbol": "086790.KS",
-              "name": "하나금융지주",
-              "changePct": -0.95
-            }
-          ]
-        },
-        {
-          "title": "SK증권 \"상속·증여세법 개정…지주회사 주주환원 확대 기대\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211027400008",
-          "pubDate": "Fri, 11 Dec 2026 08:34:04 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "이마트, 제철 제주 특산물 할인전…예년보다 일주일 당겨",
-          "link": "https://www.yna.co.kr/view/AKR20261211023800030",
-          "pubDate": "Fri, 11 Dec 2026 08:31:32 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "대신증권 \"제약업 투자의견 '비중확대'…한미약품 최선호\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211027100008",
-          "pubDate": "Fri, 11 Dec 2026 08:30:44 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "KBS부산 특별기획 '취약세대' 오늘 방영…일자리 위기 청년 조명",
-          "link": "https://www.yna.co.kr/view/AKR20261211019800051",
-          "pubDate": "Fri, 11 Dec 2026 08:21:11 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "[부산소식] 부산국제금융센터 핀테크허브 성과보고회",
-          "link": "https://www.yna.co.kr/view/AKR20261211019400051",
-          "pubDate": "Fri, 11 Dec 2026 08:19:32 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "105560.KS",
-              "name": "KB금융",
-              "changePct": -0.58
-            },
-            {
-              "symbol": "055550.KS",
-              "name": "신한지주",
-              "changePct": -1.29
-            },
-            {
-              "symbol": "086790.KS",
-              "name": "하나금융지주",
-              "changePct": -0.95
-            }
-          ]
-        },
-        {
-          "title": "부산연구개발특구 기업 2곳, 올해 우수·명예 연구소기업 선정",
-          "link": "https://www.yna.co.kr/view/AKR20261211019300051",
-          "pubDate": "Fri, 11 Dec 2026 08:14:12 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "IBK증권, LS에코에너지 목표가↓…\"내년 고성장세 지속 전망\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211024600008",
-          "pubDate": "Fri, 11 Dec 2026 08:14:11 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "096770.KS",
-              "name": "SK이노베이션",
-              "changePct": -0.8
-            }
-          ]
-        },
-        {
-          "title": "광동제약, 스마트 생태공장 구축…친환경 제조 인프라 고도화",
-          "link": "https://www.yna.co.kr/view/AKR20261211024400017",
-          "pubDate": "Fri, 11 Dec 2026 08:11:34 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "[마켓뷰] '슈퍼 목요일' 선방한 코스피, 美증시 급락에 약세 전망",
-          "link": "https://www.yna.co.kr/view/AKR20261211019500008",
-          "pubDate": "Fri, 11 Dec 2026 07:56:49 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "[연합뉴스 이 시각 헤드라인] - 07:30",
-          "link": "https://www.yna.co.kr/view/AKR20261211014700011",
-          "pubDate": "Fri, 11 Dec 2026 07:30:00 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "서초구, 생명보험사회공헌재단과 'AI 마음건강 상담서비스' 맞손",
-          "link": "https://www.yna.co.kr/view/AKR20261211013400004",
-          "pubDate": "Fri, 11 Dec 2026 06:59:05 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": 0.49
-            }
-          ]
-        },
-        {
-          "title": "[OECD 30년] ③ 성장 신화 넘어 다음 30년…한국 경제 대전환 과제",
-          "link": "https://www.yna.co.kr/view/AKR20261210196900002",
-          "pubDate": "Fri, 11 Dec 2026 06:13:03 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "[OECD 30년] ② 경제는 선진국…삶의 질은 여전히 숙제",
-          "link": "https://www.yna.co.kr/view/AKR20261210174000002",
-          "pubDate": "Fri, 11 Dec 2026 06:13:03 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "[OECD 30년] ① 수출 5.5배·GDP 2.9배…세계 제조·혁신 강국으로",
-          "link": "https://www.yna.co.kr/view/AKR20261210176300003",
-          "pubDate": "Fri, 11 Dec 2026 06:13:01 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "한국경제硏·한중과기협력센터, 중국 과학기술 전망 서적 발간",
-          "link": "https://www.yna.co.kr/view/AKR20261210154600003",
-          "pubDate": "Fri, 11 Dec 2026 06:00:07 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "北 과일가공품 '대동강' 국제상표 등록…中·러에 상표보호 요구",
-          "link": "https://www.yna.co.kr/view/AKR20261210161900504",
-          "pubDate": "Fri, 11 Dec 2026 06:00:06 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "DL케미칼, 여천NCC 주식 1조1천742억원에 추가취득…지분율 50%",
-          "link": "https://www.yna.co.kr/view/AKR20261210184200008",
-          "pubDate": "Thu, 10 Dec 2026 21:36:51 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        }
-      ]
+      "items": []
     },
     "world": {
       "title": "오늘의 세계주요뉴스",
-      "items": [
-        {
-          "title": "MLB 캑터스리그 \"스프링캠프 취소되면 애리조나 경제 큰 타격\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211030800007",
-          "pubDate": "Fri, 11 Dec 2026 08:48:10 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "\"딥시크, 몸값 2천500억달러 목표로 내년 2월 상장 추진\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211020700009",
-          "pubDate": "Fri, 11 Dec 2026 08:36:30 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "MLB 노사, 직장폐쇄 후 첫 협상 빈손으로 종료…다음 주 또 대면",
-          "link": "https://www.yna.co.kr/view/AKR20261211027000007",
-          "pubDate": "Fri, 11 Dec 2026 08:31:14 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "\"자금조달 난항 엔스케일, 데이터센터 부지 매각도 검토\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211022100009",
-          "pubDate": "Fri, 11 Dec 2026 08:28:43 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "트럼프, 이스라엘 아이젠코트에 축하 전화…\"탁월한 총리될 것\"(종합)",
-          "link": "https://www.yna.co.kr/view/AKR20261211002951071",
-          "pubDate": "Fri, 11 Dec 2026 08:21:32 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "美, 은행 자본규제 대폭 개편…손실 대비 자본 부담 낮춘다",
-          "link": "https://www.yna.co.kr/view/AKR20261211019000072",
-          "pubDate": "Fri, 11 Dec 2026 08:17:34 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "105560.KS",
-              "name": "KB금융",
-              "changePct": -0.58
-            },
-            {
-              "symbol": "055550.KS",
-              "name": "신한지주",
-              "changePct": -1.29
-            },
-            {
-              "symbol": "086790.KS",
-              "name": "하나금융지주",
-              "changePct": -0.95
-            }
-          ]
-        },
-        {
-          "title": "유럽 초점 美장거리타격부대, 태평양 다영역작전 지원 재배치",
-          "link": "https://www.yna.co.kr/view/AKR20261211018900071",
-          "pubDate": "Fri, 11 Dec 2026 08:02:39 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "'아메리칸 파이' 싱어송라이터 돈 매클레인 별세…향년 81세",
-          "link": "https://www.yna.co.kr/view/AKR20261211017200075",
-          "pubDate": "Fri, 11 Dec 2026 07:46:04 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "뉴욕증시, AI 자금 불안에 긴축 우려까지…3% 안팎 급락(종합)",
-          "link": "https://www.yna.co.kr/view/AKR20261211009252072",
-          "pubDate": "Fri, 11 Dec 2026 07:24:20 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": 0.49
-            }
-          ]
-        },
-        {
-          "title": "트럼프, 중범죄 소년범에 성인 형사절차 적용 행정명령(종합)",
-          "link": "https://www.yna.co.kr/view/AKR20261211003951071",
-          "pubDate": "Fri, 11 Dec 2026 07:12:58 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "에콰도르 정부 \"갱단, 희생자 실종 처리에 악어 이용\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211011700087",
-          "pubDate": "Fri, 11 Dec 2026 06:46:37 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "美보험사 CEO 살해범, 살인재판 못피해…법원 \"이중처벌 아냐\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211007500072",
-          "pubDate": "Fri, 11 Dec 2026 06:39:03 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "美의회, 韓 등 전세계 미군기지서 중국車 출입금지 추진",
-          "link": "https://www.yna.co.kr/view/AKR20261211008800071",
-          "pubDate": "Fri, 11 Dec 2026 06:34:19 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "뉴욕증시, 추가 긴축·AI 투자 불안에 일제히 급락…다우 3.1%↓",
-          "link": "https://www.yna.co.kr/view/AKR20261211009251072",
-          "pubDate": "Fri, 11 Dec 2026 06:16:11 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": 0.49
-            }
-          ]
-        },
-        {
-          "title": "눈 줄자 사슴 늘었다…온난화의 역습에 日 농가 '한숨'",
-          "link": "https://www.yna.co.kr/view/AKR20261210182900009",
-          "pubDate": "Fri, 11 Dec 2026 06:13:01 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "위성락 \"美와 핵잠·핵연료농축 협의 신속 재개키로 합의\"(종합)",
-          "link": "https://www.yna.co.kr/view/AKR20261211005352071",
-          "pubDate": "Fri, 11 Dec 2026 06:06:46 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "[속보] 뉴욕증시, 고물가·긴축 우려에 일제히 약 3% 급락",
-          "link": "https://www.yna.co.kr/view/AKR20261211009200072",
-          "pubDate": "Fri, 11 Dec 2026 06:03:28 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "이스라엘 참모총장 출신 아이젠코트, 정권교체…네타냐후 실각(종합2보)",
-          "link": "https://www.yna.co.kr/view/AKR20261211007351079",
-          "pubDate": "Fri, 11 Dec 2026 06:00:17 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        },
-        {
-          "title": "국제유가, 중동 유조선 피격 우려 속 공급과잉 부담…혼조 마감",
-          "link": "https://www.yna.co.kr/view/AKR20261211008100072",
-          "pubDate": "Fri, 11 Dec 2026 06:00:16 +0900",
-          "relatedStocks": []
-        },
-        {
-          "title": "위성락, 美의회 '전작권 견제'에 \"종래 흐름에 큰 영향없어\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211007900071",
-          "pubDate": "Fri, 11 Dec 2026 05:57:05 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 2.47
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 3.17
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 1.28
-            }
-          ]
-        }
-      ]
+      "items": []
     }
   },
   "fetchStats": {
@@ -3169,8 +2151,8 @@
     "usStocks": 23,
     "krEtfs": 23,
     "usEtfs": 24,
-    "economyRss": 120,
-    "worldRss": 120
+    "economyRss": 0,
+    "worldRss": 0
   },
   "note": "가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다."
 }
