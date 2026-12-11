@@ -5,7 +5,8 @@
 // or is written with price=null / "확인 불가" — never with invented prices.
 const fs = require('fs');
 const path = require('path');
-const { naverSection } = require('./naver');
+const { naverSection, naverQuotes } = require('./naver');
+const { RELATED_BY_SYMBOL } = require('./related-universe');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -214,6 +215,44 @@ async function main() {
   } else {
     console.log('analyze-picks skipped: no GEMINI_API_KEY (rule-based picks kept)');
   }
+  // Fill changePct for Gemini-picked related stocks whose symbols are
+  // outside the section-1 universe (no quote yet): Naver batch first,
+  // Yahoo per-symbol fallback. Symbols with no quote anywhere are
+  // dropped; a headline left with none gets its rule-based list back
+  // (from the in-memory pre-AI data). No-key runs skip this: rule-based
+  // related stocks already have changePct filled in.
+  // `saved` is the on-disk data (possibly AI-modified); `ruleData` is the
+  // in-memory pre-AI data. Mutates + returns saved. Exported for tests.
+  try {
+    const saved = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    await fillRelatedQuotes(saved, data);
+    fs.writeFileSync(outPath, JSON.stringify(saved, null, 2));
+  } catch (e) { console.log('related quotes fill skipped:', String(e).slice(0, 200)); }
+}
+
+async function fillRelatedQuotes(saved, ruleData) {
+  const need = new Set();
+  for (const key of ['economy', 'world']) for (const it of (saved.sections?.[key]?.items || [])) for (const s of (it.relatedStocks || [])) if (s.changePct == null && s.symbol) need.add(s.symbol);
+  if (!need.size) return { filled: 0, restored: 0 };
+  const quotes = {};
+  try { Object.assign(quotes, await naverQuotes([...need])); } catch (e) { console.log('related quotes: naver failed, Yahoo fallback:', String(e).slice(0, 120)); }
+  const missing = [...need].filter((s) => !quotes[s]);
+  for (let i = 0; i < missing.length; i += 6) {
+    await Promise.all(missing.slice(i, i + 6).map(async (s) => { const q = await yahooQuote(s, RELATED_BY_SYMBOL[s]?.name || s); if (q) quotes[s] = q; }));
+  }
+  let filled = 0, restored = 0;
+  for (const key of ['economy', 'world']) {
+    saved.sections[key].items.forEach((it, idx) => {
+      const kept = (it.relatedStocks || []).filter((s) => {
+        if (quotes[s.symbol]) { s.changePct = quotes[s.symbol].changePct; filled++; return true; }
+        return s.changePct != null; // keep entries that already had a change
+      });
+      it.relatedStocks = kept.length ? kept : (ruleData.sections[key].items[idx]?.relatedStocks || []);
+      if (!kept.length) restored++;
+    });
+  }
+  console.log(`related quotes: filled ${filled}, restored rule-based for ${restored} headlines`);
+  return { filled, restored };
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { main };
+module.exports = { main, fillRelatedQuotes };
