@@ -13,8 +13,10 @@
 //   headlines already in data.json (links are taken from data, never
 //   invented by the model).
 //   Also adds a one-sentence summary to economy/world news items, and
-//   picks related stocks per headline from the candidate universe in
-//   related-universe.js (validated: only listed symbols are ever used).
+//   picks related stocks per headline from the combined Korean+US candidate
+//   universe in related-universe.js (validated: only listed symbols are
+//   ever used). US stocks are expected for world news where no Korean
+//   stock is really related; prices for US picks come from Yahoo Finance.
 // Env: GEMINI_API_KEY (required), GEMINI_MODEL (optional override).
 // No dependencies, Node 18+ (global fetch).
 const fs = require('fs');
@@ -39,7 +41,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function callGemini(prompt, apiKey, timeoutMs = 15000) {
   const body = {
     contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.3, maxOutputTokens: 4096, responseMimeType: 'application/json' },
+    generationConfig: { temperature: 0.3, maxOutputTokens: 8192, responseMimeType: 'application/json' },
   };
   let lastErr = null;
   for (const model of MODELS) {
@@ -192,7 +194,12 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
 function applyRelated(data, aiItems, key, offset = 0) {
   const items = data.sections?.[key]?.items || [];
   if (!items.length || !Array.isArray(aiItems)) return 0;
-  const krBySymbol = new Map((data.sections?.krStocks?.items || []).map((q) => [q.symbol, q]));
+  // Quotes already known from the section-1/2 universes (Korean from Naver,
+  // US from Yahoo): price + changePct + currency. Symbols outside those
+  // universes get changePct/price filled in later by the caller
+  // (fillRelatedQuotes in fetch-data.js / api/data.js).
+  const quoteBySymbol = new Map([...(data.sections?.krStocks?.items || []), ...(data.sections?.usStocks?.items || [])]
+    .map((q) => [q.symbol, q]));
   let applied = 0;
   for (const it of aiItems) {
     const idx = Number(it.n) - 1 - offset;
@@ -202,8 +209,13 @@ function applyRelated(data, aiItems, key, offset = 0) {
       const cand = RELATED_BY_SYMBOL[s?.symbol];
       if (!cand || seen.has(s.symbol)) continue; // drop invented / duplicate symbols
       seen.add(s.symbol);
-      const q = krBySymbol.get(s.symbol);
-      out.push({ symbol: s.symbol, name: cand.name, changePct: q ? q.changePct : null, ...(s.reason ? { why: trunc(s.reason, 25) } : {}) });
+      const q = quoteBySymbol.get(s.symbol);
+      out.push({
+        symbol: s.symbol, name: cand.name,
+        changePct: q ? q.changePct : null,
+        ...(q && q.price != null ? { price: q.price, currency: q.currency || (cand.market === 'US' ? 'USD' : 'KRW') } : { currency: cand.market === 'US' ? 'USD' : 'KRW' }),
+        ...(s.reason ? { why: trunc(s.reason, 25) } : {}),
+      });
       if (out.length >= 3) break;
     }
     if (out.length) { items[idx].relatedStocks = out; applied++; }
@@ -213,9 +225,10 @@ function applyRelated(data, aiItems, key, offset = 0) {
 
 async function analyzeRelated(data, apiKey, opts = {}) {
   const timeoutMs = opts.timeoutMs || 15000;
-  const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.themes.join(', ')}]`).join('\n');
-  const buildPrompt = (heads) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다, 관련이 깊은 한국 주식 종목을 최대 3개 골라주세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요. 관련이 약하면 빈 배열로 두세요. JSON만 출력하세요. 형식: {"items":[{"n":1,"stocks":[{"symbol":"종목코드","reason":"왜 관련 있는지 25자 이내 한국어 한 문장"}]}]} n은 제목 번호입니다.
-후보 종목 (이름, 코드, 테마):
+  const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
+  const buildPrompt = (heads) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다, 관련이 깊은 주식을 최대 3개 골라주세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요. 관련이 약하면 빈 배열로 두세요. JSON만 출력하세요. 형식: {"items":[{"n":1,"stocks":[{"symbol":"종목코드","reason":"왜 관련 있는지 25자 이내 한국어 한 문장"}]}]} n은 제목 번호입니다.
+후보 종목은 한국 주식 87개와 미국 주식 38개입니다. 국내 경제 기사에는 한국 주식을, 세계 뉴스에는 관련이 깊은 미국 주식(예: 미국 AI·반도체 기사면 엔비디아·AMD, 미국 금리 기사면 JP모건, 미국 방산 기사면 RTX·록히드마틴)도 골라주세요. 한국 종목과 직접 관련이 없는 세계 뉴스에는 억지로 한국 종목을 붙이지 말고, 관련 있는 미국 종목을 고르세요.
+후보 종목 (이름, 코드, 테마 — [미국] 표시는 미국 주식):
 ${candText}
 제목:
 ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
