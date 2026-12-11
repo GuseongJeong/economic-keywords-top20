@@ -2,10 +2,13 @@
 // (sections 5 경제키워드 / 6 세계주요뉴스).
 // Only symbols in this list may EVER be shown as a related stock: Gemini
 // picks from this list and analyze-picks.js drops anything else, so the
-// model can never invent a stock. Quotes for symbols outside the section-1
-// universe are fetched on demand (naverQuotes in naver.js, Yahoo fallback).
-// Tickers are KOSPI (.KS) / KOSDAQ (.KQ) 6-digit codes as used by Naver.
-const RELATED_UNIVERSE = [
+// model can never invent a stock. Quotes for symbols outside the section-1/2
+// universes are fetched on demand (naverQuotes in naver.js for Korean
+// symbols, Yahoo chart API for US symbols).
+// Tickers are KOSPI (.KS) / KOSDAQ (.KQ) 6-digit codes as used by Naver,
+// or plain US tickers (no suffix) quoted via Yahoo.
+// Korean stocks (87) + US stocks (38) = 125 candidates.
+const KR_UNIVERSE = [
   // 반도체
   { symbol: '005930.KS', name: '삼성전자', themes: ['반도체'] },
   { symbol: '000660.KS', name: 'SK하이닉스', themes: ['반도체', 'AI'] },
@@ -109,5 +112,66 @@ const RELATED_UNIVERSE = [
   { symbol: '034730.KS', name: 'SK', themes: ['지주'] },
   { symbol: '011200.KS', name: 'HMM', themes: ['해운', '물류'] },
 ];
+
+// US stocks (38) — picked mainly for world-news headlines where no Korean
+// stock is really related (US AI-chip story -> NVDA/AMD, US rate story ->
+// JPM, US defense story -> RTX/LMT). Names are the Korean names commonly
+// used in Korean media. `market: 'US'` marks them; Korean entries have no
+// market field (they are identified by the .KS/.KQ suffix instead).
+const US_UNIVERSE = [
+  // 반도체
+  { symbol: 'NVDA', name: '엔비디아', market: 'US', themes: ['반도체', 'AI'] },
+  { symbol: 'AMD', name: 'AMD', market: 'US', themes: ['반도체', 'AI'] },
+  { symbol: 'AVGO', name: '브로드컴', market: 'US', themes: ['반도체', 'AI'] },
+  { symbol: 'TSM', name: 'TSMC', market: 'US', themes: ['반도체'] },
+  { symbol: 'ASML', name: 'ASML', market: 'US', themes: ['반도체'] },
+  { symbol: 'INTC', name: '인텔', market: 'US', themes: ['반도체'] },
+  { symbol: 'MU', name: '마이크론', market: 'US', themes: ['반도체'] },
+  { symbol: 'QCOM', name: '퀄컴', market: 'US', themes: ['반도체', '통신'] },
+  // 빅테크
+  { symbol: 'AAPL', name: '애플', market: 'US', themes: ['빅테크'] },
+  { symbol: 'MSFT', name: '마이크로소프트', market: 'US', themes: ['빅테크', 'AI'] },
+  { symbol: 'GOOGL', name: '알파벳', market: 'US', themes: ['빅테크', 'AI'] },
+  { symbol: 'AMZN', name: '아마존', market: 'US', themes: ['빅테크', '유통'] },
+  { symbol: 'META', name: '메타', market: 'US', themes: ['빅테크', 'AI'] },
+  { symbol: 'NFLX', name: '넷플릭스', market: 'US', themes: ['빅테크', '미디어'] },
+  { symbol: 'ORCL', name: '오라클', market: 'US', themes: ['빅테크', 'AI'] },
+  { symbol: 'CRM', name: '세일즈포스', market: 'US', themes: ['빅테크'] },
+  { symbol: 'ADBE', name: '어도비', market: 'US', themes: ['빅테크', 'AI'] },
+  // 전기차 / 자동차
+  { symbol: 'TSLA', name: '테슬라', market: 'US', themes: ['전기차', '자동차'] },
+  { symbol: 'RIVN', name: '리비안', market: 'US', themes: ['전기차', '자동차'] },
+  // 금융
+  { symbol: 'JPM', name: 'JP모건', market: 'US', themes: ['금융', '은행'] },
+  { symbol: 'BAC', name: '뱅크오브아메리카', market: 'US', themes: ['금융', '은행'] },
+  { symbol: 'GS', name: '골드만삭스', market: 'US', themes: ['금융', '증권'] },
+  { symbol: 'V', name: '비자', market: 'US', themes: ['금융', '결제'] },
+  { symbol: 'MA', name: '마스터카드', market: 'US', themes: ['금융', '결제'] },
+  // 에너지
+  { symbol: 'XOM', name: '엑슨모빌', market: 'US', themes: ['에너지', '정유'] },
+  { symbol: 'CVX', name: '셰브론', market: 'US', themes: ['에너지', '정유'] },
+  // 헬스케어
+  { symbol: 'LLY', name: '일라이릴리', market: 'US', themes: ['헬스케어', '제약'] },
+  { symbol: 'UNH', name: '유나이티드헬스', market: 'US', themes: ['헬스케어', '보험'] },
+  // 소비 / 유통
+  { symbol: 'WMT', name: '월마트', market: 'US', themes: ['유통', '소비재'] },
+  { symbol: 'COST', name: '코스트코', market: 'US', themes: ['유통', '소비재'] },
+  { symbol: 'NKE', name: '나이키', market: 'US', themes: ['소비재'] },
+  // 방산 / 항공우주
+  { symbol: 'RTX', name: 'RTX', market: 'US', themes: ['방산', '항공우주'] },
+  { symbol: 'LMT', name: '록히드마틴', market: 'US', themes: ['방산', '항공우주'] },
+  { symbol: 'BA', name: '보잉', market: 'US', themes: ['항공우주', '방산'] },
+  // 기타
+  { symbol: 'PLTR', name: '팔란티어', market: 'US', themes: ['AI', '빅테크'] },
+  { symbol: 'AMAT', name: '어플라이드 머티리얼스', market: 'US', themes: ['반도체'] },
+  { symbol: 'DIS', name: '디즈니', market: 'US', themes: ['미디어', '엔터테인먼트'] },
+  { symbol: 'CAT', name: '캐터필러', market: 'US', themes: ['건설기계', '인프라'] },
+];
+
+// Combined candidate list (Korean 87 + US 38 = 125). Gemini picks from
+// this combined list; validation accepts any of these symbols.
+const RELATED_UNIVERSE = [...KR_UNIVERSE, ...US_UNIVERSE];
+// US symbols have no .KS/.KQ suffix; Korean symbols always do.
+const isUsSymbol = (symbol) => typeof symbol === 'string' && !/\.(KS|KQ)$/.test(symbol);
 const RELATED_BY_SYMBOL = Object.fromEntries(RELATED_UNIVERSE.map((c) => [c.symbol, c]));
-module.exports = { RELATED_UNIVERSE, RELATED_BY_SYMBOL };
+module.exports = { KR_UNIVERSE, US_UNIVERSE, RELATED_UNIVERSE, RELATED_BY_SYMBOL, isUsSymbol };
