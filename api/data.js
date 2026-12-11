@@ -3,7 +3,8 @@
 // cap) with Yahoo Finance fallback, Yahoo for US stocks/ETFs, Yonhap RSS.
 // No API keys. On live-source failure it returns { error, fallback:true }
 // and the frontend falls back to public/data.json (daily GitHub Action snapshot).
-const { naverSection } = require('../scripts/naver.js');
+const { naverSection, naverQuotes } = require('../scripts/naver.js');
+const { RELATED_BY_SYMBOL } = require('../scripts/related-universe.js');
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url, ms = 8000) {
@@ -84,6 +85,7 @@ module.exports = async (req, res) => {
       note: krSourceName === 'naver' ? '가격·등락률은 네이버 증권(국내주식·ETF)·Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.' : '가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.'};
     // Optional AI picks: one batched Gemini call for all 4 sections.
     // Any failure / timeout / missing key keeps the rule-based picks above.
+    const ruleRelated = { economy: data.sections.economy.items.map((h) => h.relatedStocks), world: data.sections.world.items.map((h) => h.relatedStocks) };
     if (process.env.GEMINI_API_KEY) {
       try {
         const { analyzePicks } = require('../scripts/analyze-picks.js');
@@ -94,6 +96,30 @@ module.exports = async (req, res) => {
         await deadline;
       } catch (e) { /* keep rule-based picks */ }
     }
+    // Fill changePct for Gemini-picked related stocks (Naver batch first,
+    // Yahoo per-symbol fallback); drop unquotable symbols, restore the
+    // rule-based list for headlines left empty. No-op on no-key runs.
+    try {
+      const need = new Set();
+      for (const key of ['economy', 'world']) for (const it of data.sections[key].items) for (const s of (it.relatedStocks || [])) if (s.changePct == null && s.symbol) need.add(s.symbol);
+      if (need.size) {
+        const quotes = {};
+        try { Object.assign(quotes, await naverQuotes([...need])); } catch { /* Yahoo fallback below */ }
+        const missing = [...need].filter((s) => !quotes[s]);
+        for (let i = 0; i < missing.length; i += 6) {
+          await Promise.all(missing.slice(i, i + 6).map(async (s) => { const q = await quote(s, RELATED_BY_SYMBOL[s]?.name || s); if (q) quotes[s] = q; }));
+        }
+        for (const key of ['economy', 'world']) {
+          data.sections[key].items.forEach((it, idx) => {
+            const kept = (it.relatedStocks || []).filter((s) => {
+              if (quotes[s.symbol]) { s.changePct = quotes[s.symbol].changePct; return true; }
+              return s.changePct != null;
+            });
+            it.relatedStocks = kept.length ? kept : ruleRelated[key][idx];
+          });
+        }
+      }
+    } catch { /* keep whatever related stocks are already there */ }
     res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');
     res.status(200).json(data);
   } catch(e){ res.status(502).json({error:String(e), fallback:true}); }
