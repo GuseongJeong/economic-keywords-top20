@@ -22,7 +22,13 @@
 //   US stocks are expected for world news; prices for US picks come
 //   from Yahoo Finance. The rule-based keyword map remains only as the
 //   safety net when Gemini returns nothing for a headline.
-// Env: GEMINI_API_KEY (required), GEMINI_MODEL (optional override).
+// Env: GEMINI_API_KEY and/or GROQ_API_KEY (at least one), GEMINI_MODEL /
+// GROQ_MODEL optional overrides. Gemini is tried first; when its free
+// quota is exhausted (429) or models are overloaded (503) — as in run
+// #10 on 2026-12-12, where related-stock picks applied 0 — Groq (also
+// free tier, OpenAI-compatible) takes over automatically with the same
+// prompts and validation. picksSource becomes 'gemini' or 'groq'
+// depending on which provider actually wrote the picks.
 // No dependencies, Node 18+ (global fetch).
 const fs = require('fs');
 const { RELATED_UNIVERSE, RELATED_BY_SYMBOL } = require('./related-universe');
@@ -95,7 +101,7 @@ async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
       if (cand.finishReason && cand.finishReason !== 'STOP') {
         console.log(`analyze-picks: ${model} finishReason=${cand.finishReason} (response may be truncated)`);
       }
-      return { text, model, finishReason: cand.finishReason };
+      return { text, model, provider: 'gemini', finishReason: cand.finishReason };
     } catch (e) {
       if (e.fatal) throw e;
       const why = e.name === 'AbortError' ? `timeout after ${timeoutMs}ms` : String(e.message || e).slice(0, 200);
@@ -104,6 +110,132 @@ async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
     }
   }
   throw new Error(`all Gemini models failed [${failures.join(' | ')}]`);
+}
+
+// Groq fallback provider (free tier, no card; OpenAI-compatible API).
+// Model IDs verified 2026-12-12 against Groq docs/deprecations:
+// llama-3.3-70b-versatile and llama-3.1-8b-instant were SHUT DOWN
+// 2026-08-16 — do not re-add them. Current production chain:
+// gpt-oss-120b (strongest; free 1K req/day, 200K tokens/day, 8K
+// tokens/min) → qwen3.6-27b (named Llama-70B replacement) →
+// gpt-oss-20b (fastest). Each model has its own free quota bucket, so
+// falling through the chain also escapes a per-model 429.
+const GROQ_DEFAULT_MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.6-27b', 'openai/gpt-oss-20b'];
+const GROQ_MODELS = (process.env.GROQ_MODEL ? [process.env.GROQ_MODEL, ...GROQ_DEFAULT_MODELS] : GROQ_DEFAULT_MODELS)
+  .filter((m, i, a) => m && a.indexOf(m) === i);
+const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+
+// Same contract as callGemini: returns {text, model: 'groq/<id>',
+// provider: 'groq'} or throws (fatal=true on auth errors). The API key
+// is never logged.
+async function callGroq(prompt, apiKey, timeoutMs = 15000, exclude = []) {
+  const failures = [];
+  for (const model of GROQ_MODELS) {
+    if (exclude.includes(`groq/${model}`)) continue;
+    // JSON mode + low reasoning effort where supported; if a model
+    // rejects those fields (HTTP 400), retry once with a minimal body.
+    const bodies = [
+      {
+        model, messages: [{ role: 'user', content: prompt }],
+        temperature: 0.3, max_completion_tokens: 8192,
+        response_format: { type: 'json_object' },
+        ...(model.includes('gpt-oss') ? { reasoning_effort: 'low' } : {}),
+      },
+      { model, messages: [{ role: 'user', content: prompt }], temperature: 0.3, max_completion_tokens: 8192 },
+    ];
+    let done = false;
+    for (let b = 0; b < bodies.length && !done; b++) {
+      try {
+        const c = new AbortController();
+        const t = setTimeout(() => c.abort(), timeoutMs);
+        let r;
+        try {
+          r = await fetch(GROQ_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+            body: JSON.stringify(bodies[b]), signal: c.signal,
+          });
+        } finally { clearTimeout(t); }
+        if (r.status === 401 || r.status === 403) {
+          const detail = (await r.text().catch(() => '')).slice(0, 200);
+          const e = new Error(`Groq auth error HTTP ${r.status} on groq/${model}: ${detail}`);
+          e.fatal = true; throw e;
+        }
+        if (r.status === 400 && b === 0) {
+          const detail = (await r.text().catch(() => '')).slice(0, 200);
+          console.log(`analyze-picks: groq/${model} HTTP 400 (${detail}), retrying with minimal body`);
+          continue;
+        }
+        if (!r.ok) {
+          const detail = (await r.text().catch(() => '')).slice(0, 200);
+          failures.push(`groq/${model}: HTTP ${r.status} ${detail}`.trim());
+          console.log(`analyze-picks: groq/${model} failed: HTTP ${r.status}`, detail);
+          if (r.status === 429) await sleep(4000); // rate limited: brief pause, try next model
+          done = true; continue;
+        }
+        const j = await r.json();
+        const choice = j?.choices?.[0];
+        const text = choice?.message?.content || '';
+        if (!text) {
+          const why = choice?.finish_reason || 'no choice';
+          failures.push(`groq/${model}: empty response (${why})`);
+          console.log(`analyze-picks: groq/${model} returned empty response (${why})`);
+          done = true; continue;
+        }
+        if (choice.finish_reason && choice.finish_reason !== 'stop') {
+          console.log(`analyze-picks: groq/${model} finish_reason=${choice.finish_reason} (response may be truncated)`);
+        }
+        return { text, model: `groq/${model}`, provider: 'groq', finishReason: choice.finish_reason };
+      } catch (e) {
+        if (e.fatal) throw e;
+        const why = e.name === 'AbortError' ? `timeout after ${timeoutMs}ms` : String(e.message || e).slice(0, 200);
+        failures.push(`groq/${model}: ${why}`);
+        console.log(`analyze-picks: groq/${model} failed: ${why}`);
+        done = true;
+      }
+    }
+  }
+  throw new Error(`all Groq models failed [${failures.join(' | ')}]`);
+}
+
+// Provider state for one analysis run. Gemini first, Groq fallback.
+// Once a provider fails on every model (quota exhausted, overloaded,
+// bad key), it is marked down for the rest of the run so later sections
+// go straight to the other provider instead of re-burning attempts and
+// rate-limit sleeps (run #10 lost related stocks exactly this way).
+function makeProviders(geminiKey, groqKey) {
+  return {
+    gemini: { key: geminiKey || null, down: false },
+    groq: { key: groqKey || null, down: false },
+    used: new Set(),       // providers that returned text
+    picksUsed: new Set(),  // providers whose picks were applied
+  };
+}
+async function callAI(prompt, providers, timeoutMs = 15000, exclude = []) {
+  const errors = [];
+  let fatalCount = 0; let configured = 0;
+  for (const [name, fn] of [['gemini', callGemini], ['groq', callGroq]]) {
+    const p = providers[name];
+    if (!p.key) continue;
+    configured++;
+    if (p.down) { errors.push(`${name}: skipped (down this run)`); continue; }
+    try {
+      const r = await fn(prompt, p.key, timeoutMs, exclude);
+      providers.used.add(name);
+      return r;
+    } catch (e) {
+      p.down = true;
+      if (e.fatal) fatalCount++;
+      errors.push(`${name}: ${String(e.message || e).slice(0, 300)}`);
+      console.log(`analyze-picks: ${name} unavailable for the rest of this run (${String(e.message || e).slice(0, 160)})`);
+    }
+  }
+  const err = new Error(`all AI providers failed [${errors.join(' | ')}]`);
+  // Fatal only when every configured provider rejected the key/request;
+  // quota/overload failures keep per-section isolation (callers may
+  // still apply whatever earlier sections got).
+  err.fatal = configured > 0 && fatalCount === configured;
+  throw err;
 }
 
 // Extract a JSON object from a model response. Tolerates markdown fences
@@ -151,6 +283,7 @@ function lookup(map, byCode, byName, symbol, name) {
 
 async function analyzePicks(data, apiKey, opts = {}) {
   const timeoutMs = opts.timeoutMs || 15000;
+  const providers = opts.providers || makeProviders(apiKey, opts.groqApiKey);
   const batchAll = !!opts.batchAll; // api/data.js: one call for all sections (serverless time limit)
   const sections = ['krStocks', 'usStocks', 'krEtfs', 'usEtfs'];
   const headlines = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])]
@@ -202,10 +335,13 @@ ${sections.map((k) => `섹션 ${k}:\n${(data.sections[k]?.items || []).map((q) =
 JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks":[...]},"krEtfs":{"picks":[...]},"usEtfs":{"picks":[...]}} 각 picks 항목 형식: {"symbol":"종목코드","score":50~99,"tags":["태그"],"reason":"40자 이내 한 문장","risk":"60자 이내 한 문장","newsIndexes":[번호, 최대 2개]} symbol은 위 종목 목록의 코드를 그대로 쓰세요. tags는 '정책','반등 기대','실적','테마주','뉴스 재료','거래량 급증','상승 모멘텀','세계 동향' 중에서 고르세요.`;
     let exclude = [];
     for (let attempt = 0; attempt < 2 && aiCount === 0; attempt++) {
-      const { text, model } = await callGemini(prompt, apiKey, timeoutMs, exclude);
+      const { text, model, provider } = await callAI(prompt, providers, timeoutMs, exclude);
       const parsed = extractJson(text);
-      for (const k of sections) aiCount += applyPicks(k, parsed?.[k]?.picks);
-      console.log(`analyze-picks: Gemini (${model}) batched, AI picks applied: ${aiCount}`);
+      let n = 0;
+      for (const k of sections) n += applyPicks(k, parsed?.[k]?.picks);
+      aiCount += n;
+      if (n > 0) providers.picksUsed.add(provider);
+      console.log(`analyze-picks: AI (${model}) batched, AI picks applied: ${aiCount}`);
       if (aiCount === 0) {
         console.log('analyze-picks: batched response applied 0 picks, excerpt:', text.slice(0, 200));
         exclude = [model]; // retry once with a different model
@@ -218,9 +354,10 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
       try {
         let n = 0; let exclude = [];
         for (let attempt = 0; attempt < 2 && n === 0; attempt++) {
-          const { text, model } = await callGemini(buildPrompt(key, items), apiKey, timeoutMs, exclude);
+          const { text, model, provider } = await callAI(buildPrompt(key, items), providers, timeoutMs, exclude);
           const parsed = extractJson(text);
           n = applyPicks(key, parsed?.picks);
+          if (n > 0) providers.picksUsed.add(provider);
           console.log(`analyze-picks: ${key} via ${model}, AI picks applied: ${n}`);
           if (n === 0) {
             console.log(`analyze-picks: ${key} response applied 0 picks, excerpt:`, text.slice(0, 200));
@@ -244,13 +381,13 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
     const newsItems = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
     if (newsItems.length) {
       const prompt = `아래 연합뉴스 제목 40개를 각각 40자 이내 한국어 한 문장으로 요약해주세요. 제목에 없는 내용을 지어내지 마세요. JSON만 출력하세요. 형식: {"summaries":["요약1","요약2",...]} 제목 순서와 개수를 그대로 유지하세요.\n${newsItems.slice(0, 40).map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
-      const { text } = await callGemini(prompt, apiKey, timeoutMs);
+      const { text } = await callAI(prompt, providers, timeoutMs);
       const parsed = extractJson(text);
       (parsed?.summaries || []).forEach((s, i) => { if (newsItems[i] && s) newsItems[i].summary = trunc(s, 40); });
     }
   } catch (e) { console.log('analyze-picks: news summaries skipped:', String(e).slice(0, 200)); }
 
-  if (aiCount > 0) data.picksSource = 'gemini';
+  if (aiCount > 0) data.picksSource = providers.picksUsed.has('gemini') ? 'gemini' : 'groq';
 
   // Gemini-picked related stocks for economy/world headlines. Independent
   // of the picks above: runs even if picks failed. Any failure keeps the
@@ -259,7 +396,7 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
   // / api/data.js) from live quotes.
   let relatedCount = 0;
   try {
-    relatedCount = await analyzeRelated(data, apiKey, { timeoutMs, batchAll });
+    relatedCount = await analyzeRelated(data, apiKey, { timeoutMs, batchAll, providers });
     if (relatedCount > 0) console.log(`analyze-picks: AI related stocks applied to ${relatedCount} headlines`);
   } catch (e) { console.log('analyze-picks: related stocks skipped:', String(e).slice(0, 200)); }
   return aiCount + relatedCount;
@@ -314,6 +451,7 @@ function applyRelated(data, aiItems, key, offset = 0) {
 
 async function analyzeRelated(data, apiKey, opts = {}) {
   const timeoutMs = opts.timeoutMs || 15000;
+  const providers = opts.providers || makeProviders(apiKey, opts.groqApiKey);
   const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
   // Every headline must get 1-3 picks (2026-12-12 user request): where
   // there is no directly related stock, the model analyzes indirect
@@ -348,7 +486,7 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
     let missing = heads.map((_, i) => i);
     for (let attempt = 0; attempt < 2 && missing.length; attempt++) {
       try {
-        const { text, model } = await callGemini(buildPrompt(missing.map((i) => heads[i]), attempt > 0), apiKey, timeoutMs, exclude);
+        const { text, model } = await callAI(buildPrompt(missing.map((i) => heads[i]), attempt > 0), providers, timeoutMs, exclude);
         const parsed = extractJson(text);
         const items = remap(parsed?.items, missing);
         const ecoRes = applyRelatedDetailed(data, items.filter((it) => Number(it.n) <= split), 'economy', 0);
@@ -378,7 +516,7 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
     let exclude = [];
     for (let attempt = 0; attempt < 2 && missing.length; attempt++) {
       try {
-        const { text, model } = await callGemini(buildPrompt(missing.map((i) => items[i]), attempt > 0), apiKey, timeoutMs, exclude);
+        const { text, model } = await callAI(buildPrompt(missing.map((i) => items[i]), attempt > 0), providers, timeoutMs, exclude);
         const parsed = extractJson(text);
         const res = applyRelatedDetailed(data, remap(parsed?.items, missing), key, 0);
         applied += res.applied;
@@ -405,18 +543,19 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
 async function main() {
   const outPath = process.argv[2] || 'public/data.json';
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) { console.log('analyze-picks: no GEMINI_API_KEY, keeping rule-based picks'); return; }
+  const groqApiKey = process.env.GROQ_API_KEY;
+  if (!apiKey && !groqApiKey) { console.log('analyze-picks: no GEMINI_API_KEY or GROQ_API_KEY, keeping rule-based picks'); return; }
   let data;
   try { data = JSON.parse(fs.readFileSync(outPath, 'utf8')); }
   catch (e) { console.error('analyze-picks: cannot read', outPath, String(e)); return; } // exit 0: keep existing file
   try {
-    const n = await analyzePicks(data, apiKey);
+    const n = await analyzePicks(data, apiKey, { groqApiKey });
     if (n > 0) { fs.writeFileSync(outPath, JSON.stringify(data, null, 2)); console.log(`analyze-picks: wrote ${outPath} with ${n} AI items (picks + related stocks)`); }
-    else console.log('analyze-picks: Gemini returned no usable picks, keeping rule-based picks');
+    else console.log('analyze-picks: AI returned no usable picks, keeping rule-based picks');
   } catch (e) {
-    console.log('analyze-picks: Gemini failed, keeping rule-based picks:', String(e).slice(0, 300));
+    console.log('analyze-picks: AI failed, keeping rule-based picks:', String(e).slice(0, 300));
     // Deliberately exit 0: the daily refresh must not fail because AI did.
   }
 }
 if (require.main === module) main();
-module.exports = { analyzePicks, analyzeRelated, applyRelated, extractJson, MODELS };
+module.exports = { analyzePicks, analyzeRelated, applyRelated, extractJson, MODELS, GROQ_MODELS, makeProviders, callAI };
