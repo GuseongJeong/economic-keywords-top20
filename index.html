@@ -74,6 +74,12 @@ aside.caution h3{font-size:14px;font-weight:900;color:var(--up);margin:0 0 8px}
 aside.caution ul{list-style:disc;padding-left:20px;margin:0}
 aside.caution li{font-size:14px;line-height:20px;margin:4px 0}
 .empty{padding:16px 0;color:var(--dim);font-size:14px}
+.yt-head{font-size:12px;font-weight:700;color:var(--dim);margin:12px 0 8px}
+.yt-list{display:grid;gap:10px}
+a.yt-item{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--text)}
+.yt-item img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--surface);flex:none}
+.yt-title{font-size:14px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt-channel{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -101,7 +107,7 @@ aside.caution li{font-size:14px;line-height:20px;margin:4px 0}
   <p class="foot-note" id="footNote"></p>
   <details class="howto">
     <summary>이 페이지, 이렇게 만들었어요</summary>
-    <p>이 페이지는 매일 아침 08:00 KST에 GitHub Actions가 네이버 증권(국내주식·ETF), Yahoo Finance(해외주식·ETF)와 연합뉴스 RSS(경제·세계 뉴스)에서 최신 데이터를 가져와 만듭니다. 가져온 데이터는 저장소에 저장되고 Vercel이 자동으로 다시 배포합니다. 새로고침 버튼을 누르면 <code>/api/data</code>에서 실시간 데이터를 다시 가져옵니다.</p>
+    <p>이 페이지는 매일 아침 08:00 KST에 GitHub Actions가 네이버 증권(국내주식·ETF), Yahoo Finance(해외주식·ETF)와 연합뉴스 RSS(경제·세계 뉴스)에서 최신 데이터를 가져와 만듭니다. 가져온 데이터는 저장소에 저장되고 Vercel이 자동으로 다시 배포합니다. 새로고침 버튼을 누르면 <code>/api/data</code>에서 실시간 데이터를 다시 가져옵니다. 경제·세계 뉴스를 누르면 관련주와 함께 유튜브에서 찾은 관련 영상도 보여줍니다. 영상을 가져오지 못하면 유튜브 검색 링크로 대신합니다.</p>
     <p>‘내일 주목’은 등락률·거래량·관련 뉴스를 종합한 뒤, Gemini AI가 있는 경우 AI가 이유·리스크·관련 뉴스를 한 문장씩 써서 점수를 매깁니다. AI 키가 없으면 규칙으로 계산한 신호를 보여줍니다. 화면에는 AI 분석인지 규칙 신호인지 표시됩니다. 어떤 경우에도 상승을 보장하지 않으며, 투자 권유가 아닙니다.</p>
     <p>국내주식 순위는 네이버 증권 실시간 시세를 바탕으로 한 시가총액 상위입니다. 시총은 현재가 × 상장주식수로 계산합니다. 네이버는 공식 금융 API가 없어서 사이트 내부 주소를 쓰기 때문에, 가져오지 못하면 Yahoo Finance로 대체하고 그때는 시총을 ‘확인 불가’로 표기합니다. 가격은 실시간 체결가와 다를 수 있습니다.</p>
   </details>
@@ -121,8 +127,8 @@ const SECTIONS = [
   {key:'usStocks', label:'해외주식', hasPick:true, titleToday:'오늘의 해외주식 (미장)', titlePick:'내일 주목 해외주식 TOP 20', meta:'거래량 상위 20 · 가장 최근 미국장 기준 · Yahoo Finance', source:'yahoo'},
   {key:'krEtfs', label:'ETF 국장', hasPick:true, titleToday:'오늘의 ETF (국장)', titlePick:'내일 주목 ETF (국장) TOP 20', meta:'거래대금 상위 20 · 네이버 금융', source:'naver'},
   {key:'usEtfs', label:'ETF 미장', hasPick:true, titleToday:'오늘의 ETF (미장)', titlePick:'내일 주목 ETF (미장) TOP 20', meta:'거래량 상위 20 · 가장 최근 미국장 기준 · Yahoo Finance', source:'yahoo'},
-  {key:'economy', label:'경제 키워드', hasPick:false, titleToday:'오늘의 경제 키워드', meta:'연합뉴스 경제 기사 헤드라인에서 뽑은 키워드 20 · 누르면 관련주 표시', source:'yna'},
-  {key:'world', label:'세계 뉴스', hasPick:false, titleToday:'오늘의 세계 주요 뉴스', meta:'연합뉴스 세계 기사 중 주요 20건 · 누르면 관련주 표시', source:'yna'},
+  {key:'economy', label:'경제 키워드', hasPick:false, titleToday:'오늘의 경제 키워드', meta:'연합뉴스 경제 기사 헤드라인에서 뽑은 키워드 20 · 누르면 관련주·관련 영상 표시', source:'yna'},
+  {key:'world', label:'세계 뉴스', hasPick:false, titleToday:'오늘의 세계 주요 뉴스', meta:'연합뉴스 세계 기사 중 주요 20건 · 누르면 관련주·관련 영상 표시', source:'yna'},
 ];
 const PICK_META_AI = 'AI 분석 · 뉴스 재료, 테마, 실적, 세계 동향, 거래대금을 종합해 내일 오를 가능성이 상대적으로 높은 순';
 const PICK_META_RULE = '거래량·상승 흐름·뉴스를 종합해 내일 오를 가능성이 상대적으로 높은 순';
@@ -283,7 +289,12 @@ function newsRowHtml(it,i){
   const isUsRel = s => s.currency==='USD' || (s.symbol && !/\.(KS|KQ)$/.test(s.symbol));
   const related = (it.relatedStocks||[]).map(s=>`${esc(s.name)}${isUsRel(s)?` <span class="rel-us">미국</span>`:''} <span class="${cls(s.changePct)}">${arrow(s.changePct)} ${fmtPct(s.changePct)}</span>${isUsRel(s)&&s.price!=null?` <span class="rel-price">${fmtPrice({...s, currency:'USD'})}</span>`:''}${s.why?` <span class="rel-why">(${esc(s.why)})</span>`:''}`).join(' · ');
   const linkLabel = cur==='world' ? '기사 원문 보기' : '관련 기사 보기';
-  const detailInner = `${it.summary?`<p>${esc(it.summary)}</p>`:''}${related?`<p>관련주: ${related}</p>`:'<p>관련주는 확인되지 않았습니다.</p>'}${it.link?`<a class="srcbtn" href="${esc(it.link)}" target="_blank" rel="noopener">${linkLabel}</a>`:''}`;
+  const videos = (it.relatedVideos||[]).filter(v=>v && /^[\w-]{11}$/.test(v.videoId||'')).slice(0,3);
+  const ytQuery = String(title||'').replace(/\[[^\]]*\]/g,' ').replace(/\([^)]*\)/g,' ').split(/…|\.\.\./)[0].replace(/["'“”‘’「」『』·|/\\:;!?~^=+<>]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean).slice(0,8).join(' ');
+  const ytHtml = videos.length
+    ? `<div class="yt-head">관련 유튜브 영상</div><div class="yt-list">${videos.map(v=>`<a class="yt-item" href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg" alt="" loading="lazy"><span><span class="yt-title">${esc(v.title||'')}</span>${v.channel?`<div class="yt-channel">${esc(v.channel)}</div>`:''}</span></a>`).join('')}</div>`
+    : `<a class="srcbtn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery)}" target="_blank" rel="noopener">유튜브에서 관련 영상 보기</a>`;
+  const detailInner = `${it.summary?`<p>${esc(it.summary)}</p>`:''}${related?`<p>관련주: ${related}</p>`:'<p>관련주는 확인되지 않았습니다.</p>'}${ytHtml}${it.link?`<a class="srcbtn" href="${esc(it.link)}" target="_blank" rel="noopener">${linkLabel}</a>`:''}`;
   return `<div class="item"><button class="row" aria-expanded="false"><div class="row-top"><div class="row-left"><span class="rank${i<3?' top3':''}">${i+1}</span><span class="row-body"><span class="news-title">${esc(title)}</span>${sub}<div class="row-meta">${meta}</div></span></div></div></button><div class="detail" style="display:none">${detailInner}</div></div>`;
 }
 $('#btnToday').onclick=()=>{mode='today';render()};
