@@ -14,6 +14,7 @@ const NAVER_UA = {
   Referer: 'https://stock.naver.com/',
   Accept: 'application/json, */*',
 };
+const { metricsFromInfos } = require('./screen-sections');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 2026-12-12 실측으로 확인한 로이터 코드 (유니버스 47종목 전부).
@@ -43,6 +44,8 @@ async function fetchBasic(code, timeoutMs) {
       marketCap: Math.round(marketCap),
       listedShares: d.countOfListedStock != null ? Number(d.countOfListedStock) : null,
       currency: d.currencyType?.code || 'USD',
+      // 저점/장기 스크리닝용 지표 (같은 응답의 stockItemTotalInfos)
+      fund: metricsFromInfos(d.stockItemTotalInfos),
     };
   } catch { return null; } finally { clearTimeout(t); }
 }
