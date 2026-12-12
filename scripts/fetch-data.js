@@ -195,7 +195,7 @@ async function main() {
   const itemsOrPrev = (key, items) => items.length ? items : (prev?.sections?.[key]?.items || []);
   const data = {
     generatedAt, generatedAtKST: new Date(Date.now() + 9 * 3600e3).toISOString().replace('T', ' ').slice(0, 19) + ' KST',
-    picksSource: 'rule', // 'gemini' once analyze-picks.js replaces picks with AI-written ones
+    picksSource: 'rule', // 'gemini'/'groq' once analyze-picks.js replaces picks with AI-written ones
     sources: { stocks: krSourceName === 'naver' ? '네이버 증권 (국내주식·ETF) / Yahoo Finance (해외주식·ETF)' : 'Yahoo Finance (query1.finance.yahoo.com)', news: '연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)', youtube: 'YouTube 검색 (관련 영상, 키 없음)' },
     sections: {
       krStocks: { title: '오늘의 국내주식(국장)', sort: '시가총액 상위', orderingNote: kr.source === 'naver' ? '네이버 증권 실시간 시세 기준 시가총액 상위 20개입니다.' : 'Yahoo 차트 응답에는 시가총액이 없어, 대형주 유니버스 안에서 시총이 확인되는 종목 순으로 정렬하고 나머지는 유니버스 순서를 유지합니다.', items: itemsOrPrev('krStocks', kr.items), picks: pickOrPrev('krStocks', () => pick(kr)) },
@@ -212,11 +212,12 @@ async function main() {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(data, null, 2));
   console.log(`wrote ${outPath} — fetched kr=${kr.fetched} us=${us.fetched} krEtf=${krEtf.fetched} usEtf=${usEtf.fetched} eco=${eco.length} world=${world.length}`);
-  // AI picks (optional): if GEMINI_API_KEY is set, replace rule-based picks
-  // with Gemini-written ones in the same shape. analyze-picks.js exits 0
+  // AI picks (optional): if GEMINI_API_KEY and/or GROQ_API_KEY is set,
+  // replace rule-based picks with AI-written ones (Gemini first, Groq
+  // fallback) in the same shape. analyze-picks.js exits 0
   // and leaves the file untouched on any failure / missing key, so the
   // daily refresh never fails because of AI.
-  if (process.env.GEMINI_API_KEY) {
+  if (process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY) {
     try {
       const { spawnSync } = require('child_process');
       const r = spawnSync(process.execPath, [path.join(__dirname, 'analyze-picks.js'), outPath], { encoding: 'utf8', timeout: 180000, env: process.env });
@@ -224,7 +225,7 @@ async function main() {
       if (r.stderr) console.log('analyze-picks stderr:', r.stderr.slice(0, 500));
     } catch (e) { console.log('analyze-picks skipped:', String(e).slice(0, 200)); }
   } else {
-    console.log('analyze-picks skipped: no GEMINI_API_KEY (rule-based picks kept)');
+    console.log('analyze-picks skipped: no GEMINI_API_KEY or GROQ_API_KEY (rule-based picks kept)');
   }
   // Fill changePct for Gemini-picked related stocks whose symbols are
   // outside the section-1 universe (no quote yet): Naver batch first,
