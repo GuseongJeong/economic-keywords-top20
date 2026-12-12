@@ -23,28 +23,38 @@ const fs = require('fs');
 const { RELATED_UNIVERSE, RELATED_BY_SYMBOL } = require('./related-universe');
 
 const DEFAULT_MODELS = [
-  // 2026-12-11 verified: 2.5 models 404 for newly created keys — Google keeps
-  // them free only for projects that already used them. Use the rolling
-  // alias first so a future model rotation does not break the daily run.
-  'gemini-flash-latest', // alias: always the current Flash model
-  'gemini-3.8-flash',    // current Flash, free tier
-  'gemini-3.5-flash-lite', // current Flash-Lite, free tier
+  // 2026-12-12: gemini-3.5-flash-lite is the only model verified to answer
+  // for this key (runs #4-#7 all went through it; flash-latest and
+  // 3.8-flash failed before it every time, most likely their tiny free
+  // quota). Try the proven model first so a run does not burn attempts
+  // (and 4s rate-limit sleeps) on models that never answer. The 2.5
+  // models are REMOVED: they 404 for newly created keys (verified
+  // 2026-12-11, and again in run #7 where the chain fell through to
+  // gemini-2.5-flash-lite and reported only that 404, masking the real
+  // failures of the models tried before it).
+  'gemini-3.5-flash-lite', // current Flash-Lite, free tier — proven for this key
+  'gemini-flash-latest',   // alias: always the current Flash model
+  'gemini-3.8-flash',      // current Flash, free tier
   'gemini-3-flash-preview', // preview Flash, free tier
-  'gemini-2.5-flash',    // kept last: free only for older projects
-  'gemini-2.5-flash-lite',
 ];
 const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL, ...DEFAULT_MODELS] : DEFAULT_MODELS)
   .filter((m, i, a) => m && a.indexOf(m) === i);
 const ENDPOINT = (model) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function callGemini(prompt, apiKey, timeoutMs = 15000) {
+// Try each model in order (skipping `exclude`). Every failed attempt is
+// logged with its model + HTTP status / reason, and the final error
+// summarizes ALL attempts — never just the last one, which used to hide
+// why the working models failed behind a dead model's 404. The API key
+// is never logged.
+async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
   const body = {
     contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.3, maxOutputTokens: 8192, responseMimeType: 'application/json' },
+    generationConfig: { temperature: 0.3, maxOutputTokens: 16384, responseMimeType: 'application/json' },
   };
-  let lastErr = null;
+  const failures = [];
   for (const model of MODELS) {
+    if (exclude.includes(model)) continue;
     try {
       const c = new AbortController();
       const t = setTimeout(() => c.abort(), timeoutMs);
@@ -57,33 +67,82 @@ async function callGemini(prompt, apiKey, timeoutMs = 15000) {
       } finally { clearTimeout(t); }
       // 400/401/403 = bad key or bad request: another model will not fix it.
       if (r.status === 400 || r.status === 401 || r.status === 403) {
-        const e = new Error(`Gemini auth/request error HTTP ${r.status} on ${model}`);
+        const detail = (await r.text().catch(() => '')).slice(0, 200);
+        const e = new Error(`Gemini auth/request error HTTP ${r.status} on ${model}: ${detail}`);
         e.fatal = true; throw e;
       }
-      if (r.status === 404) { lastErr = new Error(`model ${model} not found (HTTP 404)`); continue; } // try next model
-      if (r.status === 429) { lastErr = new Error(`rate limited on ${model}`); await sleep(4000); continue; }
-      if (!r.ok) { lastErr = new Error(`Gemini HTTP ${r.status}`); continue; }
+      if (!r.ok) {
+        const detail = (await r.text().catch(() => '')).slice(0, 200);
+        failures.push(`${model}: HTTP ${r.status} ${detail}`.trim());
+        console.log(`analyze-picks: ${model} failed: HTTP ${r.status}`, detail);
+        if (r.status === 429) await sleep(4000); // rate limited: brief pause, try next model
+        continue;
+      }
       const j = await r.json();
-      const text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
-      if (!text) throw new Error('empty Gemini response');
-      return { text, model };
+      const cand = j?.candidates?.[0];
+      const text = cand?.content?.parts?.map((p) => p.text || '').join('');
+      if (!text) {
+        const why = cand?.finishReason || j?.promptFeedback?.blockReason || 'no candidate';
+        failures.push(`${model}: empty response (${why})`);
+        console.log(`analyze-picks: ${model} returned empty response (${why})`);
+        continue;
+      }
+      if (cand.finishReason && cand.finishReason !== 'STOP') {
+        console.log(`analyze-picks: ${model} finishReason=${cand.finishReason} (response may be truncated)`);
+      }
+      return { text, model, finishReason: cand.finishReason };
     } catch (e) {
       if (e.fatal) throw e;
-      lastErr = e; // timeout / network: try next model once, no long retries
+      const why = e.name === 'AbortError' ? `timeout after ${timeoutMs}ms` : String(e.message || e).slice(0, 200);
+      failures.push(`${model}: ${why}`);
+      console.log(`analyze-picks: ${model} failed: ${why}`);
     }
   }
-  throw lastErr || new Error('Gemini call failed');
+  throw new Error(`all Gemini models failed [${failures.join(' | ')}]`);
 }
 
+// Extract a JSON object from a model response. Tolerates markdown fences
+// and truncated output (MAX_TOKENS): if the full text does not parse,
+// cut back to the last complete element and close the open brackets, so
+// the picks that did arrive are still usable instead of losing the lot.
 function extractJson(text) {
   const cleaned = text.replace(/```json/gi, '').replace(/```/g, '').trim();
   const start = cleaned.indexOf('{');
-  const end = cleaned.lastIndexOf('}');
-  if (start < 0 || end <= start) throw new Error('no JSON object in Gemini response');
-  return JSON.parse(cleaned.slice(start, end + 1));
+  if (start < 0) throw new Error('no JSON object in Gemini response');
+  const body = cleaned.slice(start);
+  try { return JSON.parse(body); } catch { /* fall through to repair */ }
+  const end = body.lastIndexOf('}');
+  if (end > 0) { try { return JSON.parse(body.slice(0, end + 1)); } catch { /* repair below */ } }
+  // Repair: scan tracking strings/escapes and the bracket stack; remember
+  // the last position where an element completed (a closing } or ]), then
+  // truncate there and close whatever is still open.
+  const stack = []; let inStr = false; let esc = false; let lastGood = -1; let stackAtGood = null;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+    if (ch === '"') inStr = true;
+    else if (ch === '{' || ch === '[') stack.push(ch);
+    else if (ch === '}' || ch === ']') { stack.pop(); lastGood = i; stackAtGood = [...stack]; }
+  }
+  if (lastGood < 0) throw new Error('no complete JSON element in Gemini response');
+  const closers = stackAtGood.reverse().map((c) => (c === '{' ? '}' : ']')).join('');
+  return JSON.parse(body.slice(0, lastGood + 1) + closers);
 }
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(n) || 50)));
 const trunc = (s, n) => (s == null ? '' : String(s).slice(0, n));
+
+// The model sometimes returns a Korean code without its .KS/.KQ suffix
+// (or a name instead of a code), which used to make every pick miss its
+// lookup and apply 0. Match leniently against the known universe only —
+// anything that does not resolve to a real listed item is still dropped.
+const stripSuffix = (s) => String(s || '').trim().replace(/\.(KS|KQ)$/i, '');
+function lookup(map, byCode, byName, symbol, name) {
+  if (symbol && map.has(symbol)) return map.get(symbol);
+  const code = stripSuffix(symbol);
+  if (code && byCode.has(code)) return byCode.get(code);
+  if (name && byName.has(String(name).trim())) return byName.get(String(name).trim());
+  return null;
+}
 
 async function analyzePicks(data, apiKey, opts = {}) {
   const timeoutMs = opts.timeoutMs || 15000;
@@ -100,16 +159,19 @@ ${items.map((q) => `- ${q.name} (${q.symbol}): ${q.price ?? '확인 불가'}, ${
 오늘의 뉴스 헤드라인:
 ${headText}
 JSON만 출력하세요. 다른 문장은 쓰지 마세요. 형식: {"picks":[{"symbol":"종목코드","score":50~99 사이의 정수,"tags":["태그1","태그2"],"reason":"이유를 40자 이내 한국어 한 문장으로","risk":"리스크를 60자 이내 한국어 한 문장으로","newsIndexes":[관련 뉴스 헤드라인 번호(1부터), 최대 2개]}]}
-점수는 종목끼리 비교한 상대 점수입니다. tags는 '정책','반등 기대','실적','테마주','뉴스 재료','거래량 급증','상승 모멘텀','세계 동향' 중에서 고르세요. reason과 risk에는 없는 실적·뉴스를 지어내지 말고, 주어진 등락률·거래량·헤드라인에 근거해서 쓰세요.`;
+symbol은 위 종목 목록의 코드(예: 005930.KS)를 그대로 쓰세요. 점수는 종목끼리 비교한 상대 점수입니다. tags는 '정책','반등 기대','실적','테마주','뉴스 재료','거래량 급증','상승 모멘텀','세계 동향' 중에서 고르세요. reason과 risk에는 없는 실적·뉴스를 지어내지 말고, 주어진 등락률·거래량·헤드라인에 근거해서 쓰세요.`;
 
   const applyPicks = (key, aiPicks) => {
     const sec = data.sections[key];
     if (!sec || !Array.isArray(aiPicks)) return 0;
     const bySymbol = new Map(sec.items.map((q) => [q.symbol, q]));
-    const out = [];
+    const byCode = new Map(sec.items.map((q) => [stripSuffix(q.symbol), q]));
+    const byName = new Map(sec.items.map((q) => [q.name, q]));
+    const out = []; const seen = new Set();
     for (const p of aiPicks) {
-      const q = bySymbol.get(p.symbol);
-      if (!q) continue; // model must not invent tickers
+      const q = lookup(bySymbol, byCode, byName, p.symbol, p.name);
+      if (!q || seen.has(q.symbol)) continue; // model must not invent tickers
+      seen.add(q.symbol);
       const relatedNews = (Array.isArray(p.newsIndexes) ? p.newsIndexes : [])
         .map((i) => headlines[i - 1]).filter(Boolean).slice(0, 2);
       out.push({
@@ -121,10 +183,9 @@ JSON만 출력하세요. 다른 문장은 쓰지 마세요. 형식: {"picks":[{"
     }
     if (!out.length) return 0;
     // Keep rule-based picks for any item the model skipped, so the list stays 20.
-    const seen = new Set(out.map((p) => p.symbol));
     for (const old of (sec.picks || [])) if (!seen.has(old.symbol) && out.length < 20) out.push(old);
     sec.picks = out.slice(0, 20);
-    return out.length;
+    return out.filter((p) => p.ai).length;
   };
 
   let aiCount = 0;
@@ -133,26 +194,41 @@ JSON만 출력하세요. 다른 문장은 쓰지 마세요. 형식: {"picks":[{"
     const prompt = `당신은 한국 주식 투자 정보를 요약하는 분석가입니다. 아래 4개 섹션의 종목 목록과 오늘의 뉴스 헤드라인을 보고, 섹션마다 내일 오를 '가능성'이 상대적으로 높은 종목을 골라주세요. 투자 권유가 아니며 상승을 보장하지 않습니다. 근거 없는 내용은 지어내지 마세요.
 ${sections.map((k) => `섹션 ${k}:\n${(data.sections[k]?.items || []).map((q) => `- ${q.name} (${q.symbol}): ${q.price ?? '확인 불가'}, ${q.changePct ?? '확인 불가'}%, 거래량 ${q.volume ?? '확인 불가'}`).join('\n')}`).join('\n')}
 오늘의 뉴스 헤드라인:\n${headText}
-JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks":[...]},"krEtfs":{"picks":[...]},"usEtfs":{"picks":[...]}} 각 picks 항목 형식: {"symbol":"종목코드","score":50~99,"tags":["태그"],"reason":"40자 이내 한 문장","risk":"60자 이내 한 문장","newsIndexes":[번호, 최대 2개]} tags는 '정책','반등 기대','실적','테마주','뉴스 재료','거래량 급증','상승 모멘텀','세계 동향' 중에서 고르세요.`;
-    const { text, model } = await callGemini(prompt, apiKey, timeoutMs);
-    const parsed = extractJson(text);
-    for (const k of sections) aiCount += applyPicks(k, parsed?.[k]?.picks);
-    console.log(`analyze-picks: Gemini (${model}) batched, AI picks applied: ${aiCount}`);
+JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks":[...]},"krEtfs":{"picks":[...]},"usEtfs":{"picks":[...]}} 각 picks 항목 형식: {"symbol":"종목코드","score":50~99,"tags":["태그"],"reason":"40자 이내 한 문장","risk":"60자 이내 한 문장","newsIndexes":[번호, 최대 2개]} symbol은 위 종목 목록의 코드를 그대로 쓰세요. tags는 '정책','반등 기대','실적','테마주','뉴스 재료','거래량 급증','상승 모멘텀','세계 동향' 중에서 고르세요.`;
+    let exclude = [];
+    for (let attempt = 0; attempt < 2 && aiCount === 0; attempt++) {
+      const { text, model } = await callGemini(prompt, apiKey, timeoutMs, exclude);
+      const parsed = extractJson(text);
+      for (const k of sections) aiCount += applyPicks(k, parsed?.[k]?.picks);
+      console.log(`analyze-picks: Gemini (${model}) batched, AI picks applied: ${aiCount}`);
+      if (aiCount === 0) {
+        console.log('analyze-picks: batched response applied 0 picks, excerpt:', text.slice(0, 200));
+        exclude = [model]; // retry once with a different model
+      }
+    }
   } else {
     for (const key of sections) {
       const items = data.sections[key]?.items || [];
       if (!items.length) continue;
       try {
-        const { text, model } = await callGemini(buildPrompt(key, items), apiKey, timeoutMs);
-        const parsed = extractJson(text);
-        const n = applyPicks(key, parsed?.picks);
+        let n = 0; let exclude = [];
+        for (let attempt = 0; attempt < 2 && n === 0; attempt++) {
+          const { text, model } = await callGemini(buildPrompt(key, items), apiKey, timeoutMs, exclude);
+          const parsed = extractJson(text);
+          n = applyPicks(key, parsed?.picks);
+          console.log(`analyze-picks: ${key} via ${model}, AI picks applied: ${n}`);
+          if (n === 0) {
+            console.log(`analyze-picks: ${key} response applied 0 picks, excerpt:`, text.slice(0, 200));
+            exclude = [model]; // retry once with a different model
+          }
+        }
         aiCount += n;
-        console.log(`analyze-picks: ${key} via ${model}, AI picks applied: ${n}`);
       } catch (e) {
-        // One failed section usually means the key / network is down for all
-        // of them — stop here instead of burning minutes on the rest.
-        console.log(`analyze-picks: ${key} failed, stopping AI analysis:`, String(e).slice(0, 120));
-        break;
+        // One section failing must not abort the rest (run #7 lost
+        // krEtfs/usEtfs this way). Only a fatal auth/request error —
+        // which would fail identically everywhere — stops the loop.
+        console.log(`analyze-picks: ${key} failed:`, String(e).slice(0, 300));
+        if (e.fatal) break;
       }
       await sleep(1000); // stay well under free-tier RPM
     }
@@ -167,7 +243,7 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
       const parsed = extractJson(text);
       (parsed?.summaries || []).forEach((s, i) => { if (newsItems[i] && s) newsItems[i].summary = trunc(s, 40); });
     }
-  } catch (e) { console.log('analyze-picks: news summaries skipped:', String(e).slice(0, 120)); }
+  } catch (e) { console.log('analyze-picks: news summaries skipped:', String(e).slice(0, 200)); }
 
   if (aiCount > 0) data.picksSource = 'gemini';
 
@@ -180,7 +256,7 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
   try {
     relatedCount = await analyzeRelated(data, apiKey, { timeoutMs, batchAll });
     if (relatedCount > 0) console.log(`analyze-picks: AI related stocks applied to ${relatedCount} headlines`);
-  } catch (e) { console.log('analyze-picks: related stocks skipped:', String(e).slice(0, 120)); }
+  } catch (e) { console.log('analyze-picks: related stocks skipped:', String(e).slice(0, 200)); }
   return aiCount + relatedCount;
 }
 
@@ -191,6 +267,8 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
 // universe are kept; anything invented is dropped. Headlines with no
 // valid pick keep their rule-based relatedStocks. Returns the number of
 // headlines that got AI related stocks. Pure function — unit-tested.
+const RELATED_BY_CODE = new Map(RELATED_UNIVERSE.map((c) => [stripSuffix(c.symbol), c]));
+const RELATED_BY_NAME = new Map(RELATED_UNIVERSE.map((c) => [c.name, c]));
 function applyRelated(data, aiItems, key, offset = 0) {
   const items = data.sections?.[key]?.items || [];
   if (!items.length || !Array.isArray(aiItems)) return 0;
@@ -206,12 +284,14 @@ function applyRelated(data, aiItems, key, offset = 0) {
     if (!Number.isInteger(idx) || idx < 0 || idx >= items.length) continue;
     const seen = new Set(); const out = [];
     for (const s of (Array.isArray(it.stocks) ? it.stocks : [])) {
-      const cand = RELATED_BY_SYMBOL[s?.symbol];
-      if (!cand || seen.has(s.symbol)) continue; // drop invented / duplicate symbols
-      seen.add(s.symbol);
-      const q = quoteBySymbol.get(s.symbol);
+      const cand = RELATED_BY_SYMBOL[s?.symbol]
+        || RELATED_BY_CODE.get(stripSuffix(s?.symbol))
+        || (s?.name ? RELATED_BY_NAME.get(String(s.name).trim()) : null);
+      if (!cand || seen.has(cand.symbol)) continue; // drop invented / duplicate symbols
+      seen.add(cand.symbol);
+      const q = quoteBySymbol.get(cand.symbol);
       out.push({
-        symbol: s.symbol, name: cand.name,
+        symbol: cand.symbol, name: cand.name,
         changePct: q ? q.changePct : null,
         ...(q && q.price != null ? { price: q.price, currency: q.currency || (cand.market === 'US' ? 'USD' : 'KRW') } : { currency: cand.market === 'US' ? 'USD' : 'KRW' }),
         ...(s.reason ? { why: trunc(s.reason, 25) } : {}),
@@ -226,7 +306,7 @@ function applyRelated(data, aiItems, key, offset = 0) {
 async function analyzeRelated(data, apiKey, opts = {}) {
   const timeoutMs = opts.timeoutMs || 15000;
   const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
-  const buildPrompt = (heads) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다, 관련이 깊은 주식을 최대 3개 골라주세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요. 관련이 약하면 빈 배열로 두세요. JSON만 출력하세요. 형식: {"items":[{"n":1,"stocks":[{"symbol":"종목코드","reason":"왜 관련 있는지 25자 이내 한국어 한 문장"}]}]} n은 제목 번호입니다.
+  const buildPrompt = (heads) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다, 관련이 깊은 주식을 최대 3개 골라주세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요. 관련이 약하면 빈 배열로 두세요. JSON만 출력하세요. 형식: {"items":[{"n":1,"stocks":[{"symbol":"종목코드","reason":"왜 관련 있는지 25자 이내 한국어 한 문장"}]}]} n은 제목 번호입니다. symbol은 후보 목록의 코드(예: 005930.KS, NVDA)를 그대로 쓰세요.
 후보 종목은 한국 주식 87개와 미국 주식 38개입니다. 국내 경제 기사에는 한국 주식을, 세계 뉴스에는 관련이 깊은 미국 주식(예: 미국 AI·반도체 기사면 엔비디아·AMD, 미국 금리 기사면 JP모건, 미국 방산 기사면 RTX·록히드마틴)도 골라주세요. 한국 종목과 직접 관련이 없는 세계 뉴스에는 억지로 한국 종목을 붙이지 말고, 관련 있는 미국 종목을 고르세요.
 후보 종목 (이름, 코드, 테마 — [미국] 표시는 미국 주식):
 ${candText}
@@ -236,12 +316,19 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
     // api/data.js: one call for both sections (serverless time limit).
     const heads = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
     if (!heads.length) return 0;
-    const { text, model } = await callGemini(buildPrompt(heads), apiKey, timeoutMs);
-    const parsed = extractJson(text);
-    const items = parsed?.items || [];
-    const applied = applyRelated(data, items.filter((it) => Number(it.n) <= 20), 'economy', 0)
-      + applyRelated(data, items.filter((it) => Number(it.n) > 20), 'world', 20);
-    console.log(`analyze-picks: related batched via ${model}, headlines with AI related stocks: ${applied}`);
+    let applied = 0; let exclude = [];
+    for (let attempt = 0; attempt < 2 && applied === 0; attempt++) {
+      const { text, model } = await callGemini(buildPrompt(heads), apiKey, timeoutMs, exclude);
+      const parsed = extractJson(text);
+      const items = parsed?.items || [];
+      applied = applyRelated(data, items.filter((it) => Number(it.n) <= 20), 'economy', 0)
+        + applyRelated(data, items.filter((it) => Number(it.n) > 20), 'world', 20);
+      console.log(`analyze-picks: related batched via ${model}, headlines with AI related stocks: ${applied}`);
+      if (applied === 0) {
+        console.log('analyze-picks: related batched response applied 0, excerpt:', text.slice(0, 200));
+        exclude = [model];
+      }
+    }
     return applied;
   }
   let applied = 0;
@@ -249,13 +336,20 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
     const items = data.sections?.[key]?.items || [];
     if (!items.length) continue;
     try {
-      const { text, model } = await callGemini(buildPrompt(items), apiKey, timeoutMs);
-      const parsed = extractJson(text);
-      const n = applyRelated(data, parsed?.items, key, 0);
+      let n = 0; let exclude = [];
+      for (let attempt = 0; attempt < 2 && n === 0; attempt++) {
+        const { text, model } = await callGemini(buildPrompt(items), apiKey, timeoutMs, exclude);
+        const parsed = extractJson(text);
+        n = applyRelated(data, parsed?.items, key, 0);
+        console.log(`analyze-picks: related ${key} via ${model}, headlines with AI related stocks: ${n}`);
+        if (n === 0) {
+          console.log(`analyze-picks: related ${key} response applied 0, excerpt:`, text.slice(0, 200));
+          exclude = [model]; // retry once with a different model
+        }
+      }
       applied += n;
-      console.log(`analyze-picks: related ${key} via ${model}, headlines with AI related stocks: ${n}`);
     } catch (e) {
-      console.log(`analyze-picks: related ${key} failed:`, String(e).slice(0, 120));
+      console.log(`analyze-picks: related ${key} failed:`, String(e).slice(0, 300));
       if (e.fatal) throw e; // bad key: the other section would fail the same way
     }
     await sleep(1000); // stay well under free-tier RPM
@@ -275,9 +369,9 @@ async function main() {
     if (n > 0) { fs.writeFileSync(outPath, JSON.stringify(data, null, 2)); console.log(`analyze-picks: wrote ${outPath} with ${n} AI items (picks + related stocks)`); }
     else console.log('analyze-picks: Gemini returned no usable picks, keeping rule-based picks');
   } catch (e) {
-    console.log('analyze-picks: Gemini failed, keeping rule-based picks:', String(e).slice(0, 200));
+    console.log('analyze-picks: Gemini failed, keeping rule-based picks:', String(e).slice(0, 300));
     // Deliberately exit 0: the daily refresh must not fail because AI did.
   }
 }
 if (require.main === module) main();
-module.exports = { analyzePicks, analyzeRelated, applyRelated, MODELS };
+module.exports = { analyzePicks, analyzeRelated, applyRelated, extractJson, MODELS };
