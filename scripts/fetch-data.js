@@ -6,14 +6,15 @@
 const fs = require('fs');
 const path = require('path');
 const { naverSection, naverQuotes } = require('./naver');
-const { RELATED_BY_SYMBOL, isUsSymbol } = require('./related-universe');
+const { RELATED_BY_SYMBOL, isUsSymbol, KR_UNIVERSE, US_UNIVERSE } = require('./related-universe');
 const { attachRelatedVideos } = require('./youtube');
 const { fetchMarketContext, ruleBriefing } = require('./market-context');
 const { fetchUsMarketCaps, applyUsMarketCaps } = require('./us-marketcap');
 const { fetchSchedule } = require('./schedule');
 const { attachInvestorFlow } = require('./investor-flow');
 const { fetchSectors } = require('./sectors');
-const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, PICK_SECTIONS } = require('./scorecard');
+const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, PICK_SECTIONS, ALL_SECTIONS } = require('./scorecard');
+const { fetchKrFundamentals, buildDipItems, buildLongItems, DIP_METHOD, LONG_METHOD } = require('./screen-sections');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -160,7 +161,7 @@ async function fetchSection(key, sortBy) {
   if (sortBy === 'marketCap') ok.sort((a, b) => (b.marketCap ?? 0) - (a.marketCap ?? 0));
   else if (sortBy === 'volume') ok.sort((a, b) => (b.volume ?? 0) - (a.volume ?? 0));
   else if (sortBy === 'tradingValue') ok.sort((a, b) => ((b.price ?? 0) * (b.volume ?? 0)) - ((a.price ?? 0) * (a.volume ?? 0)));
-  return { items: ok.slice(0, 20), fetched: ok.length, universe: list.length };
+  return { items: ok.slice(0, 20), fetched: ok.length, universe: list.length, all: ok };
 }
 
 async function main() {
@@ -179,7 +180,13 @@ async function main() {
     .catch(() => 0);
   // Market context strip (indices/FX/rates/commodities) overlaps too.
   const schedulePromise = fetchSchedule([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s)).catch(() => null);
-  const usCapPromise = fetchUsMarketCaps([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s)).catch(() => ({}));
+  const usCapPromise = fetchUsMarketCaps([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s).concat(US_UNIVERSE.map((x) => x.symbol))).catch(() => ({}));
+  // 저점/장기 스크리닝 후보: 국내 87종목 지표+시세, 해외 후보 중
+  // usStocks 유니버스에 없는 종목의 Yahoo 시세. 전부 겹쳐서 가져옵니다.
+  const krFundPromise = fetchKrFundamentals(KR_UNIVERSE.map((x) => x.symbol)).catch(() => ({}));
+  const krScreenQuotesPromise = naverQuotes(KR_UNIVERSE.map((x) => x.symbol)).catch(() => ({}));
+  const usExtraSymbols = US_UNIVERSE.filter((x) => !UNIVERSE.usStocks.some(([s]) => s === x.symbol));
+  const usExtraPromise = Promise.all(usExtraSymbols.map(async (x) => [x.symbol, await yahooQuote(x.symbol, x.name)])).catch(() => []);
   const ctxPromise = fetchMarketContext().catch((e) => { console.log('market-context skipped:', String(e).slice(0, 150)); return []; });
   const sectorsPromise = fetchSectors().catch(() => null);
   // Korean sections: Naver first (real market cap), Yahoo fallback.
@@ -200,6 +207,28 @@ async function main() {
   applyUsMarketCaps(us.items, usCaps);
   applyUsMarketCaps(usEtf.items, usCaps);
   const investorFlow = await attachInvestorFlow(kr.items).catch(() => null);
+  // 저점 근접·반등 관찰 + 장기 가치 관찰 (규칙 스크리닝, AI 아님)
+  const [krFund, krScreenQuotes, usExtra] = await Promise.all([krFundPromise, krScreenQuotesPromise, usExtraPromise]);
+  const krItemBy = Object.fromEntries(kr.items.map((q) => [q.symbol, q]));
+  const krCandidates = KR_UNIVERSE.map((x) => {
+    const q = krScreenQuotes[x.symbol] || krItemBy[x.symbol] || {};
+    return { symbol: x.symbol, name: x.name, price: q.price ?? null, changePct: q.changePct ?? null,
+      currency: 'KRW', marketCap: q.marketCap ?? null, tradingValue: q.tradingValue ?? null,
+      volume: q.volume ?? null, avgVolume: krItemBy[x.symbol]?.avgVolume ?? null, fund: krFund[x.symbol] || null };
+  });
+  const usQuoteBy = Object.fromEntries([...(us.all || us.items), ...usExtra.map(([, q]) => q).filter(Boolean)].map((q) => [q.symbol, q]));
+  const usCandidates = US_UNIVERSE.map((x) => {
+    const q = usQuoteBy[x.symbol] || {};
+    return { symbol: x.symbol, name: x.name, price: q.price ?? null, changePct: q.changePct ?? null,
+      currency: 'USD', marketCap: usCaps[x.symbol]?.marketCap ?? q.marketCap ?? null,
+      tradingValue: q.tradingValue ?? null, volume: q.volume ?? null, avgVolume: q.avgVolume ?? null,
+      fund: usCaps[x.symbol]?.fund || null };
+  });
+  const dipKr = buildDipItems(krCandidates, { isUs: false });
+  const dipUs = buildDipItems(usCandidates, { isUs: true });
+  const longKr = buildLongItems(krCandidates, { headlines });
+  const longUs = buildLongItems(usCandidates, { headlines });
+  console.log(`screen: dipKr ${dipKr.items.length}/${dipKr.screened} dipUs ${dipUs.items.length}/${dipUs.screened} longKr ${longKr.items.length}/${longKr.screened} longUs ${longUs.items.length}/${longUs.screened}`);
   const krSourceName = (kr.source === 'naver' || krEtf.source === 'naver') ? 'naver' : 'yahoo';
   const krBySymbol = Object.fromEntries(kr.items.map((q) => [q.symbol, q]));
   for (const it of [...economyItems, ...worldItems]) it.relatedStocks = relatedStocksFor(it.title, krBySymbol);
@@ -218,10 +247,14 @@ async function main() {
       usStocks: { title: '오늘의 해외주식(미장)', sort: '거래량 상위', items: itemsOrPrev('usStocks', us.items), picks: pickOrPrev('usStocks', () => pick(us)) },
       krEtfs: { title: '오늘의 ETF(국장)', sort: '거래대금 상위', items: itemsOrPrev('krEtfs', krEtf.items), picks: pickOrPrev('krEtfs', () => pick(krEtf)) },
       usEtfs: { title: '오늘의 ETF(미장)', sort: '거래량 상위', items: itemsOrPrev('usEtfs', usEtf.items), picks: pickOrPrev('usEtfs', () => pick(usEtf)) },
+      dipKr: { title: '저점 근접 · 반등 관찰 (국장)', sort: '관찰 점수 상위', method: DIP_METHOD, screened: dipKr.screened, items: itemsOrPrev('dipKr', dipKr.items) },
+      dipUs: { title: '저점 근접 · 반등 관찰 (미장)', sort: '관찰 점수 상위', method: DIP_METHOD, screened: dipUs.screened, items: itemsOrPrev('dipUs', dipUs.items) },
+      longKr: { title: '장기 가치 관찰 (국장)', sort: '가치 점수 상위', method: LONG_METHOD, screened: longKr.screened, items: itemsOrPrev('longKr', longKr.items) },
+      longUs: { title: '장기 가치 관찰 (미장)', sort: '가치 점수 상위', method: LONG_METHOD, screened: longUs.screened, items: itemsOrPrev('longUs', longUs.items) },
       economy: { title: '오늘의 경제키워드', items: economyItems },
       world: { title: '오늘의 세계주요뉴스', items: worldItems },
     },
-    fetchStats: { krStocks: kr.fetched, usStocks: us.fetched, krEtfs: krEtf.fetched, usEtfs: usEtf.fetched, economyRss: eco.length, worldRss: world.length, youtubeHeadlines: ytCount, marketContextItems: marketContext.length },
+    fetchStats: { krStocks: kr.fetched, usStocks: us.fetched, krEtfs: krEtf.fetched, usEtfs: usEtf.fetched, economyRss: eco.length, worldRss: world.length, youtubeHeadlines: ytCount, marketContextItems: marketContext.length, dipKr: dipKr.items.length, dipUs: dipUs.items.length, longKr: longKr.items.length, longUs: longUs.items.length },
     marketContext,
     note: '가격·등락률은 네이버 증권(국내주식·ETF) / Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.',
   };
@@ -277,7 +310,7 @@ async function main() {
       // Today's prices for scoring: everything already fetched, plus
       // quotes for yesterday's picks that fell out of today's sections.
       const priceBySymbol = {};
-      for (const key of PICK_SECTIONS) {
+      for (const key of ALL_SECTIONS) {
         for (const q of [...(saved.sections[key]?.items || []), ...(saved.sections[key]?.picks || [])]) {
           if (q.symbol && q.price != null) priceBySymbol[q.symbol] = q.price;
         }
@@ -285,7 +318,7 @@ async function main() {
       const past = archive.filter((e) => e.date < today);
       if (past.length) {
         const need = new Set();
-        for (const key of PICK_SECTIONS) for (const p of (past[past.length - 1].sections[key] || [])) {
+        for (const key of ALL_SECTIONS) for (const p of (past[past.length - 1].sections[key] || [])) {
           if (priceBySymbol[p.symbol] == null) need.add(p.symbol);
         }
         if (need.size) {
