@@ -8,6 +8,8 @@ const { RELATED_BY_SYMBOL, isUsSymbol } = require('../scripts/related-universe.j
 const { attachRelatedVideos } = require('../scripts/youtube.js');
 const { fetchMarketContext, ruleBriefing } = require('../scripts/market-context.js');
 const { fetchUsMarketCaps, applyUsMarketCaps } = require('../scripts/us-marketcap.js');
+const { fetchSchedule } = require('../scripts/schedule.js');
+const { attachInvestorFlow } = require('../scripts/investor-flow.js');
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url, ms = 8000) {
@@ -57,7 +59,7 @@ function pick(q, headlines) {
   let score=Math.max(30,Math.min(98,Math.round(55+Math.min(25,Math.max(-15,ch*6))+Math.min(10,Math.max(0,(vr-1)*10)))));
   const news=headlines.filter(h=>h.title.includes(q.name)).slice(0,3); if(news.length) score=Math.min(98,score+5);
   const tags=[]; if(ch>=2)tags.push('상승 모멘텀'); if(vr>1.3)tags.push('거래량 급증'); if(news.length)tags.push('뉴스 재료'); if(!tags.length)tags.push('관심 종목');
-  return {symbol:q.symbol,name:q.name,price:q.price,changePct:q.changePct,volume:q.volume,avgVolume:q.avgVolume??null,marketCap:q.marketCap??null,tradingValue:q.tradingValue??null,currency:q.currency||'',score,tags,
+  return {symbol:q.symbol,name:q.name,price:q.price,changePct:q.changePct,volume:q.volume,avgVolume:q.avgVolume??null,marketCap:q.marketCap??null,tradingValue:q.tradingValue??null,currency:q.currency||'',...(q.investorFlow?{investorFlow:q.investorFlow}:{}),score,tags,
     reason:`${q.name}은(는) 전일 대비 ${ch>=0?'+':''}${ch}%이며, 거래량은 평균 대비 ${vr?Math.round(vr*100)/100+'배':'확인 불가'}입니다.`+(news.length?` 관련 뉴스: ${news[0].title}`:''),
     risk:'뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.', relatedNews:news};
 }
@@ -76,11 +78,13 @@ module.exports = async (req, res) => {
     const ytPromise=attachRelatedVideos([...economyItems,...worldItems],{concurrency:8,timeoutMs:4000,deadlineMs:7000}).catch(()=>0);
     // Market context strip, fetched in parallel; failures omit items.
     const ctxPromise=fetchMarketContext().catch(()=>[]);
+    const schedulePromise=Promise.race([fetchSchedule([...U.usStocks,...U.usEtfs].map(([s])=>s)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
     const usCapPromise=fetchUsMarketCaps([...U.usStocks,...U.usEtfs].map(([s])=>s),{concurrency:10,timeoutMs:5000}).catch(()=>({}));
     const [kr,us,krE,usE] = await Promise.all([krSection('krStocks','marketCap'),section('usStocks','volume'),krSection('krEtfs','tradingValue'),section('usEtfs','volume')]);
     const usCaps=await usCapPromise; applyUsMarketCaps(us,usCaps); applyUsMarketCaps(usE,usCaps);
     if (!kr.items.length && !us.length) return res.status(502).json({error:'live sources unavailable', fallback:true});
     const krItems = kr.items, krEItems = krE.items;
+    const investorFlow=await attachInvestorFlow(krItems,{concurrency:10,timeoutMs:5000}).catch(()=>null);
     const krSourceName = (kr.source === 'naver' || krE.source === 'naver') ? 'naver' : 'yahoo';
     const krBy=Object.fromEntries(krItems.map(q=>[q.symbol,q]));
     const rel=(t)=>{const m={'반도체':['005930.KS','000660.KS','042700.KS'],'자동차':['005380.KS','000270.KS','012330.KS'],'배터리':['051910.KS','006400.KS','003670.KS'],'바이오':['068270.KS','207940.KS'],'금융':['105560.KS','055550.KS','086790.KS'],'인터넷':['035420.KS','035720.KS']}; for(const[k,v]of Object.entries(m)) if(t.includes(k)) return v.map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct})); return ['005930.KS','000660.KS','005380.KS'].map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct}));};
@@ -103,6 +107,8 @@ module.exports = async (req, res) => {
     // after a manual refresh.)
     data.marketContext = await ctxPromise;
     data.briefing = ruleBriefing(data);
+    data.investorFlow = investorFlow;
+    data.schedule = await schedulePromise;
     // Optional AI picks: one batched AI call for all 4 sections
     // (Gemini first, Groq fallback when Gemini quota is exhausted).
     // Any failure / timeout / missing key keeps the rule-based picks above.
