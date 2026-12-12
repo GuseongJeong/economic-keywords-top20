@@ -8,6 +8,8 @@ const path = require('path');
 const { naverSection, naverQuotes } = require('./naver');
 const { RELATED_BY_SYMBOL, isUsSymbol } = require('./related-universe');
 const { attachRelatedVideos } = require('./youtube');
+const { fetchMarketContext, ruleBriefing } = require('./market-context');
+const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, PICK_SECTIONS } = require('./scorecard');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -171,6 +173,8 @@ async function main() {
   const worldItems = world.slice(0, 20).map((h) => ({ ...h, relatedVideos: [] }));
   const ytPromise = attachRelatedVideos([...economyItems, ...worldItems], { concurrency: 5, timeoutMs: 5000, deadlineMs: 25000 })
     .catch(() => 0);
+  // Market context strip (indices/FX/rates/commodities) overlaps too.
+  const ctxPromise = fetchMarketContext().catch((e) => { console.log('market-context skipped:', String(e).slice(0, 150)); return []; });
   // Korean sections: Naver first (real market cap), Yahoo fallback.
   // naverSection throws on any failure; an empty result also falls back.
   async function krWithFallback(key, sortBy) {
@@ -190,6 +194,7 @@ async function main() {
   for (const it of [...economyItems, ...worldItems]) it.relatedStocks = relatedStocksFor(it.title, krBySymbol);
   const ytCount = await ytPromise;
   console.log(`youtube: related videos on ${ytCount}/${economyItems.length + worldItems.length} headlines`);
+  const marketContext = await ctxPromise;
   const pick = (sec) => sec.items.slice().sort((a, b) => (scorePick(b, headlines, allText).score - scorePick(a, headlines, allText).score)).slice(0, 20).map((q) => scorePick(q, headlines, allText));
   const pickOrPrev = (key, fn) => { const v = fn(); return v.length ? v : (prev?.sections?.[key]?.picks || []); };
   const itemsOrPrev = (key, items) => items.length ? items : (prev?.sections?.[key]?.items || []);
@@ -205,9 +210,13 @@ async function main() {
       economy: { title: '오늘의 경제키워드', items: economyItems },
       world: { title: '오늘의 세계주요뉴스', items: worldItems },
     },
-    fetchStats: { krStocks: kr.fetched, usStocks: us.fetched, krEtfs: krEtf.fetched, usEtfs: usEtf.fetched, economyRss: eco.length, worldRss: world.length, youtubeHeadlines: ytCount },
+    fetchStats: { krStocks: kr.fetched, usStocks: us.fetched, krEtfs: krEtf.fetched, usEtfs: usEtf.fetched, economyRss: eco.length, worldRss: world.length, youtubeHeadlines: ytCount, marketContextItems: marketContext.length },
+    marketContext,
     note: '가격·등락률은 네이버 증권(국내주식·ETF) / Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.',
   };
+  // Rule briefing first; analyze-picks.js overwrites it with an AI one
+  // when a key is present and the call succeeds.
+  data.briefing = ruleBriefing(data);
   // Keep previous picks under their old keys for fallback use (harmless, ignored by the app).
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(data, null, 2));
@@ -238,6 +247,54 @@ async function main() {
   try {
     const saved = JSON.parse(fs.readFileSync(outPath, 'utf8'));
     await fillRelatedQuotes(saved, data);
+    // 어제 픽 성적표: archive today's final picks (AI or rule) inside
+    // data.json — the workflow commits only this file, so the archive
+    // rides along and tomorrow's run scores it. Seed from the previous
+    // data.json picks when no archive exists yet (first run of this
+    // code), so history starts immediately instead of a day later.
+    try {
+      const today = kstDate();
+      let archive = Array.isArray(prev?.picksArchive) ? prev.picksArchive : [];
+      if (!archive.length && prev?.sections) {
+        const prevDate = dateOfGenerated(prev.generatedAtKST);
+        if (prevDate) archive = mergeArchive(archive, buildArchiveEntry(prevDate, prev.sections));
+      }
+      archive = mergeArchive(archive, buildArchiveEntry(today, saved.sections));
+      // Today's prices for scoring: everything already fetched, plus
+      // quotes for yesterday's picks that fell out of today's sections.
+      const priceBySymbol = {};
+      for (const key of PICK_SECTIONS) {
+        for (const q of [...(saved.sections[key]?.items || []), ...(saved.sections[key]?.picks || [])]) {
+          if (q.symbol && q.price != null) priceBySymbol[q.symbol] = q.price;
+        }
+      }
+      const past = archive.filter((e) => e.date < today);
+      if (past.length) {
+        const need = new Set();
+        for (const key of PICK_SECTIONS) for (const p of (past[past.length - 1].sections[key] || [])) {
+          if (priceBySymbol[p.symbol] == null) need.add(p.symbol);
+        }
+        if (need.size) {
+          const krNeed = [...need].filter((s) => !isUsSymbol(s));
+          try {
+            if (krNeed.length) {
+              const q = await naverQuotes(krNeed);
+              for (const [s, v] of Object.entries(q)) if (v.price != null) priceBySymbol[s] = v.price;
+            }
+          } catch (e) { console.log('scorecard: naver quotes failed, Yahoo fallback:', String(e).slice(0, 120)); }
+          const missing = [...need].filter((s) => priceBySymbol[s] == null);
+          for (let i = 0; i < missing.length; i += 6) {
+            await Promise.all(missing.slice(i, i + 6).map(async (s) => {
+              const q = await yahooQuote(s, RELATED_BY_SYMBOL[s]?.name || s);
+              if (q?.price != null) priceBySymbol[s] = q.price;
+            }));
+          }
+        }
+      }
+      saved.scorecard = computeScorecard(archive, today, priceBySymbol);
+      saved.picksArchive = archive;
+      console.log(`scorecard: ${saved.scorecard.status}${saved.scorecard.status === 'ready' ? ` (${saved.scorecard.date} 픽, 상승 ${saved.scorecard.overall.up}/${saved.scorecard.overall.count}, 평균 ${saved.scorecard.overall.avgChangePct}%)` : ''}, archive ${archive.length}일`);
+    } catch (e) { console.log('scorecard skipped:', String(e).slice(0, 200)); }
     fs.writeFileSync(outPath, JSON.stringify(saved, null, 2));
   } catch (e) { console.log('related quotes fill skipped:', String(e).slice(0, 200)); }
 }
