@@ -15,8 +15,13 @@
 //   Also adds a one-sentence summary to economy/world news items, and
 //   picks related stocks per headline from the combined Korean+US candidate
 //   universe in related-universe.js (validated: only listed symbols are
-//   ever used). US stocks are expected for world news where no Korean
-//   stock is really related; prices for US picks come from Yahoo Finance.
+//   ever used). Every headline gets 1-3 picks: direct links first, and
+//   where there is no direct link the model analyzes indirect impact
+//   (sector sensitivity, supply chain, consumption, rates/FX, policy)
+//   and marks it '간접 영향: ...' in the reason so readers are not misled.
+//   US stocks are expected for world news; prices for US picks come
+//   from Yahoo Finance. The rule-based keyword map remains only as the
+//   safety net when Gemini returns nothing for a headline.
 // Env: GEMINI_API_KEY (required), GEMINI_MODEL (optional override).
 // No dependencies, Node 18+ (global fetch).
 const fs = require('fs');
@@ -269,9 +274,10 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
 // headlines that got AI related stocks. Pure function — unit-tested.
 const RELATED_BY_CODE = new Map(RELATED_UNIVERSE.map((c) => [stripSuffix(c.symbol), c]));
 const RELATED_BY_NAME = new Map(RELATED_UNIVERSE.map((c) => [c.name, c]));
-function applyRelated(data, aiItems, key, offset = 0) {
+function applyRelatedDetailed(data, aiItems, key, offset = 0) {
   const items = data.sections?.[key]?.items || [];
-  if (!items.length || !Array.isArray(aiItems)) return 0;
+  const indexes = new Set();
+  if (!items.length || !Array.isArray(aiItems)) return { applied: 0, indexes };
   // Quotes already known from the section-1/2 universes (Korean from Naver,
   // US from Yahoo): price + changePct + currency. Symbols outside those
   // universes get changePct/price filled in later by the caller
@@ -294,39 +300,72 @@ function applyRelated(data, aiItems, key, offset = 0) {
         symbol: cand.symbol, name: cand.name,
         changePct: q ? q.changePct : null,
         ...(q && q.price != null ? { price: q.price, currency: q.currency || (cand.market === 'US' ? 'USD' : 'KRW') } : { currency: cand.market === 'US' ? 'USD' : 'KRW' }),
-        ...(s.reason ? { why: trunc(s.reason, 25) } : {}),
+        ...(s.reason ? { why: trunc(s.reason, 40) } : {}),
       });
       if (out.length >= 3) break;
     }
-    if (out.length) { items[idx].relatedStocks = out; applied++; }
+    if (out.length && !indexes.has(idx)) { items[idx].relatedStocks = out; applied++; indexes.add(idx); }
   }
-  return applied;
+  return { applied, indexes };
+}
+function applyRelated(data, aiItems, key, offset = 0) {
+  return applyRelatedDetailed(data, aiItems, key, offset).applied;
 }
 
 async function analyzeRelated(data, apiKey, opts = {}) {
   const timeoutMs = opts.timeoutMs || 15000;
   const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
-  const buildPrompt = (heads) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다, 관련이 깊은 주식을 최대 3개 골라주세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요. 관련이 약하면 빈 배열로 두세요. JSON만 출력하세요. 형식: {"items":[{"n":1,"stocks":[{"symbol":"종목코드","reason":"왜 관련 있는지 25자 이내 한국어 한 문장"}]}]} n은 제목 번호입니다. symbol은 후보 목록의 코드(예: 005930.KS, NVDA)를 그대로 쓰세요.
-후보 종목은 한국 주식 87개와 미국 주식 38개입니다. 국내 경제 기사에는 한국 주식을, 세계 뉴스에는 관련이 깊은 미국 주식(예: 미국 AI·반도체 기사면 엔비디아·AMD, 미국 금리 기사면 JP모건, 미국 방산 기사면 RTX·록히드마틴)도 골라주세요. 한국 종목과 직접 관련이 없는 세계 뉴스에는 억지로 한국 종목을 붙이지 말고, 관련 있는 미국 종목을 고르세요.
+  // Every headline must get 1-3 picks (2026-12-12 user request): where
+  // there is no directly related stock, the model analyzes indirect
+  // impact instead of returning an empty list (which used to fall back
+  // to the default 삼성전자/SK하이닉스/현대차 trio for many headlines).
+  // Indirect links must be labeled '간접 영향: ...' in the reason so
+  // readers do not mistake them for a direct connection.
+  const buildPrompt = (heads, retry = false) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다 관련 주식을 1~3개씩 반드시 골라주세요. 어떤 제목도 빈 배열로 두지 마세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요.${retry ? '\n주의: 이전 응답에서 일부 제목이 비어 있었습니다. 아래 제목은 전부 빠짐없이, 제목마다 1~3개씩 골라주세요.' : ''}
+고르는 순서:
+1. 제목에 회사·그룹·업종이 직접 나오면 그와 직접 관련된 종목을 고르세요. reason에 직접 관련임을 솔직하게 쓰세요.
+2. 직접 관련된 종목이 없으면 간접 영향을 분석해서 고르세요. 업종·테마 민감도, 공급망·고객사·원자재 가격, 소비·지역경제, 금리·환율·유가 노출, 정책 수혜·규제 비용, 시장 심리 중 제목과 가장 그럴듯하게 연결되는 경로로, 그 영향에 가장 민감할 종목을 고르세요. 예: 부동산·청약 기사면 건설·은행, 식품 신제품 기사면 식품·유통, 지역 행사 기사면 유통·여행·소비, 날씨·재해 기사면 보험·건설·에너지가 간접 영향 후보입니다.
+3. 간접 영향으로 고른 종목은 reason을 반드시 '간접 영향: '으로 시작하세요. 직접 관련인 것처럼 쓰지 마세요. 없는 계약·실적·직접 관계를 지어내지 말고, 주가 상승을 단정하지 마세요. 간접 영향은 민감도 분석일 뿐 예측이 아닙니다.
+JSON만 출력하세요. 형식: {"items":[{"n":1,"stocks":[{"symbol":"종목코드","reason":"왜 관련 있는지 40자 이내 한국어 한 문장"}]}]} n은 제목 번호이며, 모든 제목 번호를 빠짐없이 한 번씩 포함하세요. symbol은 후보 목록의 코드(예: 005930.KS, NVDA)를 그대로 쓰세요.
+후보 종목은 한국 주식 87개와 미국 주식 38개입니다. 국내 경제 기사에는 한국 주식을 우선 고르고, 세계 뉴스에는 관련이 깊은 미국 주식(예: 미국 AI·반도체 기사면 엔비디아·AMD, 미국 금리 기사면 JP모건, 미국 방산 기사면 RTX·록히드마틴)도 골라주세요. 한국 종목과 직접 관련이 없는 세계 뉴스에는 억지로 한국 종목을 붙이지 말고, 관련 있는 미국 종목을 고르세요. 다만 수출·환율 등으로 한국 종목이 더 민감하면 한국 종목을 골라도 됩니다.
 후보 종목 (이름, 코드, 테마 — [미국] 표시는 미국 주식):
 ${candText}
 제목:
 ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
+  // Remap a retry response (numbered 1..subset.length) back to the
+  // original headline numbers, dropping anything out of range.
+  const remap = (aiItems, missing) => (Array.isArray(aiItems) ? aiItems : [])
+    .filter((it) => Number.isInteger(Number(it.n)) && Number(it.n) >= 1 && Number(it.n) <= missing.length)
+    .map((it) => ({ ...it, n: missing[Number(it.n) - 1] + 1 }));
   if (opts.batchAll) {
-    // api/data.js: one call for both sections (serverless time limit).
-    const heads = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
+    // api/data.js: one call for both sections (serverless time limit),
+    // plus one focused retry for any headlines still missing picks.
+    const eco = data.sections?.economy?.items || [];
+    const heads = [...eco, ...(data.sections?.world?.items || [])];
     if (!heads.length) return 0;
+    const split = eco.length;
     let applied = 0; let exclude = [];
-    for (let attempt = 0; attempt < 2 && applied === 0; attempt++) {
-      const { text, model } = await callGemini(buildPrompt(heads), apiKey, timeoutMs, exclude);
-      const parsed = extractJson(text);
-      const items = parsed?.items || [];
-      applied = applyRelated(data, items.filter((it) => Number(it.n) <= 20), 'economy', 0)
-        + applyRelated(data, items.filter((it) => Number(it.n) > 20), 'world', 20);
-      console.log(`analyze-picks: related batched via ${model}, headlines with AI related stocks: ${applied}`);
-      if (applied === 0) {
-        console.log('analyze-picks: related batched response applied 0, excerpt:', text.slice(0, 200));
-        exclude = [model];
+    let missing = heads.map((_, i) => i);
+    for (let attempt = 0; attempt < 2 && missing.length; attempt++) {
+      try {
+        const { text, model } = await callGemini(buildPrompt(missing.map((i) => heads[i]), attempt > 0), apiKey, timeoutMs, exclude);
+        const parsed = extractJson(text);
+        const items = remap(parsed?.items, missing);
+        const ecoRes = applyRelatedDetailed(data, items.filter((it) => Number(it.n) <= split), 'economy', 0);
+        const worldRes = applyRelatedDetailed(data, items.filter((it) => Number(it.n) > split), 'world', split);
+        const got = new Set([...ecoRes.indexes, ...[...worldRes.indexes].map((i) => i + split)]);
+        applied += ecoRes.applied + worldRes.applied;
+        missing = missing.filter((i) => !got.has(i));
+        console.log(`analyze-picks: related batched via ${model}, headlines with AI related stocks: ${applied}/${heads.length} (missing ${missing.length})`);
+        if (got.size === 0) {
+          console.log('analyze-picks: related batched response applied 0, excerpt:', text.slice(0, 200));
+          exclude = [model]; // nothing applied: retry once with a different model
+        }
+        // Partial success: keep the proven model for the focused retry.
+      } catch (e) {
+        console.log('analyze-picks: related batched failed:', String(e).slice(0, 300));
+        if (e.fatal) throw e;
+        break; // keep whatever applied; the rest keep rule-based stocks
       }
     }
     return applied;
@@ -335,22 +374,28 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
   for (const key of ['economy', 'world']) {
     const items = data.sections?.[key]?.items || [];
     if (!items.length) continue;
-    try {
-      let n = 0; let exclude = [];
-      for (let attempt = 0; attempt < 2 && n === 0; attempt++) {
-        const { text, model } = await callGemini(buildPrompt(items), apiKey, timeoutMs, exclude);
+    let missing = items.map((_, i) => i);
+    let exclude = [];
+    for (let attempt = 0; attempt < 2 && missing.length; attempt++) {
+      try {
+        const { text, model } = await callGemini(buildPrompt(missing.map((i) => items[i]), attempt > 0), apiKey, timeoutMs, exclude);
         const parsed = extractJson(text);
-        n = applyRelated(data, parsed?.items, key, 0);
-        console.log(`analyze-picks: related ${key} via ${model}, headlines with AI related stocks: ${n}`);
-        if (n === 0) {
+        const res = applyRelatedDetailed(data, remap(parsed?.items, missing), key, 0);
+        applied += res.applied;
+        missing = missing.filter((i) => !res.indexes.has(i));
+        console.log(`analyze-picks: related ${key} via ${model}, headlines with AI related stocks: ${items.length - missing.length}/${items.length} (missing ${missing.length})`);
+        if (res.applied === 0) {
           console.log(`analyze-picks: related ${key} response applied 0, excerpt:`, text.slice(0, 200));
-          exclude = [model]; // retry once with a different model
+          exclude = [model]; // nothing applied: retry once with a different model
         }
+        // Partial success: keep the proven model for the focused retry.
+      } catch (e) {
+        // One section failing must not abort the rest; headlines still
+        // missing after the retry keep their rule-based relatedStocks.
+        console.log(`analyze-picks: related ${key} failed:`, String(e).slice(0, 300));
+        if (e.fatal) throw e; // bad key: the other section would fail the same way
+        break;
       }
-      applied += n;
-    } catch (e) {
-      console.log(`analyze-picks: related ${key} failed:`, String(e).slice(0, 300));
-      if (e.fatal) throw e; // bad key: the other section would fail the same way
     }
     await sleep(1000); // stay well under free-tier RPM
   }
