@@ -10,6 +10,7 @@ const { fetchMarketContext, ruleBriefing } = require('../scripts/market-context.
 const { fetchUsMarketCaps, applyUsMarketCaps } = require('../scripts/us-marketcap.js');
 const { fetchSchedule } = require('../scripts/schedule.js');
 const { attachInvestorFlow } = require('../scripts/investor-flow.js');
+const { fetchSectors } = require('../scripts/sectors.js');
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url, ms = 8000) {
@@ -78,6 +79,7 @@ module.exports = async (req, res) => {
     const ytPromise=attachRelatedVideos([...economyItems,...worldItems],{concurrency:8,timeoutMs:4000,deadlineMs:7000}).catch(()=>0);
     // Market context strip, fetched in parallel; failures omit items.
     const ctxPromise=fetchMarketContext().catch(()=>[]);
+    const sectorsPromise=Promise.race([fetchSectors({timeoutMs:5000}).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
     const schedulePromise=Promise.race([fetchSchedule([...U.usStocks,...U.usEtfs].map(([s])=>s)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]);
     const usCapPromise=fetchUsMarketCaps([...U.usStocks,...U.usEtfs].map(([s])=>s),{concurrency:10,timeoutMs:5000}).catch(()=>({}));
     const [kr,us,krE,usE] = await Promise.all([krSection('krStocks','marketCap'),section('usStocks','volume'),krSection('krEtfs','tradingValue'),section('usEtfs','volume')]);
@@ -108,6 +110,7 @@ module.exports = async (req, res) => {
     data.marketContext = await ctxPromise;
     data.briefing = ruleBriefing(data);
     data.investorFlow = investorFlow;
+    data.sectors = await sectorsPromise;
     data.schedule = await schedulePromise;
     // Optional AI picks: one batched AI call for all 4 sections
     // (Gemini first, Groq fallback when Gemini quota is exhausted).
