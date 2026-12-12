@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T14:54:38.942Z",
-  "generatedAtKST": "2026-12-11 23:54:44 KST",
-  "picksSource": "rule",
+  "generatedAt": "2026-12-11T23:58:53.596Z",
+  "generatedAtKST": "2026-12-12 08:59:00 KST",
+  "picksSource": "gemini",
   "sources": {
     "stocks": "네이버 증권 (국내주식·ETF) / Yahoo Finance (해외주식·ETF)",
     "news": "연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)"
@@ -255,6 +255,58 @@
       ],
       "picks": [
         {
+          "symbol": "005930.KS",
+          "name": "삼성전자",
+          "englishName": "삼성전자",
+          "price": 179500,
+          "changePct": -3.96,
+          "volume": 15503991,
+          "avgVolume": 17375370,
+          "marketCap": 1049407010136000,
+          "tradingValue": 2746785000000,
+          "currency": "KRW",
+          "score": 75,
+          "tags": [
+            "반등 기대",
+            "세계 동향"
+          ],
+          "reason": "뉴욕증시 기술주 반발매수 유입에 힘입어 전일 하락에 따른 반등 시도가 예",
+          "risk": "전일 3.96% 하락하며 거래량이 평균 수준을 기록해 추가 조정을 경계해야 합니다.",
+          "relatedNews": [
+            {
+              "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20261212009951072"
+            }
+          ],
+          "ai": true
+        },
+        {
+          "symbol": "000660.KS",
+          "name": "SK하이닉스",
+          "englishName": "SK하이닉스",
+          "price": 1194000,
+          "changePct": -5.84,
+          "volume": 2985319,
+          "avgVolume": 3804758,
+          "marketCap": 843918117042000,
+          "tradingValue": 3515539000000,
+          "currency": "KRW",
+          "score": 72,
+          "tags": [
+            "반등 기대",
+            "세계 동향"
+          ],
+          "reason": "뉴욕증시 기술주 반발매수 흐름과 연동되어 반등 모멘텀이 작용할 가능성이 ",
+          "risk": "전일 5.84% 하락하여 투자 심리가 위축되었을 수 있습니다.",
+          "relatedNews": [
+            {
+              "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20261212009951072"
+            }
+          ],
+          "ai": true
+        },
+        {
           "symbol": "012330.KS",
           "name": "현대모비스",
           "price": 381000,
@@ -439,34 +491,6 @@
           "relatedNews": []
         },
         {
-          "symbol": "005930.KS",
-          "name": "삼성전자",
-          "price": 179500,
-          "changePct": -3.96,
-          "volume": 15503991,
-          "score": 40,
-          "tags": [
-            "조정 후 반등 주목"
-          ],
-          "reason": "삼성전자은(는) 전일 대비 -3.96%이며, 거래량은 평균 대비 0.89배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "000660.KS",
-          "name": "SK하이닉스",
-          "price": 1194000,
-          "changePct": -5.84,
-          "volume": 2985319,
-          "score": 40,
-          "tags": [
-            "조정 후 반등 주목"
-          ],
-          "reason": "SK하이닉스은(는) 전일 대비 -5.84%이며, 거래량은 평균 대비 0.78배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
           "symbol": "028260.KS",
           "name": "삼성물산",
           "price": 303000,
@@ -560,108 +584,72 @@
           "symbol": "NVDA",
           "name": "엔비디아",
           "englishName": "NVIDIA Corporation",
-          "price": 126,
-          "changePct": 0.04,
-          "volume": 52737774,
-          "avgVolume": 270701233,
+          "price": 128,
+          "changePct": 1.56,
+          "volume": 271591579,
+          "avgVolume": 271045389,
           "marketCap": null,
-          "tradingValue": 6624919170,
-          "currency": "USD"
-        },
-        {
-          "symbol": "MU",
-          "name": "마이크론",
-          "englishName": "Micron Technology, Inc.",
-          "price": 738,
-          "changePct": 3.95,
-          "volume": 9351169,
-          "avgVolume": 37342089,
-          "marketCap": null,
-          "tradingValue": 6899208328,
-          "currency": "USD"
-        },
-        {
-          "symbol": "GOOGL",
-          "name": "알파벳",
-          "englishName": "Alphabet Inc.",
-          "price": 265,
-          "changePct": -2.52,
-          "volume": 8767244,
-          "avgVolume": 36580311,
-          "marketCap": null,
-          "tradingValue": 2324459402,
-          "currency": "USD"
-        },
-        {
-          "symbol": "AVGO",
-          "name": "브로드컴",
-          "englishName": "Broadcom Inc.",
-          "price": 335,
-          "changePct": 3.9,
-          "volume": 7508106,
-          "avgVolume": 29531156,
-          "marketCap": null,
-          "tradingValue": 2516942374,
-          "currency": "USD"
-        },
-        {
-          "symbol": "ORCL",
-          "name": "오라클",
-          "englishName": "Oracle Corporation",
-          "price": 98,
-          "changePct": 1.24,
-          "volume": 4577556,
-          "avgVolume": 34005878,
-          "marketCap": null,
-          "tradingValue": 448417386,
-          "currency": "USD"
-        },
-        {
-          "symbol": "TSLA",
-          "name": "테슬라",
-          "englishName": "Tesla, Inc.",
-          "price": 347,
-          "changePct": -0.14,
-          "volume": 4478961,
-          "avgVolume": 38936067,
-          "marketCap": null,
-          "tradingValue": 1555879077,
+          "tradingValue": 34636074070,
           "currency": "USD"
         },
         {
           "symbol": "NFLX",
           "name": "넷플릭스",
           "englishName": "Netflix, Inc.",
-          "price": 60,
-          "changePct": 0.1,
-          "volume": 3951811,
-          "avgVolume": 35010667,
+          "price": 62,
+          "changePct": 3.17,
+          "volume": 60400300,
+          "avgVolume": 35017400,
           "marketCap": null,
-          "tradingValue": 237306251,
+          "tradingValue": 3738174567,
+          "currency": "USD"
+        },
+        {
+          "symbol": "AVGO",
+          "name": "브로드컴",
+          "englishName": "Broadcom Inc.",
+          "price": 351,
+          "changePct": 8.72,
+          "volume": 58049413,
+          "avgVolume": 29551944,
+          "marketCap": null,
+          "tradingValue": 20363734080,
+          "currency": "USD"
+        },
+        {
+          "symbol": "MU",
+          "name": "마이크론",
+          "englishName": "Micron Technology, Inc.",
+          "price": 757,
+          "changePct": 6.62,
+          "volume": 43172377,
+          "avgVolume": 37391567,
+          "marketCap": null,
+          "tradingValue": 32670696295,
+          "currency": "USD"
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "알파벳",
+          "englishName": "Alphabet Inc.",
+          "price": 269,
+          "changePct": -1.15,
+          "volume": 42481725,
+          "avgVolume": 36606522,
+          "marketCap": null,
+          "tradingValue": 11421211766,
           "currency": "USD"
         },
         {
           "symbol": "AAPL",
           "name": "애플",
           "englishName": "Apple Inc.",
-          "price": 341,
-          "changePct": -0.18,
-          "volume": 3833579,
-          "avgVolume": 37716133,
+          "price": 339,
+          "changePct": -0.81,
+          "volume": 40734396,
+          "avgVolume": 37725122,
           "marketCap": null,
-          "tradingValue": 1306598731,
-          "currency": "USD"
-        },
-        {
-          "symbol": "META",
-          "name": "메타",
-          "englishName": "Meta Platforms, Inc.",
-          "price": 673,
-          "changePct": 3.66,
-          "volume": 3708069,
-          "avgVolume": 14495833,
-          "marketCap": null,
-          "tradingValue": 2495864163,
+          "tradingValue": 13794703205,
           "currency": "USD"
         },
         {
@@ -669,107 +657,119 @@
           "name": "아마존",
           "englishName": "Amazon.com, Inc.",
           "price": 252,
-          "changePct": 0.82,
-          "volume": 3406089,
-          "avgVolume": 39671756,
+          "changePct": 1,
+          "volume": 36144031,
+          "avgVolume": 39690611,
           "marketCap": null,
-          "tradingValue": 858147093,
+          "tradingValue": 9122391984,
           "currency": "USD"
         },
         {
-          "symbol": "AMD",
-          "name": "AMD",
-          "englishName": "Advanced Micro Devices, Inc.",
-          "price": 412,
-          "changePct": 1.04,
-          "volume": 3182292,
-          "avgVolume": 26371311,
+          "symbol": "TSLA",
+          "name": "테슬라",
+          "englishName": "Tesla, Inc.",
+          "price": 349,
+          "changePct": 0.37,
+          "volume": 31088557,
+          "avgVolume": 38952822,
           "marketCap": null,
-          "tradingValue": 1310124158,
+          "tradingValue": 10855191448,
           "currency": "USD"
         },
         {
-          "symbol": "PLTR",
-          "name": "팔란티어",
-          "englishName": "Palantir Technologies Inc.",
-          "price": 176,
-          "changePct": -2.85,
-          "volume": 2548680,
-          "avgVolume": 19067711,
+          "symbol": "ORCL",
+          "name": "오라클",
+          "englishName": "Oracle Corporation",
+          "price": 97,
+          "changePct": 0.43,
+          "volume": 29399920,
+          "avgVolume": 34022467,
           "marketCap": null,
-          "tradingValue": 447828563,
+          "tradingValue": 2857084226,
           "currency": "USD"
         },
         {
           "symbol": "MSFT",
           "name": "마이크로소프트",
           "englishName": "Microsoft Corporation",
-          "price": 438,
-          "changePct": -0.78,
-          "volume": 1997850,
-          "avgVolume": 27571811,
+          "price": 440,
+          "changePct": -0.38,
+          "volume": 25681537,
+          "avgVolume": 27580322,
           "marketCap": null,
-          "tradingValue": 875397935,
+          "tradingValue": 11297564942,
+          "currency": "USD"
+        },
+        {
+          "symbol": "AMD",
+          "name": "AMD",
+          "englishName": "Advanced Micro Devices, Inc.",
+          "price": 420,
+          "changePct": 3.15,
+          "volume": 24011257,
+          "avgVolume": 26389478,
+          "marketCap": null,
+          "tradingValue": 10091451092,
+          "currency": "USD"
+        },
+        {
+          "symbol": "META",
+          "name": "메타",
+          "englishName": "Meta Platforms, Inc.",
+          "price": 687,
+          "changePct": 5.85,
+          "volume": 22200238,
+          "avgVolume": 14501411,
+          "marketCap": null,
+          "tradingValue": 15259111587,
           "currency": "USD"
         },
         {
           "symbol": "WMT",
           "name": "월마트",
           "englishName": "Walmart Inc.",
-          "price": 126,
-          "changePct": 0.79,
-          "volume": 1503024,
-          "avgVolume": 23703756,
+          "price": 124,
+          "changePct": -0.36,
+          "volume": 19179006,
+          "avgVolume": 23705978,
           "marketCap": null,
-          "tradingValue": 188779814,
+          "tradingValue": 2381457175,
           "currency": "USD"
         },
         {
-          "symbol": "ADBE",
-          "name": "어도비",
-          "englishName": "Adobe Inc.",
-          "price": 205,
-          "changePct": 0.57,
-          "volume": 782696,
-          "avgVolume": 6445833,
+          "symbol": "PLTR",
+          "name": "팔란티어",
+          "englishName": "Palantir Technologies Inc.",
+          "price": 180,
+          "changePct": -0.57,
+          "volume": 18593241,
+          "avgVolume": 19079889,
           "marketCap": null,
-          "tradingValue": 160601392,
+          "tradingValue": 3343622529,
           "currency": "USD"
         },
         {
           "symbol": "CRM",
           "name": "세일즈포스",
           "englishName": "Salesforce, Inc.",
-          "price": 168,
-          "changePct": -1.13,
-          "volume": 594097,
+          "price": 165,
+          "changePct": -2.87,
+          "volume": 10457230,
           "avgVolume": 11264256,
           "marketCap": null,
-          "tradingValue": 99511248,
+          "tradingValue": 1720737197,
           "currency": "USD"
         },
         {
-          "symbol": "AMAT",
-          "name": "어플라이드 머티리얼스",
-          "englishName": "Applied Materials, Inc.",
-          "price": 303,
-          "changePct": 2.02,
-          "volume": 554120,
-          "avgVolume": 7195867,
+          "symbol": "ADBE",
+          "name": "어도비",
+          "englishName": "Adobe Inc.",
+          "price": 208,
+          "changePct": 1.9,
+          "volume": 8826073,
+          "avgVolume": 6447233,
           "marketCap": null,
-          "tradingValue": 167848489,
-          "currency": "USD"
-        },
-        {
-          "symbol": "V",
-          "name": "비자",
-          "englishName": "Visa Inc.",
-          "price": 431,
-          "changePct": 0.11,
-          "volume": 540331,
-          "avgVolume": 6174422,
-          "marketCap": null,
-          "tradingValue": 232877258,
+          "tradingValue": 1834852316,
           "currency": "USD"
         },
         {
@@ -777,23 +777,47 @@
           "name": "JP모건",
           "englishName": "JPMorgan Chase & Co.",
           "price": 303,
-          "changePct": 0.01,
-          "volume": 537334,
+          "changePct": -0.09,
+          "volume": 7854106,
           "avgVolume": 7288300,
           "marketCap": null,
-          "tradingValue": 162919669,
+          "tradingValue": 2379008707,
           "currency": "USD"
         },
         {
           "symbol": "QCOM",
           "name": "퀄컴",
           "englishName": "QUALCOMM Incorporated",
-          "price": 153,
-          "changePct": 0.94,
-          "volume": 527619,
-          "avgVolume": 10672756,
+          "price": 156,
+          "changePct": 2.43,
+          "volume": 7741986,
+          "avgVolume": 10675433,
           "marketCap": null,
-          "tradingValue": 80934644,
+          "tradingValue": 1205040121,
+          "currency": "USD"
+        },
+        {
+          "symbol": "AMAT",
+          "name": "어플라이드 머티리얼스",
+          "englishName": "Applied Materials, Inc.",
+          "price": 310,
+          "changePct": 4.37,
+          "volume": 7042694,
+          "avgVolume": 7198667,
+          "marketCap": null,
+          "tradingValue": 2182319590,
+          "currency": "USD"
+        },
+        {
+          "symbol": "V",
+          "name": "비자",
+          "englishName": "Visa Inc.",
+          "price": 429,
+          "changePct": -0.26,
+          "volume": 5949315,
+          "avgVolume": 6174422,
+          "marketCap": null,
+          "tradingValue": 2554635861,
           "currency": "USD"
         }
       ],
@@ -801,123 +825,279 @@
         {
           "symbol": "MU",
           "name": "마이크론",
-          "price": 738,
-          "changePct": 3.95,
-          "volume": 9351169,
-          "score": 79,
+          "englishName": "Micron Technology, Inc.",
+          "price": 757,
+          "changePct": 6.62,
+          "volume": 43172377,
+          "avgVolume": 37391567,
+          "marketCap": null,
+          "tradingValue": 32670696295,
+          "currency": "USD",
+          "score": 92,
           "tags": [
-            "상승 모멘텀"
+            "반등 기대",
+            "실적",
+            "뉴스 재료"
           ],
-          "reason": "마이크론은(는) 전일 대비 +3.95%이며, 거래량은 평균 대비 0.25배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
-          "relatedNews": []
+          "reason": "피지컬 AI용 D램 샘플 출하 소식과 함께 주가가 6.62% 급등하며 강",
+          "risk": "단기 급등에 따른 피로감으로 인해 변동성이 확대될 가능성이 존재합니다.",
+          "relatedNews": [
+            {
+              "title": "마이크론, 피지컬 AI용 D램 샘플 출하…주가 6.6%↑",
+              "link": "https://www.yna.co.kr/view/AKR20261212011200009"
+            }
+          ],
+          "ai": true
         },
         {
           "symbol": "AVGO",
           "name": "브로드컴",
-          "price": 335,
-          "changePct": 3.9,
-          "volume": 7508106,
-          "score": 78,
+          "englishName": "Broadcom Inc.",
+          "price": 351,
+          "changePct": 8.72,
+          "volume": 58049413,
+          "avgVolume": 29551944,
+          "marketCap": null,
+          "tradingValue": 20363734080,
+          "currency": "USD",
+          "score": 88,
           "tags": [
+            "거래량 급증",
             "상승 모멘텀"
           ],
-          "reason": "브로드컴은(는) 전일 대비 +3.9%이며, 거래량은 평균 대비 0.25배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
-          "relatedNews": []
+          "reason": "평균 거래량을 크게 웃도는 거래량 속에서 전일 대비 8.72%의 높은 상",
+          "risk": "큰 폭의 주가 상승 이후 차익 실현 매물이 출회될 수 있습니다.",
+          "relatedNews": [
+            {
+              "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20261212009951072"
+            }
+          ],
+          "ai": true
         },
         {
           "symbol": "META",
           "name": "메타",
-          "price": 673,
-          "changePct": 3.66,
-          "volume": 3708069,
-          "score": 77,
+          "englishName": "Meta Platforms, Inc.",
+          "price": 687,
+          "changePct": 5.85,
+          "volume": 22200238,
+          "avgVolume": 14501411,
+          "marketCap": null,
+          "tradingValue": 15259111587,
+          "currency": "USD",
+          "score": 85,
           "tags": [
+            "뉴스 재료",
             "상승 모멘텀"
           ],
-          "reason": "메타은(는) 전일 대비 +3.66%이며, 거래량은 평균 대비 0.26배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "개인 AI 에이전트 '뮤즈'가 유럽 27개국 앱 1위를 기록하며 5.85",
+          "risk": "유럽 지역의 규제 이슈나 경쟁사 동향에 따라 주가 흐름이 영향을 받을 수 있습니다.",
+          "relatedNews": [
+            {
+              "title": "메타 개인 AI 에이전트 '뮤즈', 유럽 27개국 앱 1위",
+              "link": "https://www.yna.co.kr/view/AKR20261212019000009"
+            },
+            {
+              "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20261212009951072"
+            }
+          ],
+          "ai": true
+        },
+        {
+          "symbol": "NFLX",
+          "name": "넷플릭스",
+          "price": 62,
+          "changePct": 3.17,
+          "volume": 60400300,
+          "score": 86,
+          "tags": [
+            "상승 모멘텀",
+            "거래량 급증",
+            "뉴스 재료"
+          ],
+          "reason": "넷플릭스은(는) 전일 대비 +3.17%이며, 거래량은 평균 대비 1.72배입니다. 관련 뉴스: 넷플릭스, 월드컵 중계권 확보…유료 OTT '시청 장벽' 논란",
           "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
-          "relatedNews": []
+          "relatedNews": [
+            {
+              "title": "넷플릭스, 월드컵 중계권 확보…유료 OTT '시청 장벽' 논란",
+              "link": "https://www.yna.co.kr/view/AKR20261212005500075",
+              "pubDate": "Sat, 12 Dec 2026 03:56:42 +0900"
+            }
+          ]
         },
         {
           "symbol": "AMAT",
           "name": "어플라이드 머티리얼스",
-          "price": 303,
-          "changePct": 2.02,
-          "volume": 554120,
-          "score": 67,
+          "price": 310,
+          "changePct": 4.37,
+          "volume": 7042694,
+          "score": 80,
           "tags": [
             "상승 모멘텀"
           ],
-          "reason": "어플라이드 머티리얼스은(는) 전일 대비 +2.02%이며, 거래량은 평균 대비 0.08배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "어플라이드 머티리얼스은(는) 전일 대비 +4.37%이며, 거래량은 평균 대비 0.98배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "AMD",
+          "name": "AMD",
+          "price": 420,
+          "changePct": 3.15,
+          "volume": 24011257,
+          "score": 74,
+          "tags": [
+            "상승 모멘텀"
+          ],
+          "reason": "AMD은(는) 전일 대비 +3.15%이며, 거래량은 평균 대비 0.91배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "ADBE",
+          "name": "어도비",
+          "price": 208,
+          "changePct": 1.9,
+          "volume": 8826073,
+          "score": 70,
+          "tags": [
+            "거래량 급증"
+          ],
+          "reason": "어도비은(는) 전일 대비 +1.9%이며, 거래량은 평균 대비 1.37배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
+        },
+        {
+          "symbol": "QCOM",
+          "name": "퀄컴",
+          "price": 156,
+          "changePct": 2.43,
+          "volume": 7741986,
+          "score": 70,
+          "tags": [
+            "상승 모멘텀"
+          ],
+          "reason": "퀄컴은(는) 전일 대비 +2.43%이며, 거래량은 평균 대비 0.73배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "NVDA",
+          "name": "엔비디아",
+          "price": 128,
+          "changePct": 1.56,
+          "volume": 271591579,
+          "score": 69,
+          "tags": [
+            "뉴스 재료"
+          ],
+          "reason": "엔비디아은(는) 전일 대비 +1.56%이며, 거래량은 평균 대비 1배입니다. 관련 뉴스: 엔비디아 GPU 임대 전환 촉각…네오클라우드 이틀째 급락",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": [
+            {
+              "title": "엔비디아 GPU 임대 전환 촉각…네오클라우드 이틀째 급락",
+              "link": "https://www.yna.co.kr/view/AKR20261212012700009",
+              "pubDate": "Sat, 12 Dec 2026 07:10:25 +0900"
+            },
+            {
+              "title": "위기의 러트닉, 엔비디아 청문회 앞두고 '라이벌' 베선트에 역공",
+              "link": "https://www.yna.co.kr/view/AKR20261212010400071",
+              "pubDate": "Sat, 12 Dec 2026 06:21:40 +0900"
+            }
+          ]
         },
         {
           "symbol": "AMZN",
           "name": "아마존",
           "price": 252,
-          "changePct": 0.82,
-          "volume": 3406089,
-          "score": 65,
+          "changePct": 1,
+          "volume": 36144031,
+          "score": 66,
           "tags": [
             "뉴스 재료"
           ],
-          "reason": "아마존은(는) 전일 대비 +0.82%이며, 거래량은 평균 대비 0.09배입니다. 관련 뉴스: 뉴욕시, 아마존 겨냥 배송보호법 합의…아마존 \"소비자 피해\"",
+          "reason": "아마존은(는) 전일 대비 +1%이며, 거래량은 평균 대비 0.91배입니다. 관련 뉴스: 뉴욕시, 아마존 겨냥 배송보호법 합의…아마존 \"소비자 피해\"",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": [
             {
               "title": "뉴욕시, 아마존 겨냥 배송보호법 합의…아마존 \"소비자 피해\"",
               "link": "https://www.yna.co.kr/view/AKR20261211079900009",
               "pubDate": "Fri, 11 Dec 2026 11:41:12 +0900"
+            }
+          ]
+        },
+        {
+          "symbol": "TSLA",
+          "name": "테슬라",
+          "price": 349,
+          "changePct": 0.37,
+          "volume": 31088557,
+          "score": 62,
+          "tags": [
+            "뉴스 재료"
+          ],
+          "reason": "테슬라은(는) 전일 대비 +0.37%이며, 거래량은 평균 대비 0.8배입니다. 관련 뉴스: \"오토파일럿 오작동으로 사망\"…美서 테슬라 상대 소송",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": [
+            {
+              "title": "\"오토파일럿 오작동으로 사망\"…美서 테슬라 상대 소송",
+              "link": "https://www.yna.co.kr/view/AKR20261212019700009",
+              "pubDate": "Sat, 12 Dec 2026 08:31:27 +0900"
+            }
+          ]
+        },
+        {
+          "symbol": "JPM",
+          "name": "JP모건",
+          "price": 303,
+          "changePct": -0.09,
+          "volume": 7854106,
+          "score": 60,
+          "tags": [
+            "뉴스 재료"
+          ],
+          "reason": "JP모건은(는) 전일 대비 -0.09%이며, 거래량은 평균 대비 1.08배입니다. 관련 뉴스: 씨티그룹·JP모건도 넥스트레이드 합류…회원사 40개로 확대",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": [
+            {
+              "title": "씨티그룹·JP모건도 넥스트레이드 합류…회원사 40개로 확대",
+              "link": "https://www.yna.co.kr/view/AKR20261211059600008",
+              "pubDate": "Fri, 11 Dec 2026 10:39:30 +0900"
             },
             {
-              "title": "아마존, 에릭슈밋 렐러티비티와 로켓발사 계약…레오위성망 강화",
-              "link": "https://www.yna.co.kr/view/AKR20261211029000091",
-              "pubDate": "Fri, 11 Dec 2026 10:30:23 +0900"
+              "title": "JP모건·MS 수장 \"AI가 은행 등 핵심 인프라 교란할 수도\"",
+              "link": "https://www.yna.co.kr/view/AKR20261211121600009",
+              "pubDate": "Fri, 11 Dec 2026 15:44:49 +0900"
             }
           ]
         },
         {
           "symbol": "ORCL",
           "name": "오라클",
-          "price": 98,
-          "changePct": 1.24,
-          "volume": 4577556,
-          "score": 62,
+          "price": 97,
+          "changePct": 0.43,
+          "volume": 29399920,
+          "score": 58,
           "tags": [
             "관심 종목"
           ],
-          "reason": "오라클은(는) 전일 대비 +1.24%이며, 거래량은 평균 대비 0.13배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "AMD",
-          "name": "AMD",
-          "price": 412,
-          "changePct": 1.04,
-          "volume": 3182292,
-          "score": 61,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "AMD은(는) 전일 대비 +1.04%이며, 거래량은 평균 대비 0.12배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "오라클은(는) 전일 대비 +0.43%이며, 거래량은 평균 대비 0.86배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "V",
           "name": "비자",
-          "price": 431,
-          "changePct": 0.11,
-          "volume": 540331,
-          "score": 61,
+          "price": 429,
+          "changePct": -0.26,
+          "volume": 5949315,
+          "score": 58,
           "tags": [
             "뉴스 재료"
           ],
-          "reason": "비자은(는) 전일 대비 +0.11%이며, 거래량은 평균 대비 0.09배입니다. 관련 뉴스: 고양시 '게발선인장' 소비자 기호도 조사",
+          "reason": "비자은(는) 전일 대비 -0.26%이며, 거래량은 평균 대비 0.96배입니다. 관련 뉴스: 고양시 '게발선인장' 소비자 기호도 조사",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": [
             {
@@ -938,192 +1118,86 @@
           ]
         },
         {
-          "symbol": "QCOM",
-          "name": "퀄컴",
-          "price": 153,
-          "changePct": 0.94,
-          "volume": 527619,
-          "score": 61,
+          "symbol": "MSFT",
+          "name": "마이크로소프트",
+          "price": 440,
+          "changePct": -0.38,
+          "volume": 25681537,
+          "score": 53,
           "tags": [
             "관심 종목"
           ],
-          "reason": "퀄컴은(는) 전일 대비 +0.94%이며, 거래량은 평균 대비 0.05배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "마이크로소프트은(는) 전일 대비 -0.38%이며, 거래량은 평균 대비 0.93배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
-        },
-        {
-          "symbol": "NVDA",
-          "name": "엔비디아",
-          "price": 126,
-          "changePct": 0.04,
-          "volume": 52737774,
-          "score": 60,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "엔비디아은(는) 전일 대비 +0.04%이며, 거래량은 평균 대비 0.19배입니다. 관련 뉴스: 엔비디아 주가, 젠슨 황 복귀 후 상승분 반납",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "엔비디아 주가, 젠슨 황 복귀 후 상승분 반납",
-              "link": "https://www.yna.co.kr/view/AKR20261211040400009",
-              "pubDate": "Fri, 11 Dec 2026 09:31:10 +0900"
-            },
-            {
-              "title": "엔비디아, 해외 데이터센터 AI칩 공급 개편…소유권 갖고 통제",
-              "link": "https://www.yna.co.kr/view/AKR20261211006900091",
-              "pubDate": "Fri, 11 Dec 2026 05:51:43 +0900"
-            }
-          ]
         },
         {
           "symbol": "WMT",
           "name": "월마트",
-          "price": 126,
-          "changePct": 0.79,
-          "volume": 1503024,
-          "score": 60,
+          "price": 124,
+          "changePct": -0.36,
+          "volume": 19179006,
+          "score": 53,
           "tags": [
             "관심 종목"
           ],
-          "reason": "월마트은(는) 전일 대비 +0.79%이며, 거래량은 평균 대비 0.06배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "JPM",
-          "name": "JP모건",
-          "price": 303,
-          "changePct": 0.01,
-          "volume": 537334,
-          "score": 60,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "JP모건은(는) 전일 대비 +0.01%이며, 거래량은 평균 대비 0.07배입니다. 관련 뉴스: 씨티그룹·JP모건도 넥스트레이드 합류…회원사 40개로 확대",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "씨티그룹·JP모건도 넥스트레이드 합류…회원사 40개로 확대",
-              "link": "https://www.yna.co.kr/view/AKR20261211059600008",
-              "pubDate": "Fri, 11 Dec 2026 10:39:30 +0900"
-            },
-            {
-              "title": "JP모건·MS 수장 \"AI가 은행 등 핵심 인프라 교란할 수도\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211121600009",
-              "pubDate": "Fri, 11 Dec 2026 15:44:49 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "ADBE",
-          "name": "어도비",
-          "price": 205,
-          "changePct": 0.57,
-          "volume": 782696,
-          "score": 58,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "어도비은(는) 전일 대비 +0.57%이며, 거래량은 평균 대비 0.12배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "NFLX",
-          "name": "넷플릭스",
-          "price": 60,
-          "changePct": 0.1,
-          "volume": 3951811,
-          "score": 56,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "넷플릭스은(는) 전일 대비 +0.1%이며, 거래량은 평균 대비 0.11배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "TSLA",
-          "name": "테슬라",
-          "price": 347,
-          "changePct": -0.14,
-          "volume": 4478961,
-          "score": 54,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "테슬라은(는) 전일 대비 -0.14%이며, 거래량은 평균 대비 0.12배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "AAPL",
-          "name": "애플",
-          "price": 341,
-          "changePct": -0.18,
-          "volume": 3833579,
-          "score": 54,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "애플은(는) 전일 대비 -0.18%이며, 거래량은 평균 대비 0.1배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "MSFT",
-          "name": "마이크로소프트",
-          "price": 438,
-          "changePct": -0.78,
-          "volume": 1997850,
-          "score": 50,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "마이크로소프트은(는) 전일 대비 -0.78%이며, 거래량은 평균 대비 0.07배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "CRM",
-          "name": "세일즈포스",
-          "price": 168,
-          "changePct": -1.13,
-          "volume": 594097,
-          "score": 48,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "세일즈포스은(는) 전일 대비 -1.13%이며, 거래량은 평균 대비 0.05배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "GOOGL",
-          "name": "알파벳",
-          "price": 265,
-          "changePct": -2.52,
-          "volume": 8767244,
-          "score": 40,
-          "tags": [
-            "조정 후 반등 주목"
-          ],
-          "reason": "알파벳은(는) 전일 대비 -2.52%이며, 거래량은 평균 대비 0.24배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "월마트은(는) 전일 대비 -0.36%이며, 거래량은 평균 대비 0.81배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "PLTR",
           "name": "팔란티어",
-          "price": 176,
-          "changePct": -2.85,
-          "volume": 2548680,
+          "price": 180,
+          "changePct": -0.57,
+          "volume": 18593241,
+          "score": 52,
+          "tags": [
+            "관심 종목"
+          ],
+          "reason": "팔란티어은(는) 전일 대비 -0.57%이며, 거래량은 평균 대비 0.97배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "AAPL",
+          "name": "애플",
+          "price": 339,
+          "changePct": -0.81,
+          "volume": 40734396,
+          "score": 51,
+          "tags": [
+            "관심 종목"
+          ],
+          "reason": "애플은(는) 전일 대비 -0.81%이며, 거래량은 평균 대비 1.08배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "GOOGL",
+          "name": "알파벳",
+          "price": 269,
+          "changePct": -1.15,
+          "volume": 42481725,
+          "score": 50,
+          "tags": [
+            "관심 종목"
+          ],
+          "reason": "알파벳은(는) 전일 대비 -1.15%이며, 거래량은 평균 대비 1.16배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "CRM",
+          "name": "세일즈포스",
+          "price": 165,
+          "changePct": -2.87,
+          "volume": 10457230,
           "score": 40,
           "tags": [
             "조정 후 반등 주목"
           ],
-          "reason": "팔란티어은(는) 전일 대비 -2.85%이며, 거래량은 평균 대비 0.13배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "세일즈포스은(는) 전일 대비 -2.87%이며, 거래량은 평균 대비 0.93배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         }
@@ -1378,16 +1452,53 @@
         {
           "symbol": "114800.KS",
           "name": "KODEX 인버스",
+          "englishName": "KODEX 인버스",
           "price": 1307,
           "changePct": 6.09,
           "volume": 732699770,
-          "score": 80,
+          "avgVolume": 1083246654,
+          "marketCap": 855954300000,
+          "tradingValue": 948712000000,
+          "currency": "KRW",
+          "score": 75,
           "tags": [
-            "상승 모멘텀"
+            "상승 모멘텀",
+            "뉴스 재료"
           ],
-          "reason": "KODEX 인버스은(는) 전일 대비 +6.09%이며, 거래량은 평균 대비 0.68배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
-          "relatedNews": []
+          "reason": "지수 하락세 속에서 인버스 종목으로 자금이 유입될 가능성이 있습니다.",
+          "risk": "증시가 반등할 경우 손실이 발생할 수 있으니 주의해야 합니다.",
+          "relatedNews": [
+            {
+              "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20261212009951072"
+            }
+          ],
+          "ai": true
+        },
+        {
+          "symbol": "153130.KS",
+          "name": "KODEX 단기채권",
+          "englishName": "KODEX 단기채권",
+          "price": 113460,
+          "changePct": 0,
+          "volume": 16965,
+          "avgVolume": 16725,
+          "marketCap": 852651900000,
+          "tradingValue": 1924000000,
+          "currency": "KRW",
+          "score": 60,
+          "tags": [
+            "정책"
+          ],
+          "reason": "변동성이 큰 장세에서 단기채권 ETF는 상대적으로 안정적인 방어력을 제공",
+          "risk": "수익률이 제한적이며 주가 상승을 기대하기는 어렵습니다.",
+          "relatedNews": [
+            {
+              "title": "[다음주 경제] 11월 고용 성적표 나온다…물가지수도 개편",
+              "link": "https://www.yna.co.kr/view/AKR20261212017300002"
+            }
+          ],
+          "ai": true
         },
         {
           "symbol": "252670.KS",
@@ -1414,20 +1525,6 @@
             "관심 종목"
           ],
           "reason": "TIGER 코스닥150은(는) 전일 대비 +0.73%이며, 거래량은 평균 대비 0.74배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "153130.KS",
-          "name": "KODEX 단기채권",
-          "price": 113460,
-          "changePct": 0,
-          "volume": 16965,
-          "score": 55,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "KODEX 단기채권은(는) 전일 대비 +0%이며, 거래량은 평균 대비 1.01배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
@@ -1502,11 +1599,6 @@
               "title": "[영상] 미 공군, 첨단 이중모드 대드론 'APKWS 로켓' 200발 도입",
               "link": "https://www.yna.co.kr/view/AKR20261211153700704",
               "pubDate": "Fri, 11 Dec 2026 17:30:28 +0900"
-            },
-            {
-              "title": "인니 아체주서 아동 성폭행범에 '최고 형량' 채찍 200대",
-              "link": "https://www.yna.co.kr/view/AKR20261211075200104",
-              "pubDate": "Fri, 11 Dec 2026 11:20:13 +0900"
             }
           ]
         },
@@ -1528,11 +1620,6 @@
               "title": "[영상] 미 공군, 첨단 이중모드 대드론 'APKWS 로켓' 200발 도입",
               "link": "https://www.yna.co.kr/view/AKR20261211153700704",
               "pubDate": "Fri, 11 Dec 2026 17:30:28 +0900"
-            },
-            {
-              "title": "인니 아체주서 아동 성폭행범에 '최고 형량' 채찍 200대",
-              "link": "https://www.yna.co.kr/view/AKR20261211075200104",
-              "pubDate": "Fri, 11 Dec 2026 11:20:13 +0900"
             }
           ]
         },
@@ -1554,6 +1641,11 @@
               "title": "12월 초 수출 377억달러 '역대 최대'…반도체 244% 급증(종합)",
               "link": "https://www.yna.co.kr/view/AKR20261211047051002",
               "pubDate": "Fri, 11 Dec 2026 10:03:44 +0900"
+            },
+            {
+              "title": "美상무부, 양자 컴퓨팅·반도체 일부 기술에 수출허가 적용",
+              "link": "https://www.yna.co.kr/view/AKR20261212007200071",
+              "pubDate": "Sat, 12 Dec 2026 05:28:46 +0900"
             }
           ]
         },
@@ -1575,11 +1667,6 @@
               "title": "[영상] 미 공군, 첨단 이중모드 대드론 'APKWS 로켓' 200발 도입",
               "link": "https://www.yna.co.kr/view/AKR20261211153700704",
               "pubDate": "Fri, 11 Dec 2026 17:30:28 +0900"
-            },
-            {
-              "title": "인니 아체주서 아동 성폭행범에 '최고 형량' 채찍 200대",
-              "link": "https://www.yna.co.kr/view/AKR20261211075200104",
-              "pubDate": "Fri, 11 Dec 2026 11:20:13 +0900"
             }
           ]
         },
@@ -1601,11 +1688,6 @@
               "title": "[영상] 미 공군, 첨단 이중모드 대드론 'APKWS 로켓' 200발 도입",
               "link": "https://www.yna.co.kr/view/AKR20261211153700704",
               "pubDate": "Fri, 11 Dec 2026 17:30:28 +0900"
-            },
-            {
-              "title": "인니 아체주서 아동 성폭행범에 '최고 형량' 채찍 200대",
-              "link": "https://www.yna.co.kr/view/AKR20261211075200104",
-              "pubDate": "Fri, 11 Dec 2026 11:20:13 +0900"
             }
           ]
         },
@@ -1759,15 +1841,15 @@
       "sort": "거래량 상위",
       "items": [
         {
-          "symbol": "IBIT",
-          "name": "iShares Bitcoin Trust",
-          "englishName": "iShares Bitcoin Trust ETF",
-          "price": 26,
-          "changePct": -3.16,
-          "volume": 14364242,
-          "avgVolume": 114306467,
+          "symbol": "SPY",
+          "name": "SPDR S&P 500",
+          "englishName": "State Street SPDR S&P 500 ETF Trust",
+          "price": 705,
+          "changePct": 0.25,
+          "volume": 60562516,
+          "avgVolume": 46408922,
           "marketCap": null,
-          "tradingValue": 372177510,
+          "tradingValue": 42714136910,
           "currency": "USD"
         },
         {
@@ -1775,59 +1857,47 @@
           "name": "Energy Select",
           "englishName": "State Street Energy Select Sector SPDR ETF",
           "price": 59,
-          "changePct": -4.42,
-          "volume": 13150102,
+          "changePct": -4.81,
+          "volume": 60335813,
           "avgVolume": 24517678,
           "marketCap": null,
-          "tradingValue": 776645024,
+          "tradingValue": 3548952521,
           "currency": "USD"
         },
         {
           "symbol": "QQQ",
           "name": "Invesco QQQ",
           "englishName": "Invesco QQQ Trust",
-          "price": 636,
-          "changePct": 0.48,
-          "volume": 9064212,
-          "avgVolume": 45165278,
+          "price": 641,
+          "changePct": 1.26,
+          "volume": 54139329,
+          "avgVolume": 45250122,
           "marketCap": null,
-          "tradingValue": 5761575716,
+          "tradingValue": 34680029978,
           "currency": "USD"
         },
         {
-          "symbol": "XLF",
-          "name": "Financial Select",
-          "englishName": "State Street Financial Select Sector SPDR ETF",
-          "price": 55,
-          "changePct": -0.25,
-          "volume": 7734885,
-          "avgVolume": 35952033,
+          "symbol": "IBIT",
+          "name": "iShares Bitcoin Trust",
+          "englishName": "iShares Bitcoin Trust ETF",
+          "price": 26,
+          "changePct": -1.78,
+          "volume": 50978076,
+          "avgVolume": 114365322,
           "marketCap": null,
-          "tradingValue": 421821953,
+          "tradingValue": 1339703837,
           "currency": "USD"
         },
         {
           "symbol": "SOXX",
           "name": "iShares Semiconductor",
           "englishName": "iShares Semiconductor ETF",
-          "price": 131,
-          "changePct": 1.64,
-          "volume": 7206109,
-          "avgVolume": 37687122,
+          "price": 134,
+          "changePct": 3.89,
+          "volume": 50249685,
+          "avgVolume": 37713011,
           "marketCap": null,
-          "tradingValue": 942955393,
-          "currency": "USD"
-        },
-        {
-          "symbol": "SPY",
-          "name": "SPDR S&P 500",
-          "englishName": "State Street SPDR S&P 500 ETF Trust",
-          "price": 704,
-          "changePct": 0.12,
-          "volume": 7004795,
-          "avgVolume": 46378644,
-          "marketCap": null,
-          "tradingValue": 4933897406,
+          "tradingValue": 6720895369,
           "currency": "USD"
         },
         {
@@ -1835,11 +1905,23 @@
           "name": "iShares 20+ Year Treasury",
           "englishName": "iShares 20+ Year Treasury Bond ETF",
           "price": 82,
-          "changePct": 0.36,
-          "volume": 4453423,
-          "avgVolume": 34838600,
+          "changePct": 0.28,
+          "volume": 41288933,
+          "avgVolume": 34847022,
           "marketCap": null,
-          "tradingValue": 364490405,
+          "tradingValue": 3376608941,
+          "currency": "USD"
+        },
+        {
+          "symbol": "XLF",
+          "name": "Financial Select",
+          "englishName": "State Street Financial Select Sector SPDR ETF",
+          "price": 54,
+          "changePct": -0.66,
+          "volume": 40129287,
+          "avgVolume": 35953211,
+          "marketCap": null,
+          "tradingValue": 2179421577,
           "currency": "USD"
         },
         {
@@ -1847,11 +1929,11 @@
           "name": "Schwab US Dividend",
           "englishName": "Schwab U.S. Dividend Equity ETF",
           "price": 34,
-          "changePct": -0.54,
-          "volume": 4412601,
-          "avgVolume": 27008133,
+          "changePct": -0.96,
+          "volume": 32198562,
+          "avgVolume": 27021633,
           "marketCap": null,
-          "tradingValue": 150756513,
+          "tradingValue": 1095395079,
           "currency": "USD"
         },
         {
@@ -1859,23 +1941,11 @@
           "name": "iShares MSCI Emerging",
           "englishName": "iShares MSCI Emerging Markets ETF",
           "price": 57,
-          "changePct": 0.08,
-          "volume": 4260102,
+          "changePct": 0.53,
+          "volume": 31581735,
           "avgVolume": 26699022,
           "marketCap": null,
-          "tradingValue": 243017519,
-          "currency": "USD"
-        },
-        {
-          "symbol": "XLU",
-          "name": "Utilities Select",
-          "englishName": "State Street Utilities Select Sector SPDR ETF",
-          "price": 43,
-          "changePct": -0.33,
-          "volume": 4053316,
-          "avgVolume": 21196244,
-          "marketCap": null,
-          "tradingValue": 173234673,
+          "tradingValue": 1809633416,
           "currency": "USD"
         },
         {
@@ -1883,11 +1953,11 @@
           "name": "iShares Russell 2000",
           "englishName": "iShares Russell 2000 ETF",
           "price": 263,
-          "changePct": -0.37,
-          "volume": 3889834,
-          "avgVolume": 22122444,
+          "changePct": -0.33,
+          "volume": 29110701,
+          "avgVolume": 22133589,
           "marketCap": null,
-          "tradingValue": 1023570919,
+          "tradingValue": 7663392038,
           "currency": "USD"
         },
         {
@@ -1895,35 +1965,23 @@
           "name": "KraneShares CSI China Internet",
           "englishName": "KraneShares CSI China Internet ETF",
           "price": 22,
-          "changePct": 2.67,
-          "volume": 3869017,
+          "changePct": 3.27,
+          "volume": 28293159,
           "avgVolume": 20370933,
           "marketCap": null,
-          "tradingValue": 86120449,
+          "tradingValue": 633483830,
           "currency": "USD"
         },
         {
-          "symbol": "XLK",
-          "name": "Technology Select",
-          "englishName": "State Street Technology Select Sector SPDR ETF",
-          "price": 155,
-          "changePct": 0.39,
-          "volume": 2363197,
-          "avgVolume": 13018544,
+          "symbol": "XLU",
+          "name": "Utilities Select",
+          "englishName": "State Street Utilities Select Sector SPDR ETF",
+          "price": 42,
+          "changePct": -2.5,
+          "volume": 27259820,
+          "avgVolume": 21196244,
           "marketCap": null,
-          "tradingValue": 365834712,
-          "currency": "USD"
-        },
-        {
-          "symbol": "VOO",
-          "name": "Vanguard S&P 500",
-          "englishName": "Vanguard S&P 500 ETF",
-          "price": 647,
-          "changePct": 0.11,
-          "volume": 2330730,
-          "avgVolume": 11160800,
-          "marketCap": null,
-          "tradingValue": 1509054446,
+          "tradingValue": 1139733074,
           "currency": "USD"
         },
         {
@@ -1931,47 +1989,35 @@
           "name": "Vanguard FTSE Developed",
           "englishName": "Vanguard FTSE Developed Markets Index Fund ETF Shares",
           "price": 66,
-          "changePct": -0.26,
-          "volume": 1721455,
+          "changePct": 0.05,
+          "volume": 14543804,
           "avgVolume": 13972711,
           "marketCap": null,
-          "tradingValue": 113082379,
+          "tradingValue": 958291246,
           "currency": "USD"
         },
         {
-          "symbol": "XLV",
-          "name": "Health Care Select",
-          "englishName": "State Street Health Care Select Sector SPDR ETF",
-          "price": 180,
-          "changePct": 0.26,
-          "volume": 1493636,
-          "avgVolume": 11235444,
+          "symbol": "XLK",
+          "name": "Technology Select",
+          "englishName": "State Street Technology Select Sector SPDR ETF",
+          "price": 156,
+          "changePct": 1.21,
+          "volume": 13088378,
+          "avgVolume": 13018544,
           "marketCap": null,
-          "tradingValue": 269018780,
-          "currency": "USD"
-        },
-        {
-          "symbol": "GLD",
-          "name": "SPDR Gold",
-          "englishName": "SPDR Gold Shares",
-          "price": 338,
-          "changePct": 0.09,
-          "volume": 1405144,
-          "avgVolume": 10405622,
-          "marketCap": null,
-          "tradingValue": 475585038,
+          "tradingValue": 2042703154,
           "currency": "USD"
         },
         {
           "symbol": "SMH",
           "name": "VanEck Semiconductor",
           "englishName": "VanEck Semiconductor ETF",
-          "price": 419,
-          "changePct": 1.29,
-          "volume": 1040547,
-          "avgVolume": 9117400,
+          "price": 427,
+          "changePct": 3.27,
+          "volume": 11689203,
+          "avgVolume": 9125278,
           "marketCap": null,
-          "tradingValue": 435812300,
+          "tradingValue": 4991640357,
           "currency": "USD"
         },
         {
@@ -1979,82 +2025,207 @@
           "name": "Vanguard Total Bond",
           "englishName": "Vanguard Total Bond Market Index Fund ETF Shares",
           "price": 71,
-          "changePct": 0.22,
-          "volume": 721142,
+          "changePct": 0.13,
+          "volume": 10994502,
           "avgVolume": 12020589,
           "marketCap": null,
-          "tradingValue": 51493145,
+          "tradingValue": 784347773,
           "currency": "USD"
         },
         {
-          "symbol": "VGT",
-          "name": "Vanguard Information Tech",
-          "englishName": "Vanguard Information Technology Index Fund ETF Shares",
-          "price": 101,
-          "changePct": 0.2,
-          "volume": 645972,
-          "avgVolume": 4626144,
+          "symbol": "XLV",
+          "name": "Health Care Select",
+          "englishName": "State Street Health Care Select Sector SPDR ETF",
+          "price": 179,
+          "changePct": -0.1,
+          "volume": 10167965,
+          "avgVolume": 11235444,
           "marketCap": null,
-          "tradingValue": 65265781,
+          "tradingValue": 1824742999,
+          "currency": "USD"
+        },
+        {
+          "symbol": "VOO",
+          "name": "Vanguard S&P 500",
+          "englishName": "Vanguard S&P 500 ETF",
+          "price": 648,
+          "changePct": 0.26,
+          "volume": 9930952,
+          "avgVolume": 11169033,
+          "marketCap": null,
+          "tradingValue": 6439527205,
+          "currency": "USD"
+        },
+        {
+          "symbol": "GLD",
+          "name": "SPDR Gold",
+          "englishName": "SPDR Gold Shares",
+          "price": 341,
+          "changePct": 0.78,
+          "volume": 7023596,
+          "avgVolume": 10417900,
+          "marketCap": null,
+          "tradingValue": 2393571281,
+          "currency": "USD"
+        },
+        {
+          "symbol": "XBI",
+          "name": "SPDR S&P Biotech",
+          "englishName": "State Street SPDR S&P Biotech ETF",
+          "price": 156,
+          "changePct": -0.1,
+          "volume": 5983077,
+          "avgVolume": 6975133,
+          "marketCap": null,
+          "tradingValue": 935334427,
           "currency": "USD"
         }
       ],
       "picks": [
         {
-          "symbol": "KWEB",
-          "name": "KraneShares CSI China Internet",
-          "price": 22,
-          "changePct": 2.67,
-          "volume": 3869017,
-          "score": 71,
-          "tags": [
-            "상승 모멘텀"
-          ],
-          "reason": "KraneShares CSI China Internet은(는) 전일 대비 +2.67%이며, 거래량은 평균 대비 0.19배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
           "symbol": "SOXX",
           "name": "iShares Semiconductor",
-          "price": 131,
-          "changePct": 1.64,
-          "volume": 7206109,
-          "score": 65,
+          "englishName": "iShares Semiconductor ETF",
+          "price": 134,
+          "changePct": 3.89,
+          "volume": 50249685,
+          "avgVolume": 37713011,
+          "marketCap": null,
+          "tradingValue": 6720895369,
+          "currency": "USD",
+          "score": 92,
           "tags": [
-            "관심 종목"
+            "반등 기대",
+            "상승 모멘텀"
           ],
-          "reason": "iShares Semiconductor은(는) 전일 대비 +1.64%이며, 거래량은 평균 대비 0.19배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
+          "reason": "기술주 반발매수 유입과 마이크론의 AI용 D램 샘플 출하 호재로 상승 흐",
+          "risk": "단기 급등에 따른 차익실현 매물 출하와 대외 변동성에 유의해야 합니다.",
+          "relatedNews": [
+            {
+              "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20261212009951072"
+            },
+            {
+              "title": "마이크론, 피지컬 AI용 D램 샘플 출하…주가 6.6%↑",
+              "link": "https://www.yna.co.kr/view/AKR20261212011200009"
+            }
+          ],
+          "ai": true
         },
         {
           "symbol": "SMH",
           "name": "VanEck Semiconductor",
-          "price": 419,
-          "changePct": 1.29,
-          "volume": 1040547,
-          "score": 63,
+          "englishName": "VanEck Semiconductor ETF",
+          "price": 427,
+          "changePct": 3.27,
+          "volume": 11689203,
+          "avgVolume": 9125278,
+          "marketCap": null,
+          "tradingValue": 4991640357,
+          "currency": "USD",
+          "score": 88,
           "tags": [
-            "관심 종목"
+            "상승 모멘텀",
+            "거래량 급증"
           ],
-          "reason": "VanEck Semiconductor은(는) 전일 대비 +1.29%이며, 거래량은 평균 대비 0.11배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "reason": "뉴욕증시 반도체 및 기술주 반등세에 힘입어 추가 상승 가능성이 있습니다.",
+          "risk": "반도체 섹터의 높은 변동성과 글로벌 거시경제 지표 발표에 따른 영향이 리스크입니다.",
+          "relatedNews": [
+            {
+              "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20261212009951072"
+            },
+            {
+              "title": "마이크론, 피지컬 AI용 D램 샘플 출하…주가 6.6%↑",
+              "link": "https://www.yna.co.kr/view/AKR20261212011200009"
+            }
+          ],
+          "ai": true
+        },
+        {
+          "symbol": "QQQ",
+          "name": "Invesco QQQ",
+          "englishName": "Invesco QQQ Trust",
+          "price": 641,
+          "changePct": 1.26,
+          "volume": 54139329,
+          "avgVolume": 45250122,
+          "marketCap": null,
+          "tradingValue": 34680029978,
+          "currency": "USD",
+          "score": 85,
+          "tags": [
+            "반등 기대",
+            "뉴스 재료"
+          ],
+          "reason": "뉴욕증시 기술주 반발매수 유입 헤드라인과 맞물려 상승세를 이어갈 여력이 ",
+          "risk": "미국 고용 지표 및 물가지수 개편 등 주요 경제 이벤트 대기 중 변동성이 커질 수 있습니다.",
+          "relatedNews": [
+            {
+              "title": "[다음주 경제] 11월 고용 성적표 나온다…물가지수도 개편",
+              "link": "https://www.yna.co.kr/view/AKR20261212017300002"
+            },
+            {
+              "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20261212009951072"
+            }
+          ],
+          "ai": true
+        },
+        {
+          "symbol": "KWEB",
+          "name": "KraneShares CSI China Internet",
+          "price": 22,
+          "changePct": 3.27,
+          "volume": 28293159,
+          "score": 79,
+          "tags": [
+            "상승 모멘텀",
+            "거래량 급증"
+          ],
+          "reason": "KraneShares CSI China Internet은(는) 전일 대비 +3.27%이며, 거래량은 평균 대비 1.39배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
           "relatedNews": []
+        },
+        {
+          "symbol": "SPY",
+          "name": "SPDR S&P 500",
+          "price": 705,
+          "changePct": 0.25,
+          "volume": 60562516,
+          "score": 65,
+          "tags": [
+            "거래량 급증",
+            "뉴스 재료"
+          ],
+          "reason": "SPDR S&P 500은(는) 전일 대비 +0.25%이며, 거래량은 평균 대비 1.3배입니다. 관련 뉴스: 이녹스첨단소재 \"종속회사 이녹스리튬 주식 500억원에 추가취득\"",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": [
+            {
+              "title": "이녹스첨단소재 \"종속회사 이녹스리튬 주식 500억원에 추가취득\"",
+              "link": "https://www.yna.co.kr/view/AKR20261211132400008",
+              "pubDate": "Fri, 11 Dec 2026 16:07:00 +0900"
+            }
+          ]
         },
         {
           "symbol": "TLT",
           "name": "iShares 20+ Year Treasury",
           "price": 82,
-          "changePct": 0.36,
-          "volume": 4453423,
-          "score": 62,
+          "changePct": 0.28,
+          "volume": 41288933,
+          "score": 64,
           "tags": [
             "뉴스 재료"
           ],
-          "reason": "iShares 20+ Year Treasury은(는) 전일 대비 +0.36%이며, 거래량은 평균 대비 0.13배입니다. 관련 뉴스: 2045년 대한민국은…법륜스님·최재천 등 미래를 논하다",
+          "reason": "iShares 20+ Year Treasury은(는) 전일 대비 +0.28%이며, 거래량은 평균 대비 1.18배입니다. 관련 뉴스: 양평 양근대교 4차로 확장공사 본격화…2030년 4월 준공",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": [
+            {
+              "title": "양평 양근대교 4차로 확장공사 본격화…2030년 4월 준공",
+              "link": "https://www.yna.co.kr/view/AKR20261211129300061",
+              "pubDate": "Sat, 12 Dec 2026 08:00:09 +0900"
+            },
             {
               "title": "2045년 대한민국은…법륜스님·최재천 등 미래를 논하다",
               "link": "https://www.yna.co.kr/view/AKR20261211148200002",
@@ -2064,187 +2235,68 @@
               "title": "완주군 종합스포츠타운에 다목적체육관 착공…2028년 준공",
               "link": "https://www.yna.co.kr/view/AKR20261211070800055",
               "pubDate": "Fri, 11 Dec 2026 14:00:02 +0900"
-            },
-            {
-              "title": "구리시, 종량제 봉투 20년 만에 인상…평균 23%↑",
-              "link": "https://www.yna.co.kr/view/AKR20261211081300060",
-              "pubDate": "Fri, 11 Dec 2026 11:30:06 +0900"
             }
           ]
-        },
-        {
-          "symbol": "SPY",
-          "name": "SPDR S&P 500",
-          "price": 704,
-          "changePct": 0.12,
-          "volume": 7004795,
-          "score": 61,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "SPDR S&P 500은(는) 전일 대비 +0.12%이며, 거래량은 평균 대비 0.15배입니다. 관련 뉴스: 이녹스첨단소재 \"종속회사 이녹스리튬 주식 500억원에 추가취득\"",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "이녹스첨단소재 \"종속회사 이녹스리튬 주식 500억원에 추가취득\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211132400008",
-              "pubDate": "Fri, 11 Dec 2026 16:07:00 +0900"
-            },
-            {
-              "title": "\"딥시크, 몸값 2천500억달러 목표로 내년 2월 상장 추진\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211020700009",
-              "pubDate": "Fri, 11 Dec 2026 08:36:30 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "VOO",
-          "name": "Vanguard S&P 500",
-          "price": 647,
-          "changePct": 0.11,
-          "volume": 2330730,
-          "score": 61,
-          "tags": [
-            "뉴스 재료"
-          ],
-          "reason": "Vanguard S&P 500은(는) 전일 대비 +0.11%이며, 거래량은 평균 대비 0.21배입니다. 관련 뉴스: 이녹스첨단소재 \"종속회사 이녹스리튬 주식 500억원에 추가취득\"",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "이녹스첨단소재 \"종속회사 이녹스리튬 주식 500억원에 추가취득\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211132400008",
-              "pubDate": "Fri, 11 Dec 2026 16:07:00 +0900"
-            },
-            {
-              "title": "\"딥시크, 몸값 2천500억달러 목표로 내년 2월 상장 추진\"",
-              "link": "https://www.yna.co.kr/view/AKR20261211020700009",
-              "pubDate": "Fri, 11 Dec 2026 08:36:30 +0900"
-            }
-          ]
-        },
-        {
-          "symbol": "QQQ",
-          "name": "Invesco QQQ",
-          "price": 636,
-          "changePct": 0.48,
-          "volume": 9064212,
-          "score": 58,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "Invesco QQQ은(는) 전일 대비 +0.48%이며, 거래량은 평균 대비 0.2배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
         },
         {
           "symbol": "XLK",
           "name": "Technology Select",
-          "price": 155,
-          "changePct": 0.39,
-          "volume": 2363197,
-          "score": 57,
+          "price": 156,
+          "changePct": 1.21,
+          "volume": 13088378,
+          "score": 62,
           "tags": [
             "관심 종목"
           ],
-          "reason": "Technology Select은(는) 전일 대비 +0.39%이며, 거래량은 평균 대비 0.18배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "Technology Select은(는) 전일 대비 +1.21%이며, 거래량은 평균 대비 1.01배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
-          "symbol": "XLV",
-          "name": "Health Care Select",
-          "price": 180,
+          "symbol": "VOO",
+          "name": "Vanguard S&P 500",
+          "price": 648,
           "changePct": 0.26,
-          "volume": 1493636,
-          "score": 57,
+          "volume": 9930952,
+          "score": 62,
+          "tags": [
+            "뉴스 재료"
+          ],
+          "reason": "Vanguard S&P 500은(는) 전일 대비 +0.26%이며, 거래량은 평균 대비 0.89배입니다. 관련 뉴스: 이녹스첨단소재 \"종속회사 이녹스리튬 주식 500억원에 추가취득\"",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": [
+            {
+              "title": "이녹스첨단소재 \"종속회사 이녹스리튬 주식 500억원에 추가취득\"",
+              "link": "https://www.yna.co.kr/view/AKR20261211132400008",
+              "pubDate": "Fri, 11 Dec 2026 16:07:00 +0900"
+            }
+          ]
+        },
+        {
+          "symbol": "EEM",
+          "name": "iShares MSCI Emerging",
+          "price": 57,
+          "changePct": 0.53,
+          "volume": 31581735,
+          "score": 60,
           "tags": [
             "관심 종목"
           ],
-          "reason": "Health Care Select은(는) 전일 대비 +0.26%이며, 거래량은 평균 대비 0.13배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "iShares MSCI Emerging은(는) 전일 대비 +0.53%이며, 거래량은 평균 대비 1.18배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
         {
           "symbol": "GLD",
           "name": "SPDR Gold",
-          "price": 338,
-          "changePct": 0.09,
-          "volume": 1405144,
-          "score": 56,
+          "price": 341,
+          "changePct": 0.78,
+          "volume": 7023596,
+          "score": 60,
           "tags": [
             "관심 종목"
           ],
-          "reason": "SPDR Gold은(는) 전일 대비 +0.09%이며, 거래량은 평균 대비 0.14배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "BND",
-          "name": "Vanguard Total Bond",
-          "price": 71,
-          "changePct": 0.22,
-          "volume": 721142,
-          "score": 56,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "Vanguard Total Bond은(는) 전일 대비 +0.22%이며, 거래량은 평균 대비 0.06배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "VGT",
-          "name": "Vanguard Information Tech",
-          "price": 101,
-          "changePct": 0.2,
-          "volume": 645972,
-          "score": 56,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "Vanguard Information Tech은(는) 전일 대비 +0.2%이며, 거래량은 평균 대비 0.14배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "EEM",
-          "name": "iShares MSCI Emerging",
-          "price": 57,
-          "changePct": 0.08,
-          "volume": 4260102,
-          "score": 55,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "iShares MSCI Emerging은(는) 전일 대비 +0.08%이며, 거래량은 평균 대비 0.16배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "XLF",
-          "name": "Financial Select",
-          "price": 55,
-          "changePct": -0.25,
-          "volume": 7734885,
-          "score": 54,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "Financial Select은(는) 전일 대비 -0.25%이며, 거래량은 평균 대비 0.22배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "XLU",
-          "name": "Utilities Select",
-          "price": 43,
-          "changePct": -0.33,
-          "volume": 4053316,
-          "score": 53,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "Utilities Select은(는) 전일 대비 -0.33%이며, 거래량은 평균 대비 0.19배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "SPDR Gold은(는) 전일 대비 +0.78%이며, 거래량은 평균 대비 0.67배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
@@ -2252,13 +2304,13 @@
           "symbol": "IWM",
           "name": "iShares Russell 2000",
           "price": 263,
-          "changePct": -0.37,
-          "volume": 3889834,
-          "score": 53,
+          "changePct": -0.33,
+          "volume": 29110701,
+          "score": 56,
           "tags": [
-            "관심 종목"
+            "거래량 급증"
           ],
-          "reason": "iShares Russell 2000은(는) 전일 대비 -0.37%이며, 거래량은 평균 대비 0.18배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "iShares Russell 2000은(는) 전일 대비 -0.33%이며, 거래량은 평균 대비 1.32배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
@@ -2266,13 +2318,69 @@
           "symbol": "VEA",
           "name": "Vanguard FTSE Developed",
           "price": 66,
-          "changePct": -0.26,
-          "volume": 1721455,
-          "score": 53,
+          "changePct": 0.05,
+          "volume": 14543804,
+          "score": 56,
           "tags": [
             "관심 종목"
           ],
-          "reason": "Vanguard FTSE Developed은(는) 전일 대비 -0.26%이며, 거래량은 평균 대비 0.12배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "Vanguard FTSE Developed은(는) 전일 대비 +0.05%이며, 거래량은 평균 대비 1.04배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "BND",
+          "name": "Vanguard Total Bond",
+          "price": 71,
+          "changePct": 0.13,
+          "volume": 10994502,
+          "score": 56,
+          "tags": [
+            "관심 종목"
+          ],
+          "reason": "Vanguard Total Bond은(는) 전일 대비 +0.13%이며, 거래량은 평균 대비 0.91배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "XLV",
+          "name": "Health Care Select",
+          "price": 179,
+          "changePct": -0.1,
+          "volume": 10167965,
+          "score": 54,
+          "tags": [
+            "관심 종목"
+          ],
+          "reason": "Health Care Select은(는) 전일 대비 -0.1%이며, 거래량은 평균 대비 0.9배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "XBI",
+          "name": "SPDR S&P Biotech",
+          "price": 156,
+          "changePct": -0.1,
+          "volume": 5983077,
+          "score": 54,
+          "tags": [
+            "관심 종목"
+          ],
+          "reason": "SPDR S&P Biotech은(는) 전일 대비 -0.1%이며, 거래량은 평균 대비 0.86배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "XLF",
+          "name": "Financial Select",
+          "price": 54,
+          "changePct": -0.66,
+          "volume": 40129287,
+          "score": 52,
+          "tags": [
+            "관심 종목"
+          ],
+          "reason": "Financial Select은(는) 전일 대비 -0.66%이며, 거래량은 평균 대비 1.12배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
@@ -2280,27 +2388,13 @@
           "symbol": "SCHD",
           "name": "Schwab US Dividend",
           "price": 34,
-          "changePct": -0.54,
-          "volume": 4412601,
-          "score": 52,
+          "changePct": -0.96,
+          "volume": 32198562,
+          "score": 51,
           "tags": [
             "관심 종목"
           ],
-          "reason": "Schwab US Dividend은(는) 전일 대비 -0.54%이며, 거래량은 평균 대비 0.16배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "IBIT",
-          "name": "iShares Bitcoin Trust",
-          "price": 26,
-          "changePct": -3.16,
-          "volume": 14364242,
-          "score": 40,
-          "tags": [
-            "조정 후 반등 주목"
-          ],
-          "reason": "iShares Bitcoin Trust은(는) 전일 대비 -3.16%이며, 거래량은 평균 대비 0.13배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "Schwab US Dividend은(는) 전일 대비 -0.96%이며, 거래량은 평균 대비 1.19배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
@@ -2308,13 +2402,42 @@
           "symbol": "XLE",
           "name": "Energy Select",
           "price": 59,
-          "changePct": -4.42,
-          "volume": 13150102,
-          "score": 40,
+          "changePct": -4.81,
+          "volume": 60335813,
+          "score": 50,
+          "tags": [
+            "조정 후 반등 주목",
+            "거래량 급증"
+          ],
+          "reason": "Energy Select은(는) 전일 대비 -4.81%이며, 거래량은 평균 대비 2.46배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "IBIT",
+          "name": "iShares Bitcoin Trust",
+          "price": 26,
+          "changePct": -1.78,
+          "volume": 50978076,
+          "score": 44,
+          "tags": [
+            "관심 종목"
+          ],
+          "reason": "iShares Bitcoin Trust은(는) 전일 대비 -1.78%이며, 거래량은 평균 대비 0.45배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": []
+        },
+        {
+          "symbol": "XLU",
+          "name": "Utilities Select",
+          "price": 42,
+          "changePct": -2.5,
+          "volume": 27259820,
+          "score": 43,
           "tags": [
             "조정 후 반등 주목"
           ],
-          "reason": "Energy Select은(는) 전일 대비 -4.42%이며, 거래량은 평균 대비 0.54배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
+          "reason": "Utilities Select은(는) 전일 대비 -2.5%이며, 거래량은 평균 대비 1.29배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         }
@@ -2323,6 +2446,183 @@
     "economy": {
       "title": "오늘의 경제키워드",
       "items": [
+        {
+          "title": "[다음주 경제] 11월 고용 성적표 나온다…물가지수도 개편",
+          "link": "https://www.yna.co.kr/view/AKR20261212017300002",
+          "pubDate": "Sat, 12 Dec 2026 08:27:47 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -3.96
+            },
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -5.84
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": -1.44
+            }
+          ],
+          "summary": "다음 주에 11월 고용 지표가 발표되고 물가지수도 개편된다."
+        },
+        {
+          "title": "'빅스텝 언급' 美연준 월러 \"트럼프 이메일 읽고 바로 삭제\"",
+          "link": "https://www.yna.co.kr/view/AKR20261212019100009",
+          "pubDate": "Sat, 12 Dec 2026 08:16:45 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": -0.09,
+              "price": 303,
+              "currency": "USD",
+              "why": "미국 연준의 통화 정책과 금리 방향성에 민감한"
+            }
+          ],
+          "summary": "미 연준 월러 이사가 트럼프 이메일을 읽고 바로 삭제했다고 밝혔다."
+        },
+        {
+          "title": "양평 양근대교 4차로 확장공사 본격화…2030년 4월 준공",
+          "link": "https://www.yna.co.kr/view/AKR20261211129300061",
+          "pubDate": "Sat, 12 Dec 2026 08:00:09 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -3.96
+            },
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -5.84
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": -1.44
+            }
+          ],
+          "summary": "양평 양근대교 4차로 확장공사가 본격화되어 2030년 4월에 준공된다."
+        },
+        {
+          "title": "[줌in제주] 부동산 침체 직격탄 맞은 미분양 대형 아파트들 공매행",
+          "link": "https://www.yna.co.kr/view/AKR20261211096200056",
+          "pubDate": "Sat, 12 Dec 2026 08:00:05 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -3.96
+            },
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -5.84
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": -1.44
+            }
+          ],
+          "summary": "부동산 침체 직격탄을 맞은 미분양 대형 아파트들이 공매로 넘어간다."
+        },
+        {
+          "title": "[부동산캘린더] 서초 롯데캐슬 아트팰리스 등 전국 8곳 1천821가구 청약",
+          "link": "https://www.yna.co.kr/view/AKR20261211158000003",
+          "pubDate": "Sat, 12 Dec 2026 07:01:01 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -3.96
+            },
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -5.84
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": -1.44
+            }
+          ],
+          "summary": "서초 롯데캐슬 아트팰리스 등 전국 8곳에서 1천821가구가 청약에 들어간"
+        },
+        {
+          "title": "[신상잇슈] 오뚜기 '당을 줄인 쌀 컵케이크'·던킨 '모찌 크림 먼치킨'",
+          "link": "https://www.yna.co.kr/view/AKR20261211077000030",
+          "pubDate": "Sat, 12 Dec 2026 07:00:08 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -3.96
+            },
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -5.84
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": -1.44
+            }
+          ],
+          "summary": "오뚜기와 던킨이 각각 신상품을 출시했다."
+        },
+        {
+          "title": "[금주핫템] 에이피 뷰티 '프라임 리저브' 클렌저·아이더 '폴라리스'",
+          "link": "https://www.yna.co.kr/view/AKR20261211072100030",
+          "pubDate": "Sat, 12 Dec 2026 07:00:06 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -3.96
+            },
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -5.84
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": -1.44
+            }
+          ],
+          "summary": "에이피 뷰티와 아이더가 금주의 핫템을 선보였다."
+        },
+        {
+          "title": "주유소 기름값 30주째 하락…서울 4주 연속 평균 1천800원대",
+          "link": "https://www.yna.co.kr/view/AKR20261211105800003",
+          "pubDate": "Sat, 12 Dec 2026 06:01:01 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -3.96
+            },
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -5.84
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": -1.44
+            }
+          ],
+          "summary": "주유소 기름값이 30주째 하락하며 서울은 4주 연속 평균 1천800원대를"
+        },
         {
           "title": "\"회장에 밉보인 임원 지하주차장 근무\"…DL이앤씨노조 공개",
           "link": "https://www.yna.co.kr/view/AKR20261211174500003",
@@ -2343,7 +2643,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "회장에게 밉보인 임원을 지하주차장에서 근무하게 했다는 DL이앤씨 노조의 "
         },
         {
           "title": "한국투자금융지주, 카디프생명 인수 계약…\"생명보험업 진출\"(종합2보)",
@@ -2365,7 +2666,8 @@
               "name": "하나금융지주",
               "changePct": -7.73
             }
-          ]
+          ],
+          "summary": "한국투자금융지주가 카디프생명 인수 계약을 체결하며 생명보험업에 진출한다."
         },
         {
           "title": "폴라리스우노 \"TS트릴리온 주식 305억원어치 취득…지분율 51%\"",
@@ -2387,7 +2689,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "폴라리스우노가 TS트릴리온 주식 305억 원어치를 취득해 지분 51%를 "
         },
         {
           "title": "TS트릴리온, 150억원 유상증자…우노머티리얼즈에 제3자배정",
@@ -2409,7 +2712,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "TS트릴리온이 우노머티리얼즈를 대상으로 150억 원 규모의 제3자배정 유"
         },
         {
           "title": "건기식 '아쉬아간다' 먹고 간손상?…식약처 \"국내서 보고 없어\"",
@@ -2431,7 +2735,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "건기식 아쉬아간다 복용 후 간손상 우려에 대해 식약처는 국내 보고가 없다"
         },
         {
           "title": "업비트·빗썸, 비트코인 새 콜드월렛 주소로 이전",
@@ -2453,7 +2758,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "업비트와 빗썸이 비트코인을 새로운 콜드월렛 주소로 이전했다."
         },
         {
           "title": "강유정 \"한중FTA 후속 협상 타결로 中 현지 해외관광 사업 열려\"",
@@ -2475,7 +2781,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "강유정 의원은 한중 FTA 후속 협상 타결로 중국 현지 해외관광 사업이 "
         },
         {
           "title": "창원상의 차기 회장 15일 선출…정영식 범한 회장 단독 입후보",
@@ -2497,7 +2804,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "창원상공회의소 차기 회장을 선출하는 선거가 15일에 열리며 정영식 범한 "
         },
         {
           "title": "석유 최고가, 6개월만에 60원 인하…2주후 추가 조정 검토",
@@ -2519,7 +2827,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "석유 최고가가 6개월 만에 60원 인하되었고 2주 후 추가 조정을 검토한"
         },
         {
           "title": "[연합뉴스 이 시각 헤드라인] - 18:00",
@@ -2541,7 +2850,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "연합뉴스 이 시각 주요 뉴스 헤드라인이다."
         },
         {
           "title": "[인사] 농림축산식품부",
@@ -2563,7 +2873,8 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "농림축산식품부 인사 소식이다."
         },
         {
           "title": "코스맥스 \"미국 계열사에 343억원 출자\"",
@@ -2585,183 +2896,8 @@
               "name": "NAVER",
               "changePct": -2.55
             }
-          ]
-        },
-        {
-          "title": "관세청 \"수출입인증 받은 기업 연 11억원 혜택…수출 62% 담당\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211156800002",
-          "pubDate": "Fri, 11 Dec 2026 17:34:24 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
-        },
-        {
-          "title": "2045년 대한민국은…법륜스님·최재천 등 미래를 논하다",
-          "link": "https://www.yna.co.kr/view/AKR20261211148200002",
-          "pubDate": "Fri, 11 Dec 2026 17:30:01 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
-        },
-        {
-          "title": "강원랜드, 올해 2차 신입직원 50명 공개채용",
-          "link": "https://www.yna.co.kr/view/AKR20261211153300062",
-          "pubDate": "Fri, 11 Dec 2026 17:23:19 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
-        },
-        {
-          "title": "우리은행, 연말까지 중도상환수수료 면제…주담대 금리도 인하(종합)",
-          "link": "https://www.yna.co.kr/view/AKR20261211129951002",
-          "pubDate": "Fri, 11 Dec 2026 17:15:36 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "105560.KS",
-              "name": "KB금융",
-              "changePct": -4.5
-            },
-            {
-              "symbol": "055550.KS",
-              "name": "신한지주",
-              "changePct": -5.25
-            },
-            {
-              "symbol": "086790.KS",
-              "name": "하나금융지주",
-              "changePct": -7.73
-            }
-          ]
-        },
-        {
-          "title": "[동정] 노동진 수협회장, 주한 베트남 대사 감사패 받아",
-          "link": "https://www.yna.co.kr/view/AKR20261211148700030",
-          "pubDate": "Fri, 11 Dec 2026 17:06:04 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
-        },
-        {
-          "title": "ABL생명 후순위채 수요예측 700억 모집에 2천억 참여",
-          "link": "https://www.yna.co.kr/view/AKR20261211148100008",
-          "pubDate": "Fri, 11 Dec 2026 17:00:53 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
-        },
-        {
-          "title": "농식품부, 농촌 인력난 해소 우수사례 13곳 선정",
-          "link": "https://www.yna.co.kr/view/AKR20261211071500030",
-          "pubDate": "Fri, 11 Dec 2026 17:00:01 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
-        },
-        {
-          "title": "경기도 3기 신도기 광역교통대책 93% 아직도 '착공 전'",
-          "link": "https://www.yna.co.kr/view/AKR20261211147100061",
-          "pubDate": "Fri, 11 Dec 2026 16:58:37 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
+          ],
+          "summary": "코스맥스가 미국 계열사에 343억 원을 출자하기로 했다."
         }
       ]
     },
@@ -2769,9 +2905,9 @@
       "title": "오늘의 세계주요뉴스",
       "items": [
         {
-          "title": "'우크라 영웅' 훈장 받은 장성, 키이우 한복판 차량 폭발로 사망(종합)",
-          "link": "https://www.yna.co.kr/view/AKR20261211177051109",
-          "pubDate": "Fri, 11 Dec 2026 23:45:10 +0900",
+          "title": "세계 최고령자 117세로 사망…생전에 \"긍정적 마음 가져야\"",
+          "link": "https://www.yna.co.kr/view/AKR20261212021000009",
+          "pubDate": "Sat, 12 Dec 2026 08:38:33 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -2788,12 +2924,45 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "세계 최고령자가 117세의 나이로 사망하며 긍정적인 마음을 강조했다."
         },
         {
-          "title": "뉴욕증시, 국제유가 급락 속 기술주 매도세 진정에 강세 출발",
-          "link": "https://www.yna.co.kr/view/AKR20261211180200009",
-          "pubDate": "Fri, 11 Dec 2026 23:42:54 +0900",
+          "title": "\"오토파일럿 오작동으로 사망\"…美서 테슬라 상대 소송",
+          "link": "https://www.yna.co.kr/view/AKR20261212019700009",
+          "pubDate": "Sat, 12 Dec 2026 08:31:27 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "TSLA",
+              "name": "테슬라",
+              "changePct": 0.37,
+              "price": 349,
+              "currency": "USD",
+              "why": "테슬라의 오토파일럿 오작동 관련 사망 소송이기"
+            }
+          ],
+          "summary": "오토파일럿 오작동으로 사망했다며 미국에서 테슬라를 상대로 소송이 제기됐다"
+        },
+        {
+          "title": "캐머런 감독, 스카이댄스서 영화만든다…새 '터미네이터' 나올까",
+          "link": "https://www.yna.co.kr/view/AKR20261212017100075",
+          "pubDate": "Sat, 12 Dec 2026 08:17:26 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "DIS",
+              "name": "디즈니",
+              "changePct": -0.54,
+              "currency": "USD",
+              "why": "영화 제작 및 엔터테인먼트 산업과 관련이 있습",
+              "price": 132
+            }
+          ],
+          "summary": "캐머런 감독이 스카이댄스에서 영화를 제작하며 새로운 터미네이터가 나올지 "
+        },
+        {
+          "title": "VOA \"미 FBI, 사이버범죄 혐의 북한 국적자 24명 수배 중\"",
+          "link": "https://www.yna.co.kr/view/AKR20261212019500504",
+          "pubDate": "Sat, 12 Dec 2026 08:17:09 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -2810,12 +2979,45 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "미 FBI가 사이버범죄 혐의로 북한 국적자 24명을 수배 중이라고 VOA"
         },
         {
-          "title": "EU·중국 정상, 무역 갈등 고조 속 13일 마이애미서 만난다",
-          "link": "https://www.yna.co.kr/view/AKR20261211179800098",
-          "pubDate": "Fri, 11 Dec 2026 23:27:42 +0900",
+          "title": "메타 개인 AI 에이전트 '뮤즈', 유럽 27개국 앱 1위",
+          "link": "https://www.yna.co.kr/view/AKR20261212019000009",
+          "pubDate": "Sat, 12 Dec 2026 08:17:05 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "META",
+              "name": "메타",
+              "changePct": 5.85,
+              "price": 687,
+              "currency": "USD",
+              "why": "메타의 개인 AI 에이전트 서비스 출시 관련 "
+            }
+          ],
+          "summary": "메타의 개인 AI 에이전트 '뮤즈'가 유럽 27개국 앱스토어에서 1위를 "
+        },
+        {
+          "title": "'빅스텝 언급' 美연준 월러 \"트럼프 이메일 읽고 바로 삭제\"",
+          "link": "https://www.yna.co.kr/view/AKR20261212019100009",
+          "pubDate": "Sat, 12 Dec 2026 08:16:45 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": -0.09,
+              "price": 303,
+              "currency": "USD",
+              "why": "미국 연준의 통화 정책과 금리 관련 발언이기 "
+            }
+          ],
+          "summary": "미 연준 월러 이사가 트럼프 이메일을 읽고 바로 삭제했다고 밝혔다."
+        },
+        {
+          "title": "\"멕시코, 마약카르텔 'CJNG' 범죄로 연간 25조원 이상 증발\"",
+          "link": "https://www.yna.co.kr/view/AKR20261212016900087",
+          "pubDate": "Sat, 12 Dec 2026 08:11:24 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -2832,34 +3034,13 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "멕시코가 마약카르텔 범죄로 인해 연간 25조 원 이상의 경제적 손실을 입"
         },
         {
-          "title": "대선 4개월 앞둔 프랑스…유권자 42% \"선택에 AI 활용\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211178900081",
-          "pubDate": "Fri, 11 Dec 2026 22:50:03 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": -2.55
-            }
-          ]
-        },
-        {
-          "title": "상하이서 '유네스코 등재' 한지 공예 전시…한복 패션쇼도",
-          "link": "https://www.yna.co.kr/view/AKR20261211178600089",
-          "pubDate": "Fri, 11 Dec 2026 22:22:09 +0900",
+          "title": "美셧다운 막을 임시예산안 표결지연…서머타임법 변수 돌출",
+          "link": "https://www.yna.co.kr/view/AKR20261212016700071",
+          "pubDate": "Sat, 12 Dec 2026 08:06:44 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -2876,34 +3057,13 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "미국의 셧다운을 막기 위한 임시예산안 표결이 지연되고 서머타임법 변수가 "
         },
         {
-          "title": "튀르키예도 자국어 특화 AI 모델 공개…\"외국 AI 의존 줄인다\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211177100108",
-          "pubDate": "Fri, 11 Dec 2026 21:25:20 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": -2.55
-            }
-          ]
-        },
-        {
-          "title": "키이우 중심부서 차량 폭발해 4명 숨져…\"테러 공격 의심\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211177000109",
-          "pubDate": "Fri, 11 Dec 2026 21:21:30 +0900",
+          "title": "젤렌스키도 성탄·새해 휴전 동의…\"지속적인 평화 협상 기회\"",
+          "link": "https://www.yna.co.kr/view/AKR20261212016000009",
+          "pubDate": "Sat, 12 Dec 2026 08:01:52 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -2920,12 +3080,13 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "젤렌스키 우크라이나 대통령도 성탄과 새해 휴전에 동의하며 지속적인 평화 "
         },
         {
-          "title": "美무역대표, \"한국이 중국산 부품 세탁…미국에 해 끼쳐\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211175900009",
-          "pubDate": "Fri, 11 Dec 2026 20:44:05 +0900",
+          "title": "[금주의 관심인물] 탄핵심판대 오른 조희대·'이력 논란' 한준호",
+          "link": "https://www.yna.co.kr/view/AKR20261211129500505",
+          "pubDate": "Sat, 12 Dec 2026 08:00:06 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -2942,12 +3103,13 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "탄핵심판대에 오른 조희대와 이력 논란이 불거진 한준호가 금주의 관심인물로"
         },
         {
-          "title": "러, 푸틴 회견 직후 대규모 공습…우크라 전역서 사상자 속출",
-          "link": "https://www.yna.co.kr/view/AKR20261211175200108",
-          "pubDate": "Fri, 11 Dec 2026 20:17:00 +0900",
+          "title": "[아프리카인물열전](50) 편견을 깨다…현대 아프리카 지성 아디치에",
+          "link": "https://www.yna.co.kr/view/AKR20261008000400079",
+          "pubDate": "Sat, 12 Dec 2026 08:00:01 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -2964,12 +3126,29 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "현대 아프리카 지성 아디치에가 편견을 깨는 인물로 조명되었다."
         },
         {
-          "title": "\"마크롱·올트먼·해리왕자·졸리…유명 인사 여권정보 유출\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211175100085",
-          "pubDate": "Fri, 11 Dec 2026 20:13:11 +0900",
+          "title": "美 AI해킹 비상…트럼프, 연방·주정부에 사이버보안 점검 지시",
+          "link": "https://www.yna.co.kr/view/AKR20261212015900071",
+          "pubDate": "Sat, 12 Dec 2026 07:57:46 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "PLTR",
+              "name": "팔란티어",
+              "changePct": -0.57,
+              "price": 180,
+              "currency": "USD",
+              "why": "미국 정부의 사이버보안 강화 및 AI 해킹 대"
+            }
+          ],
+          "summary": "미국 AI 해킹 비상 속에 트럼프가 연방 및 주정부에 사이버보안 점검을 "
+        },
+        {
+          "title": "美 대형 퇴직연금 업체 사이버 사고…9일째 고객 계좌 접속 차질",
+          "link": "https://www.yna.co.kr/view/AKR20261212012500072",
+          "pubDate": "Sat, 12 Dec 2026 07:17:55 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -2986,12 +3165,29 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "미국의 대형 퇴직연금 업체에서 발생한 사이버 사고로 9일째 고객 계좌 접"
         },
         {
-          "title": "교황 \"성직자 학대 침묵 안 돼\"…신고 당부",
-          "link": "https://www.yna.co.kr/view/AKR20261211174400109",
-          "pubDate": "Fri, 11 Dec 2026 19:51:37 +0900",
+          "title": "엔비디아 GPU 임대 전환 촉각…네오클라우드 이틀째 급락",
+          "link": "https://www.yna.co.kr/view/AKR20261212012700009",
+          "pubDate": "Sat, 12 Dec 2026 07:10:25 +0900",
+          "relatedStocks": [
+            {
+              "symbol": "NVDA",
+              "name": "엔비디아",
+              "changePct": 1.56,
+              "price": 128,
+              "currency": "USD",
+              "why": "엔비디아 GPU 임대 전환 및 네오클라우드 주"
+            }
+          ],
+          "summary": "엔비디아 GPU 임대 전환에 촉각을 곤두세운 네오클라우드가 이틀째 급락했"
+        },
+        {
+          "title": "노르웨이 뭉크 미술관, 한국어 오디오 가이드 서비스 시작",
+          "link": "https://www.yna.co.kr/view/AKR20261212004600098",
+          "pubDate": "Sat, 12 Dec 2026 07:00:01 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -3008,78 +3204,45 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "노르웨이 뭉크 미술관이 한국어 오디오 가이드 서비스를 시작했다."
         },
         {
-          "title": "中허리펑 \"금융 리스크 엄격 방지…자본시장 안정 촉진\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211174200009",
-          "pubDate": "Fri, 11 Dec 2026 19:45:39 +0900",
+          "title": "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)",
+          "link": "https://www.yna.co.kr/view/AKR20261212009951072",
+          "pubDate": "Sat, 12 Dec 2026 06:56:49 +0900",
           "relatedStocks": [
             {
-              "symbol": "105560.KS",
-              "name": "KB금융",
-              "changePct": -4.5
-            },
-            {
-              "symbol": "055550.KS",
-              "name": "신한지주",
-              "changePct": -5.25
-            },
-            {
-              "symbol": "086790.KS",
-              "name": "하나금융지주",
-              "changePct": -7.73
+              "symbol": "NVDA",
+              "name": "엔비디아",
+              "changePct": 1.56,
+              "price": 128,
+              "currency": "USD",
+              "why": "뉴욕증시 기술주 반발 매수 유입 및 나스닥 상"
             }
-          ]
+          ],
+          "summary": "뉴욕증시는 유가 급락 속에서 기술주로 반발 매수세가 유입되며 나스닥이 1"
         },
         {
-          "title": "EU 집행위원장 \"3연임 의사 없어…가족과 더 많은 시간 보낼 것\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211173700098",
-          "pubDate": "Fri, 11 Dec 2026 19:40:55 +0900",
+          "title": "마이크론, 피지컬 AI용 D램 샘플 출하…주가 6.6%↑",
+          "link": "https://www.yna.co.kr/view/AKR20261212011200009",
+          "pubDate": "Sat, 12 Dec 2026 06:42:41 +0900",
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
+              "symbol": "MU",
+              "name": "마이크론",
+              "changePct": 6.62,
+              "price": 757,
+              "currency": "USD",
+              "why": "마이크론의 피지컬 AI용 D램 샘플 출하와 주"
             }
-          ]
+          ],
+          "summary": "마이크론이 피지컬 AI용 D램 샘플을 출하하면서 주가가 6.6% 올랐다."
         },
         {
-          "title": "\"버넘, 'AI 연구소에 외부 안전평가자 배치' 트럼프 설득 나서\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211169300085",
-          "pubDate": "Fri, 11 Dec 2026 18:59:08 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": -2.55
-            }
-          ]
-        },
-        {
-          "title": "병력난 우크라 '구금·학대' 징집 논란…\"인권침해 민원 최다\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211166500109",
-          "pubDate": "Fri, 11 Dec 2026 18:52:51 +0900",
+          "title": "전쟁서 아들 잃은 아이젠코트, 취임 직후 통곡의벽 찾은 까닭(종합)",
+          "link": "https://www.yna.co.kr/view/AKR20261211180551099",
+          "pubDate": "Sat, 12 Dec 2026 06:31:36 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -3096,12 +3259,13 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "전쟁에서 아들을 잃은 아이젠코트가 취임 직후 통곡의 벽을 찾은 이유가 조"
         },
         {
-          "title": "美의회 찾은 이민자 어린이들…성탄절 앞두고 구금시설 폐쇄 호소",
-          "link": "https://www.yna.co.kr/view/AKR20261211158200009",
-          "pubDate": "Fri, 11 Dec 2026 18:28:01 +0900",
+          "title": "앤트로픽 공동창업자, 美아동 2천만명에 3조원어치 주식기부",
+          "link": "https://www.yna.co.kr/view/AKR20261212010700091",
+          "pubDate": "Sat, 12 Dec 2026 06:28:53 +0900",
           "relatedStocks": [
             {
               "symbol": "005930.KS",
@@ -3118,95 +3282,24 @@
               "name": "현대차",
               "changePct": -1.44
             }
-          ]
+          ],
+          "summary": "앤트로픽 공동창업자가 미국 아동 2천만 명에게 3조 원어치의 주식을 기부"
         },
         {
-          "title": "日서 훈련용 소형 항공기 해상서 실종…기체 일부 추정 부품 발견",
-          "link": "https://www.yna.co.kr/view/AKR20261211162900073",
-          "pubDate": "Fri, 11 Dec 2026 18:05:51 +0900",
+          "title": "위기의 러트닉, 엔비디아 청문회 앞두고 '라이벌' 베선트에 역공",
+          "link": "https://www.yna.co.kr/view/AKR20261212010400071",
+          "pubDate": "Sat, 12 Dec 2026 06:21:40 +0900",
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
+              "symbol": "NVDA",
+              "name": "엔비디아",
+              "changePct": 1.56,
+              "price": 128,
+              "currency": "USD",
+              "why": "엔비디아 청문회 및 관련 업계 이슈를 다루고 "
             }
-          ]
-        },
-        {
-          "title": "러 \"대응조치\" 경고에도…日, 홋카이도에 장사정 미사일 배치",
-          "link": "https://www.yna.co.kr/view/AKR20261211158700009",
-          "pubDate": "Fri, 11 Dec 2026 18:04:43 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
-        },
-        {
-          "title": "日 다카이치, 美 마이애미 G20 참석…\"미일 정상회담은 미정\"",
-          "link": "https://www.yna.co.kr/view/AKR20261211155300073",
-          "pubDate": "Fri, 11 Dec 2026 17:33:55 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
-        },
-        {
-          "title": "[영상] 미 공군, 첨단 이중모드 대드론 'APKWS 로켓' 200발 도입",
-          "link": "https://www.yna.co.kr/view/AKR20261211153700704",
-          "pubDate": "Fri, 11 Dec 2026 17:30:28 +0900",
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -3.96
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -5.84
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": -1.44
-            }
-          ]
+          ],
+          "summary": "위기의 러트닉이 엔비디아 청문회를 앞두고 라이벌 베선트를 상대로 역공에 "
         }
       ]
     }
