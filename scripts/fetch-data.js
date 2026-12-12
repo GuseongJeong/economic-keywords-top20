@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { naverSection, naverQuotes } = require('./naver');
 const { RELATED_BY_SYMBOL, isUsSymbol } = require('./related-universe');
+const { attachRelatedVideos } = require('./youtube');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -163,6 +164,13 @@ async function main() {
   const [eco, world] = await Promise.all([fetchRss('https://www.yna.co.kr/rss/economy.xml'), fetchRss('https://www.yna.co.kr/rss/international.xml')]);
   const headlines = [...eco, ...world];
   const allText = headlines.map((h) => h.title).join(' ');
+  // Related YouTube videos (no API key): start now so the 40 search-page
+  // fetches overlap the stock fetches below. Any failure leaves
+  // relatedVideos empty and the frontend shows a search link instead.
+  const economyItems = eco.slice(0, 20).map((h) => ({ ...h, relatedVideos: [] }));
+  const worldItems = world.slice(0, 20).map((h) => ({ ...h, relatedVideos: [] }));
+  const ytPromise = attachRelatedVideos([...economyItems, ...worldItems], { concurrency: 5, timeoutMs: 5000, deadlineMs: 25000 })
+    .catch(() => 0);
   // Korean sections: Naver first (real market cap), Yahoo fallback.
   // naverSection throws on any failure; an empty result also falls back.
   async function krWithFallback(key, sortBy) {
@@ -179,22 +187,25 @@ async function main() {
   ]);
   const krSourceName = (kr.source === 'naver' || krEtf.source === 'naver') ? 'naver' : 'yahoo';
   const krBySymbol = Object.fromEntries(kr.items.map((q) => [q.symbol, q]));
+  for (const it of [...economyItems, ...worldItems]) it.relatedStocks = relatedStocksFor(it.title, krBySymbol);
+  const ytCount = await ytPromise;
+  console.log(`youtube: related videos on ${ytCount}/${economyItems.length + worldItems.length} headlines`);
   const pick = (sec) => sec.items.slice().sort((a, b) => (scorePick(b, headlines, allText).score - scorePick(a, headlines, allText).score)).slice(0, 20).map((q) => scorePick(q, headlines, allText));
   const pickOrPrev = (key, fn) => { const v = fn(); return v.length ? v : (prev?.sections?.[key]?.picks || []); };
   const itemsOrPrev = (key, items) => items.length ? items : (prev?.sections?.[key]?.items || []);
   const data = {
     generatedAt, generatedAtKST: new Date(Date.now() + 9 * 3600e3).toISOString().replace('T', ' ').slice(0, 19) + ' KST',
     picksSource: 'rule', // 'gemini' once analyze-picks.js replaces picks with AI-written ones
-    sources: { stocks: krSourceName === 'naver' ? '네이버 증권 (국내주식·ETF) / Yahoo Finance (해외주식·ETF)' : 'Yahoo Finance (query1.finance.yahoo.com)', news: '연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)' },
+    sources: { stocks: krSourceName === 'naver' ? '네이버 증권 (국내주식·ETF) / Yahoo Finance (해외주식·ETF)' : 'Yahoo Finance (query1.finance.yahoo.com)', news: '연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)', youtube: 'YouTube 검색 (관련 영상, 키 없음)' },
     sections: {
       krStocks: { title: '오늘의 국내주식(국장)', sort: '시가총액 상위', orderingNote: kr.source === 'naver' ? '네이버 증권 실시간 시세 기준 시가총액 상위 20개입니다.' : 'Yahoo 차트 응답에는 시가총액이 없어, 대형주 유니버스 안에서 시총이 확인되는 종목 순으로 정렬하고 나머지는 유니버스 순서를 유지합니다.', items: itemsOrPrev('krStocks', kr.items), picks: pickOrPrev('krStocks', () => pick(kr)) },
       usStocks: { title: '오늘의 해외주식(미장)', sort: '거래량 상위', items: itemsOrPrev('usStocks', us.items), picks: pickOrPrev('usStocks', () => pick(us)) },
       krEtfs: { title: '오늘의 ETF(국장)', sort: '거래대금 상위', items: itemsOrPrev('krEtfs', krEtf.items), picks: pickOrPrev('krEtfs', () => pick(krEtf)) },
       usEtfs: { title: '오늘의 ETF(미장)', sort: '거래량 상위', items: itemsOrPrev('usEtfs', usEtf.items), picks: pickOrPrev('usEtfs', () => pick(usEtf)) },
-      economy: { title: '오늘의 경제키워드', items: eco.slice(0, 20).map((h) => ({ ...h, relatedStocks: relatedStocksFor(h.title, krBySymbol) })) },
-      world: { title: '오늘의 세계주요뉴스', items: world.slice(0, 20).map((h) => ({ ...h, relatedStocks: relatedStocksFor(h.title, krBySymbol) })) },
+      economy: { title: '오늘의 경제키워드', items: economyItems },
+      world: { title: '오늘의 세계주요뉴스', items: worldItems },
     },
-    fetchStats: { krStocks: kr.fetched, usStocks: us.fetched, krEtfs: krEtf.fetched, usEtfs: usEtf.fetched, economyRss: eco.length, worldRss: world.length },
+    fetchStats: { krStocks: kr.fetched, usStocks: us.fetched, krEtfs: krEtf.fetched, usEtfs: usEtf.fetched, economyRss: eco.length, worldRss: world.length, youtubeHeadlines: ytCount },
     note: '가격·등락률은 네이버 증권(국내주식·ETF) / Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.',
   };
   // Keep previous picks under their old keys for fallback use (harmless, ignored by the app).
