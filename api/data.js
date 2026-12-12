@@ -4,7 +4,8 @@
 // No API keys. On live-source failure it returns { error, fallback:true }
 // and the frontend falls back to public/data.json (daily GitHub Action snapshot).
 const { naverSection, naverQuotes } = require('../scripts/naver.js');
-const { RELATED_BY_SYMBOL, isUsSymbol } = require('../scripts/related-universe.js');
+const { RELATED_BY_SYMBOL, isUsSymbol, KR_UNIVERSE, US_UNIVERSE } = require('../scripts/related-universe.js');
+const { fetchKrFundamentals, buildDipItems, buildLongItems, DIP_METHOD, LONG_METHOD } = require('../scripts/screen-sections.js');
 const { attachRelatedVideos } = require('../scripts/youtube.js');
 const { fetchMarketContext, ruleBriefing } = require('../scripts/market-context.js');
 const { fetchUsMarketCaps, applyUsMarketCaps } = require('../scripts/us-marketcap.js');
@@ -45,7 +46,7 @@ async function section(key, sortBy) {
   if (sortBy==='marketCap') ok.sort((a,b)=>(b.marketCap??0)-(a.marketCap??0));
   if (sortBy==='volume') ok.sort((a,b)=>(b.volume??0)-(a.volume??0));
   if (sortBy==='tradingValue') ok.sort((a,b)=>((b.price??0)*(b.volume??0))-((a.price??0)*(a.volume??0)));
-  return ok.slice(0,20);
+  const arr=ok.slice(0,20); arr.all=ok; return arr;
 }
 // Korean section: Naver first (real market cap), Yahoo fallback on any failure.
 async function krSection(key, sortBy) {
@@ -81,7 +82,12 @@ module.exports = async (req, res) => {
     const ctxPromise=fetchMarketContext().catch(()=>[]);
     const sectorsPromise=Promise.race([fetchSectors({timeoutMs:5000}).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
     const schedulePromise=Promise.race([fetchSchedule([...U.usStocks,...U.usEtfs].map(([s])=>s)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]);
-    const usCapPromise=fetchUsMarketCaps([...U.usStocks,...U.usEtfs].map(([s])=>s),{concurrency:10,timeoutMs:5000}).catch(()=>({}));
+    const usCapPromise=fetchUsMarketCaps([...U.usStocks,...U.usEtfs].map(([s])=>s).concat(US_UNIVERSE.map(x=>x.symbol)),{concurrency:12,timeoutMs:4000}).catch(()=>({}));
+    // 저점/장기 스크리닝 후보 지표·시세 (겹쳐서 가져오고, 늦으면
+    // 빈 섹션으로 두고 프론트엔드가 이전 data.json 값을 이어서 보여줍니다)
+    const krFundPromise=fetchKrFundamentals(KR_UNIVERSE.map(x=>x.symbol),{concurrency:12,timeoutMs:4000}).catch(()=>({}));
+    const krScreenQuotesPromise=naverQuotes(KR_UNIVERSE.map(x=>x.symbol)).catch(()=>({}));
+    const usExtraPromise=Promise.all(US_UNIVERSE.filter(x=>!U.usStocks.some(([s])=>s===x.symbol)).map(async x=>[x.symbol,await quote(x.symbol,x.name)])).catch(()=>[]);
     const [kr,us,krE,usE] = await Promise.all([krSection('krStocks','marketCap'),section('usStocks','volume'),krSection('krEtfs','tradingValue'),section('usEtfs','volume')]);
     const usCaps=await usCapPromise; applyUsMarketCaps(us,usCaps); applyUsMarketCaps(usE,usCaps);
     if (!kr.items.length && !us.length) return res.status(502).json({error:'live sources unavailable', fallback:true});
@@ -91,6 +97,22 @@ module.exports = async (req, res) => {
     const krBy=Object.fromEntries(krItems.map(q=>[q.symbol,q]));
     const rel=(t)=>{const m={'반도체':['005930.KS','000660.KS','042700.KS'],'자동차':['005380.KS','000270.KS','012330.KS'],'배터리':['051910.KS','006400.KS','003670.KS'],'바이오':['068270.KS','207940.KS'],'금융':['105560.KS','055550.KS','086790.KS'],'인터넷':['035420.KS','035720.KS']}; for(const[k,v]of Object.entries(m)) if(t.includes(k)) return v.map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct})); return ['005930.KS','000660.KS','005380.KS'].map(s=>krBy[s]).filter(Boolean).map(q=>({symbol:q.symbol,name:q.name,changePct:q.changePct}));};
     for (const it of [...economyItems,...worldItems]) it.relatedStocks=rel(it.title);
+    const screenSections=await Promise.race([(async()=>{
+      const [krFund,krScreenQuotes,usExtra]=await Promise.all([krFundPromise,krScreenQuotesPromise,usExtraPromise]);
+      const krItemBy=Object.fromEntries(krItems.map(q=>[q.symbol,q]));
+      const krCandidates=KR_UNIVERSE.map(x=>{const q=krScreenQuotes[x.symbol]||krItemBy[x.symbol]||{};return{symbol:x.symbol,name:x.name,price:q.price??null,changePct:q.changePct??null,currency:'KRW',marketCap:q.marketCap??null,tradingValue:q.tradingValue??null,volume:q.volume??null,avgVolume:krItemBy[x.symbol]?.avgVolume??null,fund:krFund[x.symbol]||null};});
+      const usQuoteBy=Object.fromEntries([...(us.all||us),...usExtra.map(([,q])=>q).filter(Boolean)].map(q=>[q.symbol,q]));
+      const usCandidates=US_UNIVERSE.map(x=>{const q=usQuoteBy[x.symbol]||{};return{symbol:x.symbol,name:x.name,price:q.price??null,changePct:q.changePct??null,currency:'USD',marketCap:usCaps[x.symbol]?.marketCap??q.marketCap??null,tradingValue:q.tradingValue??null,volume:q.volume??null,avgVolume:q.avgVolume??null,fund:usCaps[x.symbol]?.fund||null};});
+      const dipKr=buildDipItems(krCandidates,{isUs:false}), dipUs=buildDipItems(usCandidates,{isUs:true});
+      const longKr=buildLongItems(krCandidates,{headlines}), longUs=buildLongItems(usCandidates,{headlines});
+      return {
+        dipKr:{title:'저점 근접 · 반등 관찰 (국장)',sort:'관찰 점수 상위',method:DIP_METHOD,screened:dipKr.screened,items:dipKr.items},
+        dipUs:{title:'저점 근접 · 반등 관찰 (미장)',sort:'관찰 점수 상위',method:DIP_METHOD,screened:dipUs.screened,items:dipUs.items},
+        longKr:{title:'장기 가치 관찰 (국장)',sort:'가치 점수 상위',method:LONG_METHOD,screened:longKr.screened,items:longKr.items},
+        longUs:{title:'장기 가치 관찰 (미장)',sort:'가치 점수 상위',method:LONG_METHOD,screened:longUs.screened,items:longUs.items},
+      };
+    })().catch(()=>null),new Promise(r=>setTimeout(()=>r(null),12000))]);
+    const emptyScreen=(title,method)=>({title,sort:'관찰 점수 상위',method,screened:0,items:[]});
     const data={generatedAt:new Date().toISOString(), generatedAtKST:new Date(Date.now()+9*3600e3).toISOString().replace('T',' ').slice(0,19)+' KST',
       picksSource:'rule',
       sources:{stocks: krSourceName === 'naver' ? '네이버 증권 (국내주식·ETF) / Yahoo Finance (해외주식·ETF)' : 'Yahoo Finance (query1.finance.yahoo.com)', news:'연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)',youtube:'YouTube 검색 (관련 영상, 키 없음)'},
@@ -99,6 +121,10 @@ module.exports = async (req, res) => {
         usStocks:{title:'오늘의 해외주식(미장)',sort:'거래량 상위',items:us,picks:us.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
         krEtfs:{title:'오늘의 ETF(국장)',sort:'거래대금 상위',items:krEItems,picks:krEItems.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
         usEtfs:{title:'오늘의 ETF(미장)',sort:'거래량 상위',items:usE,picks:usE.map(q=>pick(q,headlines)).sort((a,b)=>b.score-a.score)},
+        dipKr:screenSections?.dipKr||emptyScreen('저점 근접 · 반등 관찰 (국장)',DIP_METHOD),
+        dipUs:screenSections?.dipUs||emptyScreen('저점 근접 · 반등 관찰 (미장)',DIP_METHOD),
+        longKr:screenSections?.longKr||emptyScreen('장기 가치 관찰 (국장)',LONG_METHOD),
+        longUs:screenSections?.longUs||emptyScreen('장기 가치 관찰 (미장)',LONG_METHOD),
         economy:{title:'오늘의 경제키워드',items:economyItems},
         world:{title:'오늘의 세계주요뉴스',items:worldItems},
       },
