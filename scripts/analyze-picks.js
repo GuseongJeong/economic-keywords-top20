@@ -401,7 +401,69 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
     relatedCount = await analyzeRelated(data, apiKey, { timeoutMs, batchAll, providers });
     if (relatedCount > 0) console.log(`analyze-picks: AI related stocks applied to ${relatedCount} headlines`);
   } catch (e) { console.log('analyze-picks: related stocks skipped:', String(e).slice(0, 200)); }
-  return aiCount + relatedCount;
+
+  // 오늘의 3줄 브리핑: one small AI call from market context + headlines
+  // + top picks. fetch-data.js / api/data.js already put a rule-based
+  // briefing in the data; this only overwrites it on a valid AI answer,
+  // so the card never disappears. Counted in the return value so main()
+  // writes the file even when only the briefing applied.
+  let briefingApplied = 0;
+  try {
+    briefingApplied = await analyzeBriefing(data, { timeoutMs, providers });
+  } catch (e) { console.log('analyze-picks: briefing skipped:', String(e).slice(0, 200)); }
+  return aiCount + relatedCount + briefingApplied;
+}
+
+// Validate an AI briefing answer. Exactly a headline + 3 non-empty
+// lines, observation language only — any buy/sell instruction or
+// guaranteed-rise wording rejects the whole answer (rule briefing
+// stays). Pure function — unit-tested.
+function validBriefing(parsed) {
+  const headline = trunc(parsed?.headline, 60).trim();
+  const lines = (Array.isArray(parsed?.lines) ? parsed.lines : [])
+    .map((l) => trunc(l, 110).trim()).filter(Boolean);
+  if (!headline || lines.length !== 3) return null;
+  const banned = /매수하세요|매도하세요|사세요|파세요|보장|반드시 오|확실히 오|수익률 보장/;
+  if (banned.test(headline) || lines.some((l) => banned.test(l))) return null;
+  return { headline, lines };
+}
+
+async function analyzeBriefing(data, opts = {}) {
+  const timeoutMs = opts.timeoutMs || 15000;
+  const providers = opts.providers || makeProviders(null, null);
+  const ctx = (data.marketContext || [])
+    .map((i) => `- ${i.label}: ${i.prefix || ''}${i.value}${i.suffix || ''} (전일대비 ${i.changePct == null ? '확인 불가' : i.changePct + '%'})`)
+    .join('\n');
+  const eco = (data.sections?.economy?.items || []).slice(0, 8).map((h) => `- ${h.title}`).join('\n');
+  const world = (data.sections?.world?.items || []).slice(0, 8).map((h) => `- ${h.title}`).join('\n');
+  const topPicks = ['krStocks', 'usStocks'].map((k) => {
+    const p = data.sections?.[k]?.picks?.[0];
+    return p ? `- ${k === 'krStocks' ? '국내' : '해외'} 주목 1위: ${p.name} (주목 점수 ${p.score}, 전일대비 ${p.changePct ?? '확인 불가'}%)` : '';
+  }).filter(Boolean).join('\n');
+  const prompt = `당신은 한국 경제 뉴스를 아침에 3줄로 정리하는 편집자입니다. 아래 시장 지표와 헤드라인만 근거로 '오늘의 3줄 브리핑'을 써주세요.
+규칙:
+- 숫자는 아래에 주어진 것만 쓰세요. 없는 숫자를 지어내지 마세요.
+- 관찰·가능성 언어로만 쓰세요. 매수/매도 권유, 상승 보장, 단정 표현은 금지입니다.
+- 1줄: 간밤 미국장과 변동성(VIX 등) 흐름. 2줄: 환율·금리·유가와 국내 지수 중 오늘 가장 중요한 변수. 3줄: 오늘 확인할 뉴스·일정과 주목 종목 흐름.
+- 각 줄은 70자 이내 한국어 한 문장, headline은 30자 이내로 오늘 장의 핵심을 담으세요.
+시장 지표:
+${ctx || '(지표 확인 불가)'}
+경제 헤드라인:
+${eco}
+세계 헤드라인:
+${world}
+주목 종목:
+${topPicks}
+JSON만 출력하세요. 형식: {"headline":"한 줄 제목","lines":["1줄","2줄","3줄"]}`;
+  const { text, model, provider } = await callAI(prompt, providers, timeoutMs);
+  const briefing = validBriefing(extractJson(text));
+  if (!briefing) {
+    console.log(`analyze-picks: briefing via ${model} rejected (shape/language), keeping rule briefing, excerpt:`, text.slice(0, 200));
+    return 0;
+  }
+  data.briefing = { ...briefing, source: provider };
+  console.log(`analyze-picks: briefing via ${model} applied`);
+  return 1;
 }
 
 // Validate + apply AI related-stock picks for one news section.
@@ -607,4 +669,4 @@ async function main() {
   }
 }
 if (require.main === module) main();
-module.exports = { analyzePicks, analyzeRelated, applyRelated, extractJson, MODELS, GROQ_MODELS, makeProviders, callAI };
+module.exports = { analyzePicks, analyzeRelated, analyzeBriefing, validBriefing, applyRelated, extractJson, MODELS, GROQ_MODELS, makeProviders, callAI };
