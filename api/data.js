@@ -78,7 +78,7 @@ module.exports = async (req, res) => {
     const ytPromise=attachRelatedVideos([...economyItems,...worldItems],{concurrency:8,timeoutMs:4000,deadlineMs:7000}).catch(()=>0);
     // Market context strip, fetched in parallel; failures omit items.
     const ctxPromise=fetchMarketContext().catch(()=>[]);
-    const schedulePromise=Promise.race([fetchSchedule([...U.usStocks,...U.usEtfs].map(([s])=>s)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
+    const schedulePromise=Promise.race([fetchSchedule([...U.usStocks,...U.usEtfs].map(([s])=>s)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]);
     const usCapPromise=fetchUsMarketCaps([...U.usStocks,...U.usEtfs].map(([s])=>s),{concurrency:10,timeoutMs:5000}).catch(()=>({}));
     const [kr,us,krE,usE] = await Promise.all([krSection('krStocks','marketCap'),section('usStocks','volume'),krSection('krEtfs','tradingValue'),section('usEtfs','volume')]);
     const usCaps=await usCapPromise; applyUsMarketCaps(us,usCaps); applyUsMarketCaps(usE,usCaps);
