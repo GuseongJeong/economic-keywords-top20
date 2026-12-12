@@ -91,15 +91,16 @@ module.exports = async (req, res) => {
         world:{title:'오늘의 세계주요뉴스',items:worldItems},
       },
       note: krSourceName === 'naver' ? '가격·등락률은 네이버 증권(국내주식·ETF)·Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.' : '가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.'};
-    // Optional AI picks: one batched Gemini call for all 4 sections.
+    // Optional AI picks: one batched AI call for all 4 sections
+    // (Gemini first, Groq fallback when Gemini quota is exhausted).
     // Any failure / timeout / missing key keeps the rule-based picks above.
     const ruleRelated = { economy: data.sections.economy.items.map((h) => h.relatedStocks), world: data.sections.world.items.map((h) => h.relatedStocks) };
-    if (process.env.GEMINI_API_KEY) {
+    if (process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY) {
       try {
         const { analyzePicks } = require('../scripts/analyze-picks.js');
         const deadline = Promise.race([
-          analyzePicks(data, process.env.GEMINI_API_KEY, { batchAll: true, timeoutMs: 8000 }),
-          new Promise((_, rej) => setTimeout(() => rej(new Error('gemini timeout')), 9000)),
+          analyzePicks(data, process.env.GEMINI_API_KEY, { batchAll: true, timeoutMs: 8000, groqApiKey: process.env.GROQ_API_KEY }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('ai timeout')), 9000)),
         ]);
         await deadline;
       } catch (e) { /* keep rule-based picks */ }
