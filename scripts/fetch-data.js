@@ -12,6 +12,7 @@ const { fetchMarketContext, ruleBriefing } = require('./market-context');
 const { fetchUsMarketCaps, applyUsMarketCaps } = require('./us-marketcap');
 const { fetchSchedule } = require('./schedule');
 const { attachInvestorFlow } = require('./investor-flow');
+const { fetchSectors } = require('./sectors');
 const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, PICK_SECTIONS } = require('./scorecard');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
@@ -180,6 +181,7 @@ async function main() {
   const schedulePromise = fetchSchedule([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s)).catch(() => null);
   const usCapPromise = fetchUsMarketCaps([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s)).catch(() => ({}));
   const ctxPromise = fetchMarketContext().catch((e) => { console.log('market-context skipped:', String(e).slice(0, 150)); return []; });
+  const sectorsPromise = fetchSectors().catch(() => null);
   // Korean sections: Naver first (real market cap), Yahoo fallback.
   // naverSection throws on any failure; an empty result also falls back.
   async function krWithFallback(key, sortBy) {
@@ -228,6 +230,7 @@ async function main() {
   data.briefing = ruleBriefing(data);
   data.schedule = await schedulePromise;
   data.investorFlow = investorFlow;
+  data.sectors = await sectorsPromise;
   // Keep previous picks under their old keys for fallback use (harmless, ignored by the app).
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(data, null, 2));
