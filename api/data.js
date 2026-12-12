@@ -6,6 +6,7 @@
 const { naverSection, naverQuotes } = require('../scripts/naver.js');
 const { RELATED_BY_SYMBOL, isUsSymbol } = require('../scripts/related-universe.js');
 const { attachRelatedVideos } = require('../scripts/youtube.js');
+const { fetchMarketContext, ruleBriefing } = require('../scripts/market-context.js');
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url, ms = 8000) {
@@ -72,6 +73,8 @@ module.exports = async (req, res) => {
     const economyItems=eco.slice(0,20).map(h=>({...h,relatedVideos:[]}));
     const worldItems=world.slice(0,20).map(h=>({...h,relatedVideos:[]}));
     const ytPromise=attachRelatedVideos([...economyItems,...worldItems],{concurrency:8,timeoutMs:4000,deadlineMs:7000}).catch(()=>0);
+    // Market context strip, fetched in parallel; failures omit items.
+    const ctxPromise=fetchMarketContext().catch(()=>[]);
     const [kr,us,krE,usE] = await Promise.all([krSection('krStocks','marketCap'),section('usStocks','volume'),krSection('krEtfs','tradingValue'),section('usEtfs','volume')]);
     if (!kr.items.length && !us.length) return res.status(502).json({error:'live sources unavailable', fallback:true});
     const krItems = kr.items, krEItems = krE.items;
@@ -91,6 +94,12 @@ module.exports = async (req, res) => {
         world:{title:'오늘의 세계주요뉴스',items:worldItems},
       },
       note: krSourceName === 'naver' ? '가격·등락률은 네이버 증권(국내주식·ETF)·Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.' : '가격·등락률은 Yahoo Finance 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.'};
+    // Market strip + rule briefing; the AI call below overwrites the
+    // briefing when it succeeds within the deadline. (Scorecard/archive
+    // live in the daily data.json; the frontend keeps showing those
+    // after a manual refresh.)
+    data.marketContext = await ctxPromise;
+    data.briefing = ruleBriefing(data);
     // Optional AI picks: one batched AI call for all 4 sections
     // (Gemini first, Groq fallback when Gemini quota is exhausted).
     // Any failure / timeout / missing key keeps the rule-based picks above.
