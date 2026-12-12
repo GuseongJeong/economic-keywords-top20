@@ -10,6 +10,8 @@ const { RELATED_BY_SYMBOL, isUsSymbol } = require('./related-universe');
 const { attachRelatedVideos } = require('./youtube');
 const { fetchMarketContext, ruleBriefing } = require('./market-context');
 const { fetchUsMarketCaps, applyUsMarketCaps } = require('./us-marketcap');
+const { fetchSchedule } = require('./schedule');
+const { attachInvestorFlow } = require('./investor-flow');
 const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, PICK_SECTIONS } = require('./scorecard');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
@@ -142,7 +144,7 @@ function scorePick(q, headlines, allText) {
   const reason = `${q.name}은(는) 전일 대비 ${ch == null ? '변동 확인 불가' : (ch >= 0 ? '+' : '') + ch + '%'}이며, 거래량은 평균 대비 ${volRatio ? Math.round(volRatio * 100) / 100 + '배' : '확인 불가'}입니다.` + (matched.length ? ` 관련 뉴스: ${matched[0].title}` : ' 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.');
   const risk = ch >= 3 ? '단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.'
     : '뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.';
-  return { symbol: q.symbol, name: q.name, price: q.price, changePct: q.changePct, volume: q.volume, avgVolume: q.avgVolume ?? null, marketCap: q.marketCap ?? null, tradingValue: q.tradingValue ?? null, currency: q.currency || '', score, tags, reason, risk, relatedNews: matched };
+  return { symbol: q.symbol, name: q.name, price: q.price, changePct: q.changePct, volume: q.volume, avgVolume: q.avgVolume ?? null, marketCap: q.marketCap ?? null, tradingValue: q.tradingValue ?? null, currency: q.currency || '', ...(q.investorFlow ? { investorFlow: q.investorFlow } : {}), score, tags, reason, risk, relatedNews: matched };
 }
 
 async function fetchSection(key, sortBy) {
@@ -175,6 +177,7 @@ async function main() {
   const ytPromise = attachRelatedVideos([...economyItems, ...worldItems], { concurrency: 5, timeoutMs: 5000, deadlineMs: 25000 })
     .catch(() => 0);
   // Market context strip (indices/FX/rates/commodities) overlaps too.
+  const schedulePromise = fetchSchedule([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s)).catch(() => null);
   const usCapPromise = fetchUsMarketCaps([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s)).catch(() => ({}));
   const ctxPromise = fetchMarketContext().catch((e) => { console.log('market-context skipped:', String(e).slice(0, 150)); return []; });
   // Korean sections: Naver first (real market cap), Yahoo fallback.
@@ -194,6 +197,7 @@ async function main() {
   const usCaps = await usCapPromise;
   applyUsMarketCaps(us.items, usCaps);
   applyUsMarketCaps(usEtf.items, usCaps);
+  const investorFlow = await attachInvestorFlow(kr.items).catch(() => null);
   const krSourceName = (kr.source === 'naver' || krEtf.source === 'naver') ? 'naver' : 'yahoo';
   const krBySymbol = Object.fromEntries(kr.items.map((q) => [q.symbol, q]));
   for (const it of [...economyItems, ...worldItems]) it.relatedStocks = relatedStocksFor(it.title, krBySymbol);
@@ -222,6 +226,8 @@ async function main() {
   // Rule briefing first; analyze-picks.js overwrites it with an AI one
   // when a key is present and the call succeeds.
   data.briefing = ruleBriefing(data);
+  data.schedule = await schedulePromise;
+  data.investorFlow = investorFlow;
   // Keep previous picks under their old keys for fallback use (harmless, ignored by the app).
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(data, null, 2));
