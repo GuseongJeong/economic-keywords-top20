@@ -15,8 +15,10 @@
 //   Also adds a one-sentence summary to economy/world news items, and
 //   picks related stocks per headline from the combined Korean+US candidate
 //   universe in related-universe.js (validated: only listed symbols are
-//   ever used). Every headline gets 1-3 picks: direct links first, and
-//   where there is no direct link the model analyzes indirect impact
+//   ever used). Every headline gets exactly 3 picks (2026-12-12 user
+//   request; the model used to return just 1): strongest direct link
+//   first, then further direct/indirect links, and where there is no
+//   direct link the model analyzes indirect impact
 //   (sector sensitivity, supply chain, consumption, rates/FX, policy)
 //   and marks it '간접 영향: ...' in the reason so readers are not misled.
 //   US stocks are expected for world news; prices for US picks come
@@ -402,30 +404,43 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
   return aiCount + relatedCount;
 }
 
-// Validate + apply Gemini's related-stock picks for one news section.
+// Validate + apply AI related-stock picks for one news section.
 // aiItems: [{n: 1-based headline number, stocks: [{symbol, reason}]}].
 // `offset` is the headline-number base for the section (0 per-section,
 // 20 for world in a combined 1-40 call). Only symbols in the candidate
-// universe are kept; anything invented is dropped. Headlines with no
-// valid pick keep their rule-based relatedStocks. Returns the number of
-// headlines that got AI related stocks. Pure function — unit-tested.
+// universe are kept; anything invented is dropped, duplicates dropped,
+// capped at 3 per headline. opts.existing (Map idx -> AI picks already
+// applied by an earlier call) turns this into a merge: new picks are
+// appended to the existing ones, skipping symbols already picked, so a
+// retry can top a headline up to 3. Headlines with no valid pick keep
+// their rule-based relatedStocks. Returns {applied, indexes, counts}:
+// applied/indexes = headlines that gained at least one pick in this
+// call, counts = Map idx -> total AI picks after this call. Pure
+// function — unit-tested.
 const RELATED_BY_CODE = new Map(RELATED_UNIVERSE.map((c) => [stripSuffix(c.symbol), c]));
 const RELATED_BY_NAME = new Map(RELATED_UNIVERSE.map((c) => [c.name, c]));
-function applyRelatedDetailed(data, aiItems, key, offset = 0) {
+function applyRelatedDetailed(data, aiItems, key, offset = 0, opts = {}) {
   const items = data.sections?.[key]?.items || [];
   const indexes = new Set();
-  if (!items.length || !Array.isArray(aiItems)) return { applied: 0, indexes };
+  const counts = new Map();
+  if (!items.length || !Array.isArray(aiItems)) return { applied: 0, indexes, counts };
   // Quotes already known from the section-1/2 universes (Korean from Naver,
   // US from Yahoo): price + changePct + currency. Symbols outside those
   // universes get changePct/price filled in later by the caller
   // (fillRelatedQuotes in fetch-data.js / api/data.js).
   const quoteBySymbol = new Map([...(data.sections?.krStocks?.items || []), ...(data.sections?.usStocks?.items || [])]
     .map((q) => [q.symbol, q]));
+  // AI picks already on a headline (from opts.existing, updated as this
+  // call applies more, so duplicate n entries merge instead of replace).
+  const current = new Map(opts.existing || []);
   let applied = 0;
   for (const it of aiItems) {
     const idx = Number(it.n) - 1 - offset;
     if (!Number.isInteger(idx) || idx < 0 || idx >= items.length) continue;
-    const seen = new Set(); const out = [];
+    const before = current.get(idx) || [];
+    if (before.length >= 3) continue;
+    const seen = new Set(before.map((s) => s.symbol));
+    const out = [...before];
     for (const s of (Array.isArray(it.stocks) ? it.stocks : [])) {
       const cand = RELATED_BY_SYMBOL[s?.symbol]
         || RELATED_BY_CODE.get(stripSuffix(s?.symbol))
@@ -441,9 +456,14 @@ function applyRelatedDetailed(data, aiItems, key, offset = 0) {
       });
       if (out.length >= 3) break;
     }
-    if (out.length && !indexes.has(idx)) { items[idx].relatedStocks = out; applied++; indexes.add(idx); }
+    if (out.length > before.length) {
+      items[idx].relatedStocks = out;
+      current.set(idx, out);
+      counts.set(idx, out.length);
+      if (!indexes.has(idx)) { applied++; indexes.add(idx); }
+    }
   }
-  return { applied, indexes };
+  return { applied, indexes, counts };
 }
 function applyRelated(data, aiItems, key, offset = 0) {
   return applyRelatedDetailed(data, aiItems, key, offset).applied;
@@ -453,23 +473,32 @@ async function analyzeRelated(data, apiKey, opts = {}) {
   const timeoutMs = opts.timeoutMs || 15000;
   const providers = opts.providers || makeProviders(apiKey, opts.groqApiKey);
   const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
-  // Every headline must get 1-3 picks (2026-12-12 user request): where
-  // there is no directly related stock, the model analyzes indirect
-  // impact instead of returning an empty list (which used to fall back
-  // to the default 삼성전자/SK하이닉스/현대차 trio for many headlines).
-  // Indirect links must be labeled '간접 영향: ...' in the reason so
-  // readers do not mistake them for a direct connection.
-  const buildPrompt = (heads, retry = false) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다 관련 주식을 1~3개씩 반드시 골라주세요. 어떤 제목도 빈 배열로 두지 마세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요.${retry ? '\n주의: 이전 응답에서 일부 제목이 비어 있었습니다. 아래 제목은 전부 빠짐없이, 제목마다 1~3개씩 골라주세요.' : ''}
+  // Every headline must get exactly 3 picks (2026-12-12 user request;
+  // the earlier 1-3 prompt made the model return just 1 for almost
+  // every headline): strongest direct link first, then further
+  // direct/indirect links. Where there is no directly related stock,
+  // the model analyzes indirect impact instead of returning an empty
+  // list (which used to fall back to the default 삼성전자/SK하이닉스/현대차
+  // trio for many headlines). Indirect links must be labeled
+  // '간접 영향: ...' in the reason so readers do not mistake them for a
+  // direct connection. Headlines that come back with fewer than 3 valid
+  // picks get one focused retry asking only for the missing number,
+  // excluding symbols already picked; a headline still short after the
+  // retry keeps its 1-2 AI picks (never padded with the default trio),
+  // and only a headline with no AI pick at all keeps the rule-based
+  // relatedStocks.
+  // heads: [{title, need, exclude: [names already picked]}]
+  const buildPrompt = (heads, retry = false) => `당신은 한국 주식 시장 분석가입니다. 아래 연합뉴스 제목마다 관련 주식을 정확히 3개씩 반드시 골라주세요. 3개보다 적게 고르지 마세요. 어떤 제목도 빈 배열로 두지 마세요. 반드시 아래 후보 목록에 있는 종목만 고르세요. 목록에 없는 종목은 절대 쓰지 마세요. 같은 제목 안에서 같은 종목을 두 번 고르지 마세요.${retry ? '\n주의: 이전 응답에서 일부 제목의 종목 수가 부족했습니다. 아래 제목은 이미 일부 종목을 골랐으니, 제목 끝에 적힌 부족한 개수만큼만 추가로 고르세요. 이미 고른 종목은 다시 고르지 마세요.' : ''}
 고르는 순서:
-1. 제목에 회사·그룹·업종이 직접 나오면 그와 직접 관련된 종목을 고르세요. reason에 직접 관련임을 솔직하게 쓰세요.
-2. 직접 관련된 종목이 없으면 간접 영향을 분석해서 고르세요. 업종·테마 민감도, 공급망·고객사·원자재 가격, 소비·지역경제, 금리·환율·유가 노출, 정책 수혜·규제 비용, 시장 심리 중 제목과 가장 그럴듯하게 연결되는 경로로, 그 영향에 가장 민감할 종목을 고르세요. 예: 부동산·청약 기사면 건설·은행, 식품 신제품 기사면 식품·유통, 지역 행사 기사면 유통·여행·소비, 날씨·재해 기사면 보험·건설·에너지가 간접 영향 후보입니다.
-3. 간접 영향으로 고른 종목은 reason을 반드시 '간접 영향: '으로 시작하세요. 직접 관련인 것처럼 쓰지 마세요. 없는 계약·실적·직접 관계를 지어내지 말고, 주가 상승을 단정하지 마세요. 간접 영향은 민감도 분석일 뿐 예측이 아닙니다.
+1. 제목에 회사·그룹·업종이 직접 나오면 그와 직접 관련된 종목을 가장 먼저 고르세요. reason에 직접 관련임을 솔직하게 쓰세요.
+2. 나머지 칸은 다음으로 관련이 깊은 직접 관련 종목, 없으면 간접 영향 종목으로 채우세요. 간접 영향은 업종·테마 민감도, 공급망·고객사·원자재 가격, 소비·지역경제, 금리·환율·유가 노출, 정책 수혜·규제 비용, 시장 심리 중 제목과 가장 그럴듯하게 연결되는 경로로, 그 영향에 가장 민감할 종목을 고르세요. 예: 부동산·청약 기사면 건설·은행, 식품 신제품 기사면 식품·유통, 지역 행사 기사면 유통·여행·소비, 날씨·재해 기사면 보험·건설·에너지가 간접 영향 후보입니다.
+3. 간접 영향으로 고른 종목은 reason을 반드시 '간접 영향: '으로 시작하세요. 직접 관련인 것처럼 쓰지 마세요. 없는 계약·실적·직접 관계를 지어내지 말고, 주가 상승을 단정하지 마세요. 간접 영향은 민감도 분석일 뿐 예측이 아닙니다. 종목마다 reason을 따로 쓰세요.
 JSON만 출력하세요. 형식: {"items":[{"n":1,"stocks":[{"symbol":"종목코드","reason":"왜 관련 있는지 40자 이내 한국어 한 문장"}]}]} n은 제목 번호이며, 모든 제목 번호를 빠짐없이 한 번씩 포함하세요. symbol은 후보 목록의 코드(예: 005930.KS, NVDA)를 그대로 쓰세요.
 후보 종목은 한국 주식 87개와 미국 주식 38개입니다. 국내 경제 기사에는 한국 주식을 우선 고르고, 세계 뉴스에는 관련이 깊은 미국 주식(예: 미국 AI·반도체 기사면 엔비디아·AMD, 미국 금리 기사면 JP모건, 미국 방산 기사면 RTX·록히드마틴)도 골라주세요. 한국 종목과 직접 관련이 없는 세계 뉴스에는 억지로 한국 종목을 붙이지 말고, 관련 있는 미국 종목을 고르세요. 다만 수출·환율 등으로 한국 종목이 더 민감하면 한국 종목을 골라도 됩니다.
 후보 종목 (이름, 코드, 테마 — [미국] 표시는 미국 주식):
 ${candText}
 제목:
-${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
+${heads.map((h, i) => `${i + 1}. ${h.title}${retry ? ` (추가로 ${h.need}개만 고르세요${h.exclude.length ? `, 이미 고른 종목 ${h.exclude.join(', ')}은(는) 제외` : ''})` : ''}`).join('\n')}`;
   // Remap a retry response (numbered 1..subset.length) back to the
   // original headline numbers, dropping anything out of range.
   const remap = (aiItems, missing) => (Array.isArray(aiItems) ? aiItems : [])
@@ -477,25 +506,36 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
     .map((it) => ({ ...it, n: missing[Number(it.n) - 1] + 1 }));
   if (opts.batchAll) {
     // api/data.js: one call for both sections (serverless time limit),
-    // plus one focused retry for any headlines still missing picks.
+    // plus one focused retry for headlines still short of 3 picks.
     const eco = data.sections?.economy?.items || [];
     const heads = [...eco, ...(data.sections?.world?.items || [])];
     if (!heads.length) return 0;
     const split = eco.length;
-    let applied = 0; let exclude = [];
-    let missing = heads.map((_, i) => i);
-    for (let attempt = 0; attempt < 2 && missing.length; attempt++) {
+    const counts = new Map(); // global headline index -> AI picks so far
+    let exclude = [];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const short = heads.map((_, i) => i).filter((i) => (counts.get(i) || 0) < 3);
+      if (!short.length) break;
       try {
-        const { text, model } = await callAI(buildPrompt(missing.map((i) => heads[i]), attempt > 0), providers, timeoutMs, exclude);
+        const promptHeads = short.map((i) => ({
+          title: heads[i].title,
+          need: 3 - (counts.get(i) || 0),
+          exclude: counts.get(i) ? heads[i].relatedStocks.map((s) => s.name) : [],
+        }));
+        const { text, model } = await callAI(buildPrompt(promptHeads, attempt > 0), providers, timeoutMs, exclude);
         const parsed = extractJson(text);
-        const items = remap(parsed?.items, missing);
-        const ecoRes = applyRelatedDetailed(data, items.filter((it) => Number(it.n) <= split), 'economy', 0);
-        const worldRes = applyRelatedDetailed(data, items.filter((it) => Number(it.n) > split), 'world', split);
-        const got = new Set([...ecoRes.indexes, ...[...worldRes.indexes].map((i) => i + split)]);
-        applied += ecoRes.applied + worldRes.applied;
-        missing = missing.filter((i) => !got.has(i));
-        console.log(`analyze-picks: related batched via ${model}, headlines with AI related stocks: ${applied}/${heads.length} (missing ${missing.length})`);
-        if (got.size === 0) {
+        const items = remap(parsed?.items, short);
+        const existingFor = (isEco) => new Map(short
+          .filter((i) => counts.get(i) && (isEco ? i < split : i >= split))
+          .map((i) => [isEco ? i : i - split, heads[i].relatedStocks]));
+        const ecoRes = applyRelatedDetailed(data, items.filter((it) => Number(it.n) <= split), 'economy', 0, { existing: existingFor(true) });
+        const worldRes = applyRelatedDetailed(data, items.filter((it) => Number(it.n) > split), 'world', split, { existing: existingFor(false) });
+        for (const [idx, c] of ecoRes.counts) counts.set(idx, c);
+        for (const [idx, c] of worldRes.counts) counts.set(idx + split, c);
+        const gained = ecoRes.applied + worldRes.applied;
+        const full = [...counts.values()].filter((c) => c >= 3).length;
+        console.log(`analyze-picks: related batched via ${model}, headlines with AI related stocks: ${counts.size}/${heads.length} (full 3: ${full}, short ${heads.length - full})`);
+        if (gained === 0) {
           console.log('analyze-picks: related batched response applied 0, excerpt:', text.slice(0, 200));
           exclude = [model]; // nothing applied: retry once with a different model
         }
@@ -506,22 +546,30 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
         break; // keep whatever applied; the rest keep rule-based stocks
       }
     }
-    return applied;
+    return counts.size;
   }
   let applied = 0;
   for (const key of ['economy', 'world']) {
     const items = data.sections?.[key]?.items || [];
     if (!items.length) continue;
-    let missing = items.map((_, i) => i);
+    const counts = new Map(); // headline index -> AI picks so far
     let exclude = [];
-    for (let attempt = 0; attempt < 2 && missing.length; attempt++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const short = items.map((_, i) => i).filter((i) => (counts.get(i) || 0) < 3);
+      if (!short.length) break;
       try {
-        const { text, model } = await callAI(buildPrompt(missing.map((i) => items[i]), attempt > 0), providers, timeoutMs, exclude);
+        const promptHeads = short.map((i) => ({
+          title: items[i].title,
+          need: 3 - (counts.get(i) || 0),
+          exclude: counts.get(i) ? items[i].relatedStocks.map((s) => s.name) : [],
+        }));
+        const { text, model } = await callAI(buildPrompt(promptHeads, attempt > 0), providers, timeoutMs, exclude);
         const parsed = extractJson(text);
-        const res = applyRelatedDetailed(data, remap(parsed?.items, missing), key, 0);
-        applied += res.applied;
-        missing = missing.filter((i) => !res.indexes.has(i));
-        console.log(`analyze-picks: related ${key} via ${model}, headlines with AI related stocks: ${items.length - missing.length}/${items.length} (missing ${missing.length})`);
+        const existing = new Map(short.filter((i) => counts.get(i)).map((i) => [i, items[i].relatedStocks]));
+        const res = applyRelatedDetailed(data, remap(parsed?.items, short), key, 0, { existing });
+        for (const [idx, c] of res.counts) counts.set(idx, c);
+        const full = [...counts.values()].filter((c) => c >= 3).length;
+        console.log(`analyze-picks: related ${key} via ${model}, headlines with AI related stocks: ${counts.size}/${items.length} (full 3: ${full}, short ${items.length - full})`);
         if (res.applied === 0) {
           console.log(`analyze-picks: related ${key} response applied 0, excerpt:`, text.slice(0, 200));
           exclude = [model]; // nothing applied: retry once with a different model
@@ -535,6 +583,7 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
         break;
       }
     }
+    applied += counts.size;
     await sleep(1000); // stay well under free-tier RPM
   }
   return applied;
