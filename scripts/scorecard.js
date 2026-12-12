@@ -8,6 +8,11 @@
 // 날짜 항목에 result로 남겨 누적 집계에 씁니다. 순수 함수만 있어
 // 단위 테스트가 쉽습니다.
 const PICK_SECTIONS = ['krStocks', 'usStocks', 'krEtfs', 'usEtfs'];
+// 규칙 스크리닝 섹션(저점 관찰·장기 가치)도 같은 방식으로 기록·채점합니다.
+// overall/누적은 기존 '내일 주목' 픽 기준을 유지하고, 스크리닝은
+// screenOverall로 따로 집계해 의미가 섞이지 않게 합니다.
+const SCREEN_SECTIONS = ['dipKr', 'dipUs', 'longKr', 'longUs'];
+const ALL_SECTIONS = [...PICK_SECTIONS, ...SCREEN_SECTIONS];
 const ARCHIVE_CAP = 30;
 const round2 = (v) => (v == null || !isFinite(v) ? null : Math.round(v * 100) / 100);
 
@@ -25,6 +30,12 @@ function buildArchiveEntry(date, sections) {
   const secs = {};
   for (const key of PICK_SECTIONS) {
     secs[key] = (sections?.[key]?.picks || [])
+      .filter((p) => p.symbol && p.price != null)
+      .slice(0, 20)
+      .map((p) => ({ symbol: p.symbol, name: p.name, score: p.score ?? null, price: p.price }));
+  }
+  for (const key of SCREEN_SECTIONS) {
+    secs[key] = (sections?.[key]?.items || [])
       .filter((p) => p.symbol && p.price != null)
       .slice(0, 20)
       .map((p) => ({ symbol: p.symbol, name: p.name, score: p.score ?? null, price: p.price }));
@@ -78,16 +89,19 @@ function computeScorecard(archive, today, priceBySymbol) {
   const entry = past[past.length - 1];
   const sections = {};
   const allRows = [];
-  for (const key of PICK_SECTIONS) {
+  const screenRows = [];
+  for (const key of ALL_SECTIONS) {
     const rows = (entry.sections?.[key] || []).map((p) => {
       const price = priceBySymbol[p.symbol] ?? null;
       const changePct = price != null && p.price ? round2(((price - p.price) / p.price) * 100) : null;
       return { symbol: p.symbol, name: p.name, score: p.score, prevPrice: p.price, price, changePct };
     });
     sections[key] = { ...statsOf(rows), items: rows };
-    allRows.push(...rows);
+    if (SCREEN_SECTIONS.includes(key)) screenRows.push(...rows);
+    else allRows.push(...rows);
   }
   const overall = statsOf(allRows);
+  const screenOverall = statsOf(screenRows);
   entry.result = { scoredOn: today, overall };
   // 누적: result가 남은 모든 날짜(오늘 채점한 것 포함)를 합산.
   const done = (archive || []).filter((e) => e.result?.overall?.count);
@@ -100,9 +114,9 @@ function computeScorecard(archive, today, priceBySymbol) {
     status: 'ready',
     date: entry.date,        // 픽을 고른 날짜
     scoredOn: today,         // 오늘 가격과 비교한 날짜
-    sections, overall,
+    sections, overall, screenOverall,
     cumulative: { days: done.length, count: cumCount, up: cumUp, upPct: cumCount ? round2((cumUp / cumCount) * 100) : null, avgChangePct: cumAvg },
   };
 }
 
-module.exports = { PICK_SECTIONS, ARCHIVE_CAP, kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, statsOf };
+module.exports = { PICK_SECTIONS, SCREEN_SECTIONS, ALL_SECTIONS, ARCHIVE_CAP, kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, statsOf };
