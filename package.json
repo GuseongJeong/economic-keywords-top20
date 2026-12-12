@@ -1,1 +1,15 @@
-{"description":"오늘의 경제 키워드 TOP 20 — 6개 섹션, 내일 주목 신호, 매일 새로고침 (Vercel + GitHub Actions)","engines":{"node":">=18"},"name":"economic-keywords-top20","private":true,"scripts":{"analyze-picks":"node scripts/analyze-picks.js public/data.json","fetch-data":"node scripts/fetch-data.js public/data.json","serve":"npx --yes serve -l 3000 .","test":"node scripts/fetch-data.js /tmp/test-data.json && node scripts/analyze-picks.js /tmp/test-data.json && node -e \"const d=require('/tmp/test-data.json'); const assert=require('assert'); assert(Object.keys(d.sections).length===6); for(const s of Object.values(d.sections)) assert(s.items.length>=1, 'empty section'); for(const k of ['krStocks','usStocks','krEtfs','usEtfs']) assert(d.sections[k].picks.length>=1, 'empty picks '+k); assert(d.picksSource==='rule', 'no-key run must keep rule picks'); console.log('test ok: 6 sections, items:', Object.values(d.sections).map(s=>s.items.length).join(','), 'picksSource:', d.picksSource)\""},"version":"2.0.0"}
+{
+  "description": "오늘의 경제 키워드 TOP 20 — 6개 섹션, 내일 주목 신호, 매일 새로고침 (Vercel + GitHub Actions)",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "economic-keywords-top20",
+  "private": true,
+  "scripts": {
+    "analyze-picks": "node scripts/analyze-picks.js public/data.json",
+    "fetch-data": "node scripts/fetch-data.js public/data.json",
+    "serve": "npx --yes serve -l 3000 .",
+    "test": "node scripts/fetch-data.js /tmp/test-data.json && node scripts/analyze-picks.js /tmp/test-data.json && node -e \"const d=require('/tmp/test-data.json'); const assert=require('assert'); assert(Object.keys(d.sections).length===10); for(const s of Object.values(d.sections)) assert(s.items.length>=1, 'empty section'); for(const k of ['krStocks','usStocks','krEtfs','usEtfs']) assert(d.sections[k].picks.length>=1, 'empty picks '+k); assert(d.picksSource==='rule', 'no-key run must keep rule picks'); console.log('test ok: 10 sections, items:', Object.values(d.sections).map(s=>s.items.length).join(','), 'picksSource:', d.picksSource)\""
+  },
+  "version": "2.0.0"
+}
