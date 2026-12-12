@@ -44,16 +44,20 @@ h1{font-size:30px;font-weight:900;line-height:1.3;margin:6px 0 8px}
 .sub b{color:var(--up)}
 .basis{font-size:14px;color:var(--dim);margin:8px 0 0}
 button.refresh{flex:none;border:none;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:8px 16px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
-.tabs button{border:none;background:var(--surface);color:var(--dim);padding:10px 8px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit}
-.tabs button.active{background:var(--accent);color:var(--on-accent)}
+.viewnav{display:flex;gap:4px;background:var(--surface);border-radius:999px;padding:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+.viewnav::-webkit-scrollbar{display:none}
+.viewnav button{flex:1 0 auto;border:none;background:transparent;padding:10px 12px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;color:var(--dim);white-space:nowrap}
+.viewnav button.active{background:var(--accent);color:var(--on-accent)}
+.viewnav button.active-pick{background:var(--up);color:#ffffff}
+.subnav{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:none;border:1px solid var(--border);background:var(--bg);color:var(--dim);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
+.subnav button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:8px 0}
+.metric{font-size:13px;color:var(--dim);line-height:1.6}
+.metric b{color:var(--text);font-variant-numeric:tabular-nums}
 h2.sec-title{font-size:20px;font-weight:900;margin:20px 0 4px}
 .sec-meta{font-size:14px;color:var(--dim);line-height:1.6;margin:0 0 16px}
-.toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border-radius:999px;padding:4px;margin-bottom:16px}
-.toggle button{border:none;background:transparent;padding:10px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;color:var(--dim)}
-.toggle button.active-today{background:var(--accent);color:var(--on-accent)}
-.toggle button.active-pick{background:var(--up);color:#ffffff}
-.toggle button.pick{color:var(--up)}
 .item{border-bottom:1px solid var(--border)}
 .row{display:block;width:100%;text-align:left;background:none;border:none;padding:12px 0;cursor:pointer;font-family:inherit;color:inherit}
 .row-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -184,13 +188,10 @@ button.share{border:1px solid var(--border);border-radius:999px;background:var(-
   <div id="flowLine"></div>
   <div id="schedule"></div>
   <div id="sectors"></div>
-  <div class="tabs" id="tabs"></div>
+  <nav class="viewnav" id="viewNav" aria-label="보기 방식"></nav>
+  <div class="subnav" id="subNav" aria-label="세부 분류"></div>
   <h2 class="sec-title" id="sectionTitle"></h2>
   <p class="sec-meta" id="sectionMeta"></p>
-  <div class="toggle" id="toggle" style="display:none">
-    <button id="btnToday" class="active-today">오늘의 TOP 20</button>
-    <button id="btnPick" class="pick">내일 주목 TOP 20</button>
-  </div>
   <div id="list"></div>
   <p class="foot-note" id="footNote"></p>
   <div id="scorecard"></div>
@@ -201,6 +202,7 @@ button.share{border:1px solid var(--border);border-radius:999px;background:var(-
     <p>상단 시장 지표(코스피·코스닥·S&amp;P 500·나스닥·환율·VIX·미국 10년물·유가·금)와 ‘오늘의 3줄 브리핑’은 같은 새로고침 시점의 값입니다. 브리핑은 AI가 쓰거나, AI를 쓸 수 없으면 지표와 헤드라인을 규칙으로 조합해 만듭니다. ‘어제 픽 성적표’는 전날 주목 종목이 오늘 어떻게 됐는지를 떨어진 종목까지 포함해 그대로 집계한 관찰 기록으로, 수익률이 아닙니다.</p>
     <p>‘오늘의 일정’은 국내 공모주(네이버 증권)와 미국 실적·경제지표·배당락(Nasdaq 캘린더)을 모아 보여줍니다. 국내 실적·배당 일정은 아직 넣지 못했어요. ‘수급’은 국내 시총 TOP 20 종목의 외국인·기관 순매수 합산(종가×수량 근사, 전일 확정치)이며, 시장 전체 수급이 아닙니다.</p>
     <p>‘업종·테마와 시장 폭’은 네이버 증권의 업종·테마 등락률 순위와 코스피·코스닥 상승/하락/보합 종목수(ETF·ETN 포함)입니다. 종목 옆 별(☆)을 누르면 ‘내 관심종목’에 담기며, 이 기기의 브라우저에만 저장됩니다(서버에 보내지 않아요). 오늘 목록에 없는 관심종목은 가격을 표시하지 않습니다. 브리핑 아래 카드(관심종목·수급·일정·업종·테마·성적표)는 제목을 눌러 펼칠 수 있고, 펼친 상태는 이 기기에 기억됩니다.</p>
+    <p>‘저점 근접 · 반등 관찰’과 ‘장기 가치 관찰’은 AI 추천이 아니라 공개된 숫자로 거르는 규칙 스크리닝입니다. 저점 관찰은 52주 최저가와의 거리·고점 대비 낙폭·거래량·수급으로, 장기 가치는 PER·PBR·배당수익률·수급·시가총액으로 점수를 매기며, 공식은 각 섹션 제목 아래에 적어 두었습니다. 지표는 네이버 증권 종목 정보 기준입니다. 이 종목들도 ‘어제 픽 성적표’에 함께 기록해 다음 날 등락을 그대로 공개합니다.</p>
     <p>국내주식 순위는 네이버 증권 실시간 시세를 바탕으로 한 시가총액 상위입니다. 시총은 현재가 × 상장주식수로 계산합니다. 해외주식·ETF 시총(달러)은 네이버 해외주식 시세의 시가총액 값을 씁니다. 네이버는 공식 금융 API가 없어서 사이트 내부 주소를 쓰기 때문에, 가져오지 못하면 시총을 ‘확인 불가’로 표기합니다. 가격은 실시간 체결가와 다를 수 있습니다.</p>
   </details>
   <aside class="caution" role="note">
@@ -208,6 +210,7 @@ button.share{border:1px solid var(--border);border-radius:999px;background:var(-
     <ul>
       <li>주목 점수는 종목끼리 비교한 상대 점수예요. AI 분석은 상승을 보장하지 않으니 참고만 하고, 투자 판단은 본인 책임이에요.</li>
       <li>이 페이지의 ‘내일 주목’은 <b>오를 가능성을 보여주는 신호</b>일 뿐, 내일 상승을 <b>보장하지 않습니다</b>. 투자 권유가 아니며, 투자 판단과 그에 따른 책임은 <b>본인에게 있습니다</b>.</li>
+      <li>‘저점 근접’과 ‘저평가’는 그만큼 떨어졌거나 실적이 나빠졌다는 뜻일 수 있어요. 추가 하락 가능성을 배제하지 않으니 근거 숫자를 직접 확인하세요.</li>
       <li>가격·뉴스는 표시된 출처·시간 기준이며, 실시간 체결가와 다를 수 있습니다.</li>
     </ul>
   </aside>
@@ -219,12 +222,26 @@ const SECTIONS = [
   {key:'usStocks', label:'해외주식', hasPick:true, titleToday:'오늘의 해외주식 (미장)', titlePick:'내일 주목 해외주식 TOP 20', meta:'거래량 상위 20 · 가장 최근 미국장 기준 · Yahoo Finance', source:'yahoo'},
   {key:'krEtfs', label:'ETF 국장', hasPick:true, titleToday:'오늘의 ETF (국장)', titlePick:'내일 주목 ETF (국장) TOP 20', meta:'거래대금 상위 20 · 네이버 금융', source:'naver'},
   {key:'usEtfs', label:'ETF 미장', hasPick:true, titleToday:'오늘의 ETF (미장)', titlePick:'내일 주목 ETF (미장) TOP 20', meta:'거래량 상위 20 · 가장 최근 미국장 기준 · Yahoo Finance', source:'yahoo'},
+  {key:'dipKr', label:'국장', kind:'screen', scoreLabel:'관찰 점수', titleToday:'저점 근접 · 반등 관찰 (국장)', meta:'52주 저점에 가깝고 낙폭이 큰 국내 종목 · 규칙 스크리닝', source:'naver'},
+  {key:'dipUs', label:'미장', kind:'screen', scoreLabel:'관찰 점수', titleToday:'저점 근접 · 반등 관찰 (미장)', meta:'52주 저점에 가깝고 낙폭이 큰 해외 종목 · 규칙 스크리닝', source:'yahoo'},
+  {key:'longKr', label:'국장', kind:'screen', scoreLabel:'가치 점수', titleToday:'장기 가치 관찰 (국장)', meta:'PER·PBR·배당으로 본 국내 저평가 종목 · 규칙 스크리닝', source:'naver'},
+  {key:'longUs', label:'미장', kind:'screen', scoreLabel:'가치 점수', titleToday:'장기 가치 관찰 (미장)', meta:'PER·PBR·배당으로 본 해외 저평가 종목 · 규칙 스크리닝', source:'yahoo'},
   {key:'economy', label:'경제 키워드', hasPick:false, titleToday:'오늘의 경제 키워드', meta:'연합뉴스 경제 기사 헤드라인에서 뽑은 키워드 20 · 누르면 관련주·관련 영상 표시', source:'yna'},
   {key:'world', label:'세계 뉴스', hasPick:false, titleToday:'오늘의 세계 주요 뉴스', meta:'연합뉴스 세계 기사 중 주요 20건 · 누르면 관련주·관련 영상 표시', source:'yna'},
 ];
+// 보기 방식: 위쪽 큰 분류를 고르고, 아래 작은 분류로 좁혀요.
+const VIEWS = [
+  {key:'today', label:'오늘의 시장', subs:['krStocks','usStocks','krEtfs','usEtfs']},
+  {key:'pick', label:'내일 주목', subs:['krStocks','usStocks','krEtfs','usEtfs']},
+  {key:'dip', label:'저점 관찰', subs:['dipKr','dipUs']},
+  {key:'long', label:'장기 가치', subs:['longKr','longUs']},
+  {key:'news', label:'뉴스', subs:['economy','world']},
+];
+const SUB_LABELS = {krStocks:'국내주식', usStocks:'해외주식', krEtfs:'ETF 국장', usEtfs:'ETF 미장', dipKr:'국장', dipUs:'미장', longKr:'국장', longUs:'미장', economy:'경제 키워드', world:'세계 뉴스'};
 const PICK_META_AI = 'AI 분석 · 뉴스 재료, 테마, 실적, 세계 동향, 거래대금을 종합해 내일 오를 가능성이 상대적으로 높은 순';
 const PICK_META_RULE = '거래량·상승 흐름·뉴스를 종합해 내일 오를 가능성이 상대적으로 높은 순';
 const FOOT_TODAY = '순위를 누르면 자세한 내용과 원문 링크가 펼쳐져요. 빨간색은 상승, 파란색은 하락이에요. 투자 판단은 본인 책임이에요.';
+const FOOT_SCREEN = '종목을 누르면 근거 숫자와 리스크가 펼쳐져요. 점수는 공개된 공식으로 계산한 상대 점수이며, 저점 근접·저평가는 추가 하락 가능성을 배제하지 않아요. 투자 판단은 본인 책임이에요.';
 const FOOT_PICK = '종목을 누르면 왜 주목했는지 근거와 리스크, 관련 뉴스가 펼쳐져요. 주목 점수는 종목끼리 비교한 상대 점수예요. AI 분석은 상승을 보장하지 않으니 참고만 하고, 투자 판단은 본인 책임이에요.';
 const FALLBACK = { generatedAtKST:'연결 실패 — 기본 목록', picksSource:'rule', sources:{stocks:'Yahoo Finance', news:'연합뉴스 RSS'},
   sections: Object.fromEntries(SECTIONS.map(s=> [s.key, {title:s.label, items: [], picks: []}])) };
@@ -234,7 +251,13 @@ const NAME_ONLY = {
   krEtfs:['KODEX 200','TIGER 200','KODEX 레버리지','KODEX 코스닥150레버리지','KODEX 인버스','KODEX 코스닥150','KODEX 반도체','KODEX 은행','KOSEF 200','TIGER 코스닥150'],
   usEtfs:['SPDR S&P 500','Invesco QQQ','Vanguard S&P 500','iShares Russell 2000','SPDR Dow Jones','Vanguard Total Stock','ARK Innovation','Technology Select','Financial Select','Energy Select'],
 };
-let data = null, cur = 'krStocks', mode = 'today';
+let data = null, view = 'today', cur = 'krStocks';
+const mode = () => view === 'pick' ? 'pick' : 'today';
+try {
+  const savedView = JSON.parse(localStorage.getItem('econ-view-v1') || 'null');
+  if (savedView && VIEWS.some(v=>v.key===savedView.view && v.subs.includes(savedView.cur))) { view = savedView.view; cur = savedView.cur; }
+} catch(e){}
+function saveView(){ try { localStorage.setItem('econ-view-v1', JSON.stringify({view, cur})); } catch(e){} }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const fmtNum = n => n==null ? '확인 불가' : Number(n).toLocaleString('ko-KR');
@@ -291,7 +314,8 @@ function sourceUrl(it){
   if (it.symbol.endsWith('.KS') || it.symbol.endsWith('.KQ')) return `https://finance.naver.com/item/main.naver?code=${codeOf(it.symbol)}`;
   return `https://finance.yahoo.com/quote/${encodeURIComponent(it.symbol)}`;
 }
-function sourceLabel(secKey){
+function sourceLabel(secKey, it){
+  if (it?.symbol && /\.(KS|KQ)$/.test(it.symbol)) return '네이버 증권에서 보기';
   const s = SECTIONS.find(x=>x.key===secKey);
   return s?.source==='naver' ? '네이버 증권에서 보기' : s?.source==='yahoo' ? 'Yahoo Finance에서 보기' : null;
 }
@@ -329,6 +353,11 @@ function preserveDaily(prevData){
   if ((!data.schedule || !(data.schedule.events||[]).length) && prevData.schedule) data.schedule = prevData.schedule;
   if (!data.investorFlow && prevData.investorFlow) data.investorFlow = prevData.investorFlow;
   if (!data.sectors && prevData.sectors) data.sectors = prevData.sectors;
+  for (const k of ['dipKr','dipUs','longKr','longUs']) {
+    if ((!data.sections?.[k]?.items?.length) && prevData.sections?.[k]?.items?.length) {
+      data.sections[k] = prevData.sections[k];
+    }
+  }
 }
 function fmtCtxValue(it){
   const dec = it.decimals ?? 2;
@@ -379,7 +408,7 @@ function fmtSignedJo(n){
   return `${sign}${Math.round(a).toLocaleString()}원`;
 }
 const fmtPct1 = n => n==null ? '' : Math.abs(n).toFixed(1) + '%';
-const SCORE_LABELS = {krStocks:'국내주식', usStocks:'해외주식', krEtfs:'ETF 국장', usEtfs:'ETF 미장'};
+const SCORE_LABELS = {krStocks:'국내주식', usStocks:'해외주식', krEtfs:'ETF 국장', usEtfs:'ETF 미장', dipKr:'저점 관찰 국장', dipUs:'저점 관찰 미장', longKr:'장기 가치 국장', longUs:'장기 가치 미장'};
 function fmtSignedPct(n){ return n==null ? '확인 불가' : `${n>0?'+':''}${Number(n).toFixed(2)}%`; }
 
 function fmtEok(n){ if(n==null) return '확인 불가'; const e=Math.round(n/1e8); return `${e>0?'+':''}${e.toLocaleString()}억원`; }
@@ -427,7 +456,7 @@ function renderWatchlist(){
   const el = $('#watchlist');
   if (!watchlist.length) { el.innerHTML = ''; return; }
   const bySymbol = {};
-  for (const k of ['krStocks','usStocks','krEtfs','usEtfs']) {
+  for (const k of ['krStocks','usStocks','krEtfs','usEtfs','dipKr','dipUs','longKr','longUs']) {
     for (const it of [...(data.sections?.[k]?.items||[]), ...(data.sections?.[k]?.picks||[])]) {
       if (it.symbol && !bySymbol[it.symbol]) bySymbol[it.symbol] = it;
     }
@@ -490,15 +519,24 @@ function renderScorecard(){
     const s = sc.sections?.[k]; if (!s || !s.count) return '';
     return `<div class="score-row"><span class="score-label">${SCORE_LABELS[k]}</span><span class="score-vals">상승 ${s.up}/${s.count} (${s.upPct==null?'확인 불가':s.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(s.avgChangePct)}">${fmtSignedPct(s.avgChangePct)}</span></span></div>`;
   }).join('');
+  const so = sc.screenOverall;
+  const screenLine = so?.count ? `<p class="score-note">저점 관찰·장기 가치 종목은 상승 ${so.up}/${so.count}종목 (${so.upPct==null?'확인 불가':so.upPct.toFixed(1)+'%'}) · 평균 ${fmtSignedPct(so.avgChangePct)}였어요.</p>` : '';
   const cum = sc.cumulative?.days ? `<p class="score-note">누적 ${sc.cumulative.days}일 · 총 ${sc.cumulative.count}종목 중 상승 ${sc.cumulative.up}종목 (${sc.cumulative.upPct==null?'확인 불가':sc.cumulative.upPct.toFixed(1)+'%'}) · 평균 ${fmtSignedPct(sc.cumulative.avgChangePct)}</p>` : '';
   const top = (sc.sections?.krStocks?.items||[]).slice(0,5).map(p=>`${esc(p.name)} <span class="${cls(p.changePct)}">${arrow(p.changePct)} ${fmtPct(p.changePct)}</span>`).join(' · ');
   const summary = `${esc(sc.date)} 픽 상승 <b>${o.up}/${o.count}종목</b> (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span>`;
-  $('#scorecard').innerHTML = accHtml('scorecard', '어제 픽 성적표', summary, `<p class="score-overall">${esc(sc.date)} 주목 종목의 오늘 등락이에요. 전체 상승 ${o.up}/${o.count}종목 (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span></p>${rows}${top?`<div class="score-top">국내 주목 상위 5: ${top}</div>`:''}${cum}<p class="score-note">떨어진 종목도 빼지 않고 그대로 집계한 관찰 기록이에요. 수익률이 아니며, 과거 등락이 내일 상승을 보장하지 않아요. 투자 판단은 본인 책임이에요.</p>`);
+  $('#scorecard').innerHTML = accHtml('scorecard', '어제 픽 성적표', summary, `<p class="score-overall">${esc(sc.date)} 주목 종목의 오늘 등락이에요. 전체 상승 ${o.up}/${o.count}종목 (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span></p>${rows}${top?`<div class="score-top">국내 주목 상위 5: ${top}</div>`:''}${screenLine}${cum}<p class="score-note">떨어진 종목도 빼지 않고 그대로 집계한 관찰 기록이에요. 수익률이 아니며, 과거 등락이 내일 상승을 보장하지 않아요. 투자 판단은 본인 책임이에요.</p>`);
 }
 function render(){
-  const sec = data.sections[cur];
+  // 구 데이터(새 섹션 없음)에서는 해당 보기 방식을 숨겨요.
+  const availViews = VIEWS.filter(v=>v.subs.some(k=>data.sections?.[k]));
+  if (!availViews.some(v=>v.key===view)) { view = 'today'; cur = 'krStocks'; }
+  const viewDef = availViews.find(v=>v.key===view);
+  const availSubs = viewDef.subs.filter(k=>data.sections?.[k]);
+  if (!availSubs.includes(cur)) cur = availSubs[0];
+  const sec = data.sections[cur] || {items:[]};
   const secDef = SECTIONS.find(s=>s.key===cur);
-  const isPick = secDef.hasPick && mode==='pick';
+  const isPick = view==='pick';
+  const isScreen = secDef.kind==='screen';
   $('#refreshBtn').textContent = '새로고침';
   $('#refreshBtn').disabled = false;
   $('#dataInfo').textContent = fmtBasis(data.generatedAtKST);
@@ -509,19 +547,24 @@ function render(){
   renderSchedule();
   renderSectors();
   renderScorecard();
+  $('#viewNav').innerHTML = availViews.map(v=>`<button data-v="${v.key}" class="${v.key===view?(v.key==='pick'?'active-pick':'active'):''}" aria-pressed="${v.key===view}">${v.label}</button>`).join('');
+  document.querySelectorAll('#viewNav button').forEach(b=>b.onclick=()=>{
+    view = b.dataset.v;
+    const subs = VIEWS.find(v=>v.key===view).subs.filter(k=>data.sections?.[k]);
+    // 시장 분류(국내/해외/ETF)는 오늘의 시장 <-> 내일 주목 사이에서 유지해요.
+    if (!subs.includes(cur)) cur = subs[0];
+    saveView(); render();
+  });
+  $('#subNav').innerHTML = availSubs.map(k=>`<button data-k="${k}" class="${k===cur?'active':''}" aria-pressed="${k===cur}">${SUB_LABELS[k]}</button>`).join('');
+  document.querySelectorAll('#subNav button').forEach(b=>b.onclick=()=>{cur=b.dataset.k; saveView(); render();});
   $('#sectionTitle').textContent = isPick ? secDef.titlePick : secDef.titleToday;
   let meta = secDef.meta;
   if (isPick) meta = ((data.picksSource==='gemini'||data.picksSource==='groq') ? PICK_META_AI : PICK_META_RULE);
-  if (sec.sort && !isPick) meta = `${sec.sort} 20 · ${meta}`;
+  if (isScreen && sec.method) meta = sec.method + (sec.screened ? ` 후보 ${sec.screened}종목 중 상위 ${(sec.items||[]).length}개예요.` : '');
+  if (sec.sort && !isPick && !isScreen) meta = `${sec.sort} 20 · ${meta}`;
   if (sec.orderingNote && !isPick) meta += ` — ${sec.orderingNote}`;
   $('#sectionMeta').textContent = meta;
-  $('#footNote').textContent = isPick ? FOOT_PICK : FOOT_TODAY;
-  const hasPick = secDef.hasPick;
-  $('#toggle').style.display = hasPick ? 'grid' : 'none';
-  $('#btnToday').classList.toggle('active-today', mode==='today');
-  $('#btnPick').classList.toggle('active-pick', mode==='pick');
-  $('#tabs').innerHTML = SECTIONS.map(s=>`<button data-k="${s.key}" class="${s.key===cur?'active':''}">${s.label}</button>`).join('');
-  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.k; mode='today'; render();});
+  $('#footNote').textContent = isPick ? FOOT_PICK : isScreen ? FOOT_SCREEN : FOOT_TODAY;
   const list = isPick ? (sec.picks||[]) : (sec.items||[]);
   $('#list').innerHTML = list.length ? list.map((it,i)=>rowHtml(it,i,isPick)).join('') : '<p class="empty">표시할 항목이 없습니다. 새로고침을 눌러 다시 시도해주세요.</p>';
   document.querySelectorAll('.row').forEach(el=>{
@@ -557,13 +600,41 @@ function rowHtml(it,i,isPick){
     metaHtml = `<div class="row-meta">시총 ${fmtBig(it.marketCap, it.currency)} · 거래대금 ${fmtBig(it.tradingValue, it.currency)}${it.investorFlow?.doubleBuy?' · <span class="flow-badge">외국인·기관 쌍끌이 매수</span>':''}</div>`;
   }
   const url = sourceUrl(it);
+  const secDef2 = SECTIONS.find(x=>x.key===cur);
+  if (secDef2.kind==='screen' && it.score!=null) {
+    const m = it.metrics || {};
+    const tags = (it.tags||[]).join(' · ');
+    const isDip = cur==='dipKr' || cur==='dipUs';
+    const summary = isDip
+      ? `52주 최저 대비 ${m.posFromLowPct==null?'확인 불가':'+'+m.posFromLowPct+'%'} · 고점 대비 ${m.drawdownPct==null?'확인 불가':m.drawdownPct+'%'}${m.volRatio!=null?` · 거래량 ${m.volRatio}배`:''}`
+      : `PER ${m.per==null?'확인 불가':m.per+'배'} · PBR ${m.pbr==null?'확인 불가':m.pbr+'배'} · 배당 ${m.dividendYield==null?'확인 불가':m.dividendYield+'%'}`;
+    const flowTxt = m.flow ? `외국인 ${fmtSignedJo(m.flow.foreignValue)} · 기관 ${fmtSignedJo(m.flow.organValue)} (${esc(m.flow.date||'')} 확정)` : '해외 종목은 수급 미제공';
+    const metricRows = isDip
+      ? [['52주 최저가', m.low52==null?'확인 불가':fmtPrice({price:m.low52,currency:it.currency})],
+         ['52주 최고가', m.high52==null?'확인 불가':fmtPrice({price:m.high52,currency:it.currency})],
+         ['최저가 대비', m.posFromLowPct==null?'확인 불가':'+'+m.posFromLowPct+'%'],
+         ['고점 대비 낙폭', m.drawdownPct==null?'확인 불가':m.drawdownPct+'%'],
+         ['거래량 배수', m.volRatio==null?'확인 불가':m.volRatio+'배'],
+         ['PER · PBR', `${m.per==null?'확인 불가':m.per+'배'} · ${m.pbr==null?'확인 불가':m.pbr+'배'}`]]
+      : [['PER', m.per==null?'확인 불가':m.per+'배'+(m.perAsOf?` (${esc(m.perAsOf)} 기준)`:'')],
+         ['PBR', m.pbr==null?'확인 불가':m.pbr+'배'],
+         ['배당수익률', m.dividendYield==null?'확인 불가':m.dividendYield+'%'],
+         ['시가총액', fmtBig(it.marketCap, it.currency)],
+         ['52주 최저 대비', m.posFromLowPct==null?'확인 불가':'+'+m.posFromLowPct+'%'],
+         ['수급', flowTxt]];
+    const newsLines = (it.relatedNews||[]).map(n=>`<p>관련 뉴스: <a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></p>`).join('');
+    const detailInner = `<span class="badge">규칙 스크리닝</span><p>${esc(it.reason||'')}</p><div class="metric-grid">${metricRows.map(([k,v])=>`<span class="metric">${k} <b>${v}</b></span>`).join('')}</div>${isDip?`<p>수급: ${flowTxt}</p>`:''}${it.risk?`<p>리스크: ${esc(it.risk)}</p>`:''}${newsLines}${url?`<a class="srcbtn" href="${url}" target="_blank" rel="noopener">${sourceLabel(cur, it)}</a>`:''}`;
+    const watchedS = it.symbol ? isWatched(it.symbol) : false;
+    const starS = it.symbol ? `<button class="star${watchedS?' on':''}" data-star="${esc(it.symbol)}" data-name="${esc(title)}" aria-label="${esc(title)} 관심종목 ${watchedS?'빼기':'담기'}" aria-pressed="${watchedS}">${watchedS?'★':'☆'}</button>` : '';
+    return `<div class="item"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="row-top"><div class="row-left"><span class="rank${i<3?' top3':''}">${i+1}</span><span class="row-body"><span class="name">${esc(title)}</span>${sub?`<div class="row-sub">${esc(sub)}</div>`:''}<div class="row-score">${secDef2.scoreLabel} ${it.score}${tags?' · '+esc(tags):''}</div><div class="row-meta">${summary}</div></span></div><div class="row-right">${priceHtml}</div>${starS}</div></div><div class="detail" style="display:none">${detailInner}</div></div>`;
+  }
   let detailInner = '';
   if (isPick && it.score!=null) {
     const badge = `<span class="badge">${(data.picksSource==='gemini'||data.picksSource==='groq')?'AI 분석':'규칙 신호'}</span>`;
     const newsLines = (it.relatedNews||[]).map(n=>`<p>관련 뉴스: <a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></p>`).join('');
-    detailInner = `${badge}<p>${esc(it.reason||'')}</p>${it.risk?`<p>리스크: ${esc(it.risk)}</p>`:''}${newsLines}${url?`<a class="srcbtn" href="${url}" target="_blank" rel="noopener">${sourceLabel(cur)}</a>`:''}`;
+    detailInner = `${badge}<p>${esc(it.reason||'')}</p>${it.risk?`<p>리스크: ${esc(it.risk)}</p>`:''}${newsLines}${url?`<a class="srcbtn" href="${url}" target="_blank" rel="noopener">${sourceLabel(cur, it)}</a>`:''}`;
   } else {
-    detailInner = url ? `<a class="srcbtn" href="${url}" target="_blank" rel="noopener">${sourceLabel(cur)}</a>` : '';
+    detailInner = url ? `<a class="srcbtn" href="${url}" target="_blank" rel="noopener">${sourceLabel(cur, it)}</a>` : '';
   }
   const watched = it.symbol ? isWatched(it.symbol) : false;
   const starHtml = it.symbol ? `<button class="star${watched?' on':''}" data-star="${esc(it.symbol)}" data-name="${esc(title)}" aria-label="${esc(title)} 관심종목 ${watched?'빼기':'담기'}" aria-pressed="${watched}">${watched?'★':'☆'}</button>` : '';
@@ -584,8 +655,6 @@ function newsRowHtml(it,i){
   const detailInner = `${it.summary?`<p>${esc(it.summary)}</p>`:''}${related?`<p>관련주: ${related}</p>`:'<p>관련주는 확인되지 않았습니다.</p>'}${ytHtml}${it.link?`<a class="srcbtn" href="${esc(it.link)}" target="_blank" rel="noopener">${linkLabel}</a>`:''}`;
   return `<div class="item"><div class="row" role="button" tabindex="0" aria-expanded="false"><div class="row-top"><div class="row-left"><span class="rank${i<3?' top3':''}">${i+1}</span><span class="row-body"><span class="news-title">${esc(title)}</span>${sub}<div class="row-meta">${meta}</div></span></div></div></div><div class="detail" style="display:none">${detailInner}</div></div>`;
 }
-$('#btnToday').onclick=()=>{mode='today';render()};
-$('#btnPick').onclick=()=>{mode='pick';render()};
 $('#refreshBtn').onclick=()=>loadData(true);
 $('#shareBtn').onclick=async()=>{
   const url = 'https://economic-keywords-top20.vercel.app/';
