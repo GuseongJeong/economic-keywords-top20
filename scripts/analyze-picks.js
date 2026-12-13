@@ -380,7 +380,9 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
   }
 
   // One-sentence summaries for economy/world news (only if AI picks worked).
-  if (aiCount > 0) try {
+  // Batched (api/data.js, ~9s deadline): skip summaries so the keyword
+  // extraction — the site's hero — gets its AI call within budget.
+  if (aiCount > 0 && !batchAll) try {
     const newsItems = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
     if (newsItems.length) {
       const prompt = `아래 연합뉴스 제목 40개를 각각 40자 이내 한국어 한 문장으로 요약해주세요. 제목에 없는 내용을 지어내지 마세요. JSON만 출력하세요. 형식: {"summaries":["요약1","요약2",...]} 제목 순서와 개수를 그대로 유지하세요.\n${newsItems.slice(0, 40).map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
