@@ -150,8 +150,8 @@ module.exports = async (req, res) => {
       try {
         const { analyzePicks } = require('../scripts/analyze-picks.js');
         const deadline = Promise.race([
-          analyzePicks(data, process.env.GEMINI_API_KEY, { batchAll: true, timeoutMs: 8000, groqApiKey: process.env.GROQ_API_KEY }),
-          new Promise((_, rej) => setTimeout(() => rej(new Error('ai timeout')), 9000)),
+          analyzePicks(data, process.env.GEMINI_API_KEY, { batchAll: true, timeoutMs: 12000, groqApiKey: process.env.GROQ_API_KEY }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('ai timeout')), 30000)),
         ]);
         await deadline;
       } catch (e) { /* keep rule-based picks */ }
