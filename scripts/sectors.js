@@ -88,7 +88,7 @@ async function fetchSectors({ timeoutMs = 6000 } = {}) {
     theme,
     breadth: (kospi || kosdaq) ? { kospi, kosdaq } : null,
     source: '네이버 증권',
-    note: '업종·테마 등락률은 구성 종목 평균 기준, 시장 폭은 ETF·ETN을 포함한 상장 종목수 기준이에요.',
+    note: '업종·테마 등락은 그 업종 종목들의 평균이에요.',
   };
   console.log(`sectors: industry ${industry ? industry.top.length + '+' + industry.bottom.length : 0}, theme ${theme ? theme.top.length + '+' + theme.bottom.length : 0}, breadth kospi ${kospi ? `${kospi.up}/${kospi.down}/${kospi.flat}` : '-'} kosdaq ${kosdaq ? `${kosdaq.up}/${kosdaq.down}/${kosdaq.flat}` : '-'}`);
   return out;
