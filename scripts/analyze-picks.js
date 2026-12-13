@@ -34,6 +34,7 @@
 // No dependencies, Node 18+ (global fetch).
 const fs = require('fs');
 const { RELATED_UNIVERSE, RELATED_BY_SYMBOL } = require('./related-universe');
+const { validKeywords } = require('./today-keywords');
 
 const DEFAULT_MODELS = [
   // 2026-12-12: gemini-3.5-flash-lite is the only model verified to answer
@@ -402,6 +403,14 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
     if (relatedCount > 0) console.log(`analyze-picks: AI related stocks applied to ${relatedCount} headlines`);
   } catch (e) { console.log('analyze-picks: related stocks skipped:', String(e).slice(0, 200)); }
 
+  // 오늘의 키워드 TOP 5-7: the site's identity (two-tab redesign).
+  // Rule fallback already sits in data.todayKeywords (fetch-data /
+  // api/data); this only overwrites it on a valid AI answer.
+  let keywordsApplied = 0;
+  try {
+    keywordsApplied = await analyzeKeywords(data, { timeoutMs, providers });
+  } catch (e) { console.log('analyze-picks: keywords skipped:', String(e).slice(0, 200)); }
+
   // 오늘의 3줄 브리핑: one small AI call from market context + headlines
   // + top picks. fetch-data.js / api/data.js already put a rule-based
   // briefing in the data; this only overwrites it on a valid AI answer,
@@ -411,7 +420,40 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
   try {
     briefingApplied = await analyzeBriefing(data, { timeoutMs, providers });
   } catch (e) { console.log('analyze-picks: briefing skipped:', String(e).slice(0, 200)); }
-  return aiCount + relatedCount + briefingApplied;
+  return aiCount + relatedCount + briefingApplied + keywordsApplied;
+}
+
+// 오늘의 키워드: extract TOP 5-7 keywords from today's 40 headlines.
+// Plain-language why for beginners, related stocks only from the
+// candidate universe (validated in today-keywords.js), observation
+// language only. Returns 1 when applied, 0 when the rule fallback stays.
+async function analyzeKeywords(data, opts = {}) {
+  const timeoutMs = opts.timeoutMs || 15000;
+  const providers = opts.providers || makeProviders(null, null);
+  const heads = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
+  if (heads.length < 5) return 0;
+  const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
+  const prompt = `당신은 주식 초보자에게 오늘의 경제를 쉽게 설명하는 편집자입니다. 아래 연합뉴스 제목 40개에서 오늘 가장 중요한 경제 키워드 5~7개를 뽑아주세요.
+규칙:
+- 키워드는 짧은 명사구로 쓰세요. 예: 반도체, 금리 인하, 원전 수출, 관세. 인사·행사 같은 경제와 무관한 제목은 무시하세요.
+- why는 주식 초보자도 이해하게 쉬운 말 1~2문장으로, 왜 오늘 이 키워드가 뜨는지와 주식시장과 어떻게 연결되는지 설명하세요. 전문용어를 쓰면 바로 풀어주세요.
+- 관련 종목은 반드시 아래 후보 목록에서만, 키워드마다 정확히 3개씩 고르세요. 목록에 없는 종목은 절대 쓰지 마세요. 직접 관련이 약하면 간접 영향을 분석하되 reason을 '간접 영향: '으로 시작하세요.
+- 관찰·가능성 언어로만 쓰세요. 매수/매도 권유, 추천, 상승 보장, 단정 표현은 금지입니다. 제목에 없는 사실을 지어내지 마세요.
+- heat는 오늘 주목도 1~100 상대 점수, headlineIndexes는 근거가 된 제목 번호(1~40)를 최대 3개 쓰세요.
+JSON만 출력하세요. 형식: {"keywords":[{"keyword":"키워드","why":"쉬운 설명 1~2문장","heat":80,"stocks":[{"symbol":"종목코드","reason":"왜 연결되는지 40자 이내"}],"headlineIndexes":[1,5]}]}
+후보 종목 (한국 87개 + 미국 38개, [미국] 표시는 미국 주식):
+${candText}
+제목:
+${heads.slice(0, 40).map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
+  const { text, model, provider } = await callAI(prompt, providers, timeoutMs);
+  const items = validKeywords(extractJson(text), data);
+  if (!items) {
+    console.log(`analyze-picks: keywords via ${model} rejected (shape/language/symbols), keeping rule keywords, excerpt:`, text.slice(0, 200));
+    return 0;
+  }
+  data.todayKeywords = { source: provider, items };
+  console.log(`analyze-picks: keywords via ${model} applied: ${items.map((i) => i.keyword).join(', ')}`);
+  return 1;
 }
 
 // Validate an AI briefing answer. Exactly a headline + 3 non-empty
@@ -669,4 +711,4 @@ async function main() {
   }
 }
 if (require.main === module) main();
-module.exports = { analyzePicks, analyzeRelated, analyzeBriefing, validBriefing, applyRelated, extractJson, MODELS, GROQ_MODELS, makeProviders, callAI };
+module.exports = { analyzePicks, analyzeRelated, analyzeBriefing, analyzeKeywords, validBriefing, applyRelated, extractJson, MODELS, GROQ_MODELS, makeProviders, callAI };
