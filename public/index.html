@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘의 경제 키워드 TOP 20</title>
-<meta name="description" content="주식 초보도 3분이면 읽는 오늘의 시장. 오늘 시장 어때요, 오늘 뭘 보면 돼요, 왜요 — 쉬운 말로 정리하고, 전문가 메뉴는 아래에 따로 뒀어요. 매일 아침 08:00 업데이트.">
+<meta name="description" content="오늘의 경제 키워드와, 그 키워드와 연결된 종목. 키워드마다 왜 뜨는지 쉬운 말로 설명하고 관련 종목을 분석해요. 매일 아침 08:00 업데이트.">
 <link rel="canonical" href="https://economic-keywords-top20.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 경제 키워드 TOP 20">
 <meta property="og:title" content="오늘의 경제 키워드 TOP 20 — 아침 8시, 3분 안에 오늘 볼 종목 결정">
-<meta property="og:description" content="오늘 시장 어때요, 오늘 뭘 보면 돼요, 왜요. 쉬운 말 3줄 브리핑과 오늘 볼 종목 3개. 매일 아침 08:00 업데이트.">
+<meta property="og:description" content="오늘의 경제 키워드 TOP 5~7과 연결 종목 분석. 왜 뜨는지 쉬운 말로, 관련 종목까지 한 번에. 매일 아침 08:00 업데이트.">
 <meta property="og:url" content="https://economic-keywords-top20.vercel.app/">
 <meta property="og:image" content="https://economic-keywords-top20.vercel.app/api/og">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="오늘의 경제 키워드 TOP 20 — 아침 8시, 3분 안에 오늘 볼 종목 결정">
-<meta name="twitter:description" content="오늘 시장 어때요, 오늘 뭘 보면 돼요, 왜요. 쉬운 말 3줄 브리핑과 오늘 볼 종목 3개. 매일 아침 08:00 업데이트.">
+<meta name="twitter:description" content="오늘의 경제 키워드 TOP 5~7과 연결 종목 분석. 왜 뜨는지 쉬운 말로, 관련 종목까지 한 번에. 매일 아침 08:00 업데이트.">
 <meta name="twitter:image" content="https://economic-keywords-top20.vercel.app/api/og">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,6 +255,53 @@ aside.caution p b{color:var(--text)}
 .howto-list li{font-size:14px;line-height:1.65;color:var(--dim);margin:3px 0}
 .howto-list li b{color:var(--text)}
 .howto-note{font-size:12px;line-height:1.65;color:var(--dim);margin:10px 0 0}
+
+/* ===== 두 탭 개편: 오늘의 키워드 / 오늘의 종목 ===== */
+.tagline{font-size:15px;color:var(--dim);line-height:1.55;margin:2px 0 0}
+.tagline b{color:var(--accent)}
+.tabbar{position:sticky;top:0;z-index:50;display:flex;gap:4px;margin:16px -16px 0;padding:10px 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.tabbar [role=tab]{flex:1;border:none;background:var(--surface);color:var(--dim);padding:14px 8px;border-radius:14px;cursor:pointer;font-size:18px;font-weight:900;font-family:inherit;white-space:nowrap}
+.tabbar [role=tab][aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+.tabbar [role=tab]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{padding-top:18px}
+.panel[hidden]{display:none}
+.brief-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.brief-card .brief-head{font-size:19px;margin:0 0 8px}
+.kw-intro{font-size:15px;color:var(--dim);line-height:1.6;margin:0 2px 12px}
+.kw-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:12px}
+.kw-top{display:flex;align-items:flex-start;gap:12px}
+.kw-rank{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:900;line-height:32px;text-align:center;margin-top:3px}
+.kw-main{flex:1;min-width:0}
+.kw-name{font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.kw-why{font-size:16px;line-height:1.65;color:var(--text);margin:6px 0 0;word-break:keep-all}
+.kw-heat{flex:none;text-align:right}
+.kw-heat .heat-num{font-size:13px;font-weight:900;color:var(--accent);background:var(--down-tint);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.heat-bar{width:64px;height:6px;border-radius:999px;background:var(--surface);overflow:hidden;margin:7px 0 0 auto}
+.heat-fill{height:100%;background:var(--accent);border-radius:999px}
+.kw-stocks{margin-top:14px;border-top:1px solid var(--border);padding-top:6px}
+.kw-stock{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.kw-stock:last-child{border-bottom:none}
+.kw-stock-main{flex:1;min-width:0}
+.kw-stock-name{font-size:17px;font-weight:700}
+.kw-stock-why{font-size:13px;color:var(--dim);line-height:1.55;word-break:keep-all}
+.kw-stock-side{flex:none;text-align:right}
+.kw-more{margin-top:10px;border:none;background:none;color:var(--accent);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;padding:6px 0}
+.kw-detail{margin-top:6px;font-size:15px;line-height:1.65}
+.kw-detail p{margin:0 0 6px}
+.kw-headline{display:block;padding:7px 0;border-bottom:1px solid var(--border);text-decoration:none;font-size:15px;font-weight:700;line-height:1.55;word-break:keep-all}
+.kw-headline:last-of-type{border-bottom:none}
+.stock-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:6px}
+.stock-chips::-webkit-scrollbar{display:none}
+.stock-chips button{flex:none;border:1px solid var(--border);background:var(--card);color:var(--dim);padding:10px 16px;border-radius:999px;cursor:pointer;font-size:16px;font-weight:700;font-family:inherit;white-space:nowrap}
+.stock-chips button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.stock-chips button:focus-visible,.subchips button:focus-visible,.kw-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.subchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 2px;padding-bottom:2px}
+.subchips::-webkit-scrollbar{display:none}
+.subchips button{flex:none;border:1px solid var(--border);background:transparent;color:var(--dim);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
+.subchips button.active{background:var(--surface);color:var(--text);border-color:var(--accent)}
+.list-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:6px 18px 14px;margin-top:10px}
+.pro-label{font-size:15px;font-weight:900;color:var(--dim);margin:26px 2px 8px}
+.kw-note{font-size:13px;color:var(--dim);line-height:1.6;margin:4px 2px 14px}
 </style>
 </head>
 <body>
@@ -263,7 +310,8 @@ aside.caution p b{color:var(--text)}
   <div class="date" id="todayDate"></div>
   <div class="headrow">
     <div>
-      <h1>오늘의 경제 키워드 TOP 20</h1>
+      <h1>오늘의 경제 키워드</h1>
+      <p class="tagline">오늘의 키워드와, <b>그 키워드와 연결된 종목</b></p>
       <p class="basis" id="dataInfo">데이터를 불러오는 중…</p>
     </div>
     <div class="headbtns">
@@ -273,31 +321,34 @@ aside.caution p b{color:var(--text)}
   </div>
   <p class="market-line" id="marketLine"></p>
 </header>
+<nav class="tabbar" role="tablist" aria-label="보기 방식">
+  <button role="tab" id="tab-keywords" aria-selected="true" aria-controls="panel-keywords" data-tab="keywords">오늘의 키워드</button>
+  <button role="tab" id="tab-stocks" aria-selected="false" aria-controls="panel-stocks" data-tab="stocks" tabindex="-1">오늘의 종목</button>
+</nav>
 <main>
-  <div class="menu-stack" id="mainStack">
-    <div id="marketStrip"></div>
+  <section class="panel" id="panel-keywords" role="tabpanel" aria-labelledby="tab-keywords">
     <div id="briefing"></div>
-    <div id="topPicks"></div>
-    <div id="todayAcc"></div>
-    <div id="pickAcc"></div>
-    <div id="newsAcc"></div>
+    <div id="keywordCards"></div>
+    <div class="menu-stack">
+      <div id="marketStrip"></div>
+      <div id="newsAcc"></div>
+      <div id="glossary"></div>
+    </div>
+  </section>
+  <section class="panel" id="panel-stocks" role="tabpanel" aria-labelledby="tab-stocks" hidden>
     <div id="watchlist"></div>
-    <div id="glossary"></div>
-  </div>
-
-  <section class="pro-zone" id="proZone" aria-label="전문가 메뉴">
-    <h2 class="pro-title">더 깊이 보기 — 전문가 메뉴</h2>
-    <div class="menu-stack" id="proStack">
-      <div id="dipAcc"></div>
-      <div id="longAcc"></div>
+    <div id="stockArea"></div>
+    <h2 class="pro-label">더 깊이 보기</h2>
+    <div class="menu-stack">
       <div id="flowLine"></div>
       <div id="sectors"></div>
       <div id="schedule"></div>
       <div id="scorecard"></div>
-      <div id="howto"></div>
     </div>
   </section>
-
+  <div class="menu-stack" style="margin-top:14px">
+    <div id="howto"></div>
+  </div>
   <aside class="caution" role="note">
     <h3>꼭 읽어주세요 — 투자 주의</h3>
     <p>이 페이지는 <b>가능성 신호</b>이며 투자 권유가 아닙니다. 저점 근접·저평가는 추가 하락 가능성을 배제하지 않으며, 투자 판단과 책임은 본인에게 있습니다.</p>
@@ -343,7 +394,10 @@ const NAME_ONLY = {
   usEtfs:['SPDR S&P 500','Invesco QQQ','Vanguard S&P 500','iShares Russell 2000','SPDR Dow Jones','Vanguard Total Stock','ARK Innovation','Technology Select','Financial Select','Energy Select'],
 };
 let data = null;
-let subs = {today:'krStocks', pick:'krStocks', news:'economy', dip:'dipKr', long:'longKr'};
+let subs = {today:'krStocks', pick:'krStocks', news:'economy', dip:'dipKr', long:'longKr', chip:'krStocks', etf:'krEtfs', pickSub:'krStocks', dipSub:'dipKr', longSub:'longKr'};
+let activeTab = 'keywords';
+try { const t = localStorage.getItem('econ-tab-v1'); if (t==='keywords' || t==='stocks') activeTab = t; } catch(e){}
+function saveTab(){ try { localStorage.setItem('econ-tab-v1', activeTab); } catch(e){} }
 try {
   const saved = JSON.parse(localStorage.getItem('econ-view-v3') || 'null');
   if (saved) { for (const k of Object.keys(subs)) if (typeof saved[k]==='string') subs[k] = saved[k]; }
@@ -455,6 +509,7 @@ function preserveDaily(prevData){
   if ((!data.schedule || !(data.schedule.events||[]).length) && prevData.schedule) data.schedule = prevData.schedule;
   if (!data.investorFlow && prevData.investorFlow) data.investorFlow = prevData.investorFlow;
   if (!data.sectors && prevData.sectors) data.sectors = prevData.sectors;
+  if ((!data.todayKeywords?.items?.length) && prevData.todayKeywords?.items?.length) data.todayKeywords = prevData.todayKeywords;
   for (const k of ['dipKr','dipUs','longKr','longUs']) {
     if ((!data.sections?.[k]?.items?.length) && prevData.sections?.[k]?.items?.length) {
       data.sections[k] = prevData.sections[k];
@@ -512,7 +567,7 @@ function renderMarketStrip(){
   const oneLine = [];
   if (kospi) oneLine.push(`코스피 <span class="${cls(kospi.changePct)}">${sayMove(kospi.changePct)} ${arrow(kospi.changePct)} ${fmtPct1(kospi.changePct)}</span>`);
   if (usAvg!=null) oneLine.push(`미국장 <span class="${cls(usAvg)}">${sayMove(usAvg)}</span>`);
-  if (fx) oneLine.push(`환율 ${fmtCtxValue(fx)}원 <span class="${cls(fx.changePct)}">${arrow(fx.changePct)} ${fmtPct1(fx.changePct)}</span>`);
+  if (fx) oneLine.push(`환율 ${fmtCtxValue(fx)} <span class="${cls(fx.changePct)}">${arrow(fx.changePct)} ${fmtPct1(fx.changePct)}</span>`);
   lineEl.innerHTML = oneLine.join(' <span class="sep">·</span> ');
   const lines = [];
   const line = (name, say, valHtml, chgPct) => lines.push(
@@ -526,12 +581,12 @@ function renderMarketStrip(){
   if (fx) {
     const say = fx.changePct==null || Math.abs(fx.changePct) < 0.1 ? '거의 그대로예요'
       : fx.changePct > 0 ? '달러 값이 올랐어요 (원화 약세)' : '달러 값이 내렸어요 (원화 강세)';
-    line('원/달러 환율은', say, fmtCtxValue(fx) + '원', fx.changePct);
+    line('원/달러 환율은', say, fmtCtxValue(fx), fx.changePct);
   }
   const used = new Set(['kospi','kosdaq','sp500','nasdaq','usdkrw']);
   const rest = items.filter(i=>!used.has(i.key));
   const chips = rest.length ? `<div class="ctx-strip" aria-label="그 밖의 시장 지표">${rest.map(i=>`<div class="ctx-chip"><div class="ctx-label">${esc(CTX_PLAIN[i.key] || i.label)}</div><div class="ctx-value">${fmtCtxValue(i)}</div><div class="ctx-change ${cls(i.changePct)}">${arrow(i.changePct)} ${fmtPct(i.changePct)}</div></div>`).join('')}</div>` : '';
-  const summary = [kospi?`코스피 <b>${fmtCtxValue(kospi)}</b>`:null, kosdaq?`코스닥 <b>${fmtCtxValue(kosdaq)}</b>`:null, fx?`환율 <b>${fmtCtxValue(fx)}원</b>`:null].filter(Boolean).join(' · ');
+  const summary = [kospi?`코스피 <b>${fmtCtxValue(kospi)}</b>`:null, kosdaq?`코스닥 <b>${fmtCtxValue(kosdaq)}</b>`:null, fx?`환율 <b>${fmtCtxValue(fx)}</b>`:null].filter(Boolean).join(' · ');
   el.innerHTML = accHtml('market', '오늘 시장 어때요?', summary,
     `<ul class="mkt-lines">${lines.join('')}</ul>${chips}<div class="ctx-note">${fmtBasis(data.generatedAtKST)} · 코스피·코스닥은 네이버 증권, 그 외는 Yahoo Finance</div>`);
 }
@@ -540,8 +595,7 @@ function renderMarketStrip(){
 function renderBriefing(){
   const b = data.briefing;
   const ok = b && b.headline && Array.isArray(b.lines) && b.lines.length;
-  $('#briefing').innerHTML = ok ? accHtml('briefing', '오늘의 3줄 브리핑', esc(b.headline),
-    `<span class="badge">${(b.source==='gemini'||b.source==='groq')?'AI가 정리했어요':'규칙으로 정리했어요'}</span><p class="brief-head">${esc(b.headline)}</p><ol class="brief-lines">${b.lines.slice(0,3).map(l=>`<li>${esc(l)}</li>`).join('')}</ol>`) : '';
+  $('#briefing').innerHTML = ok ? `<div class="brief-card"><span class="badge">오늘의 3줄 브리핑 · ${(b.source==='gemini'||b.source==='groq')?'AI가 정리했어요':'규칙으로 정리했어요'}</span><p class="brief-head">${esc(b.headline)}</p><ol class="brief-lines">${b.lines.slice(0,3).map(l=>`<li>${esc(l)}</li>`).join('')}</ol></div>` : '';
 }
 const GLOSSARY = [
   ['코스피 · 코스닥', '국내 주식시장 이름이에요. 코스피는 삼성전자 같은 큰 회사, 코스닥은 중소·기술 회사가 많아요. 지수가 오르면 대체로 그 시장 주식들이 올랐다는 뜻이에요.'],
@@ -562,7 +616,6 @@ function renderGlossary(){
   $('#glossary').innerHTML = accHtml('glossary', '쉬운 말 사전', '모르는 단어가 나오면 여기서 찾아보세요', body);
 }
 
-/* ===== 3. 오늘 뭘 보면 돼요? 오늘 볼 종목 3개 ===== */
 function trimReason(s, max=64){
   const t = String(s || '').trim();
   if (t.length <= max) return t;
@@ -570,51 +623,6 @@ function trimReason(s, max=64){
   const lastSpace = cut.lastIndexOf(' ');
   return (lastSpace > 20 ? cut.slice(0, lastSpace) : cut) + '…';
 }
-function renderTopPicks(){
-  const el = $('#topPicks');
-  let picks = (data.sections?.krStocks?.picks || []).filter(p=>p && p.name && p.score!=null).slice(0,3);
-  let from = '국내주식';
-  if (!picks.length) { picks = (data.sections?.usStocks?.picks || []).filter(p=>p && p.name && p.score!=null).slice(0,3); from = '해외주식'; }
-  if (!picks.length) { el.innerHTML = ''; return; }
-  const cards = picks.map((p,i)=>{
-    const url = sourceUrl(p);
-    const news = (p.relatedNews||[]).slice(0,2).map(n=>`<p>관련 뉴스: <a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></p>`).join('');
-    const watched = p.symbol ? isWatched(p.symbol) : false;
-    const star = p.symbol ? `<button class="star${watched?' on':''}" data-star="${esc(p.symbol)}" data-name="${esc(p.name)}" aria-label="${esc(p.name)} 관심종목 ${watched?'빼기':'담기'}" aria-pressed="${watched}">${watched?'★':'☆'}</button>` : '';
-    return `<div class="top3-card"><div class="top3-head" role="button" tabindex="0" aria-expanded="false" data-top3>
-      <span class="top3-rank">${i+1}</span>
-      <span class="top3-main"><span class="top3-name">${esc(p.name)}</span>
-      <div class="top3-why">${esc(trimReason(p.reason))}</div></span>
-      <span class="top3-side"><span class="top3-score">관심도 ${p.score}점</span>
-      <span class="top3-price">${fmtPrice(p)} <span class="change ${cls(p.changePct)}">${arrow(p.changePct)} ${fmtPct(p.changePct)}</span></span></span>
-      ${star}</div>
-      <div class="top3-detail" style="display:none">
-        <p>${esc(p.reason||'')}</p>
-        ${p.risk?`<p><b>조심할 점:</b> ${esc(p.risk)}</p>`:''}
-        ${news}
-        ${url?`<a class="srcbtn" href="${url}" target="_blank" rel="noopener">네이버 증권에서 보기</a>`:''}
-      </div></div>`;
-  }).join('');
-  el.innerHTML = accHtml('top3', '오늘 볼 종목 3개', picks.map(p=>esc(p.name)).join(' · '),
-    `<p class="q-sub" style="margin:0 0 10px">뉴스와 거래 흐름을 종합해 오늘 주목도가 높은 ${from} 3개예요. 카드를 누르면 이유가 펼쳐져요.</p><div class="top3">${cards}</div><p class="score-explain">관심도 점수는 종목끼리 비교한 상대 점수예요. 높을수록 오늘 주목도가 높다는 뜻이지, 오른다는 보장은 아니에요.</p>`);
-  el.querySelectorAll('[data-top3]').forEach(head=>{
-    const toggle = ()=>{
-      const d = head.parentElement.querySelector('.top3-detail');
-      const open = d.style.display !== 'none';
-      d.style.display = open ? 'none' : 'block';
-      head.setAttribute('aria-expanded', String(!open));
-    };
-    head.addEventListener('click', e=>{
-      const star = e.target.closest('[data-star]');
-      if (star) { e.stopPropagation(); toggleWatch(star.dataset.star, star.dataset.name, 'krStocks'); return; }
-      toggle();
-    });
-    head.addEventListener('keydown', e=>{
-      if (e.key==='Enter' || e.key===' ') { e.preventDefault(); toggle(); }
-    });
-  });
-}
-
 /* ===== 관심종목 (내 것이라 위쪽에 둬요) ===== */
 const WATCH_KEY = 'econ-watchlist-v1';
 function loadWatch(){
@@ -849,6 +857,114 @@ function listAccHtml(accKey, title, summary, subKeys, isPick, foot){
   const body = `${chips}<h3 class="sec-title">${isPick ? secDef.titlePick : secDef.titleToday}</h3><p class="sec-meta">${esc(meta)}</p><div class="acc-list" data-sec="${curKey}">${listHtml(curKey, isPick)}</div><p class="foot-note">${foot}</p>`;
   return accHtml(accKey, title, summary, body);
 }
+
+/* ===== 오늘의 키워드 카드 (사이트의 주인공) ===== */
+function kwStockHtml(st){
+  const isUs = st.currency==='USD' || (st.symbol && !/\.(KS|KQ)$/.test(st.symbol));
+  const watched = st.symbol ? isWatched(st.symbol) : false;
+  const star = st.symbol ? `<button class="star${watched?' on':''}" data-star="${esc(st.symbol)}" data-name="${esc(st.name)}" aria-label="${esc(st.name)} 관심종목 ${watched?'빼기':'담기'}" aria-pressed="${watched}">${watched?'★':'☆'}</button>` : '';
+  return `<div class="kw-stock"><div class="kw-stock-main"><span class="kw-stock-name">${esc(st.name)}</span>${isUs?' <span class="rel-us">미국</span>':''}${st.why?`<div class="kw-stock-why">${esc(st.why)}</div>`:''}</div><div class="kw-stock-side"><span class="price">${st.price!=null?fmtPrice(st):''}</span><div class="change ${cls(st.changePct)}">${arrow(st.changePct)} ${fmtPct(st.changePct)}</div></div>${star}</div>`;
+}
+function renderKeywords(){
+  const el = $('#keywordCards');
+  const items = (data.todayKeywords?.items || []).filter(k=>k && k.keyword);
+  if (!items.length) {
+    el.innerHTML = '<p class="kw-intro">오늘의 키워드를 아직 만들지 못했어요. 아래 전체 헤드라인에서 기사와 관련주를 확인해주세요.</p>';
+    return;
+  }
+  const src = data.todayKeywords.source;
+  const cards = items.map((k,i)=>{
+    const heads = (k.headlines||[]).map(h=>h.link?`<a class="kw-headline" href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a>`:`<span class="kw-headline">${esc(h.title)}</span>`).join('');
+    const videos = (k.relatedVideos||[]).filter(v=>v && /^[\w-]{11}$/.test(v.videoId||'')).slice(0,3);
+    const yt = videos.length ? `<div class="yt-head">관련 유튜브 영상</div><div class="yt-list">${videos.map(v=>`<a class="yt-item" href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg" alt="" loading="lazy"><span><span class="yt-title">${esc(v.title||'')}</span>${v.channel?`<div class="yt-channel">${esc(v.channel)}</div>`:''}</span></a>`).join('')}</div>` : '';
+    const hasDetail = heads || yt;
+    return `<article class="kw-card">
+      <div class="kw-top"><span class="kw-rank">${i+1}</span>
+        <div class="kw-main"><span class="kw-name">${esc(k.keyword)}</span>
+        <p class="kw-why">${esc(k.why||'')}</p></div>
+        ${k.heat!=null?`<div class="kw-heat"><span class="heat-num">주목도 ${k.heat}</span><div class="heat-bar" role="img" aria-label="주목도 ${k.heat}점"><div class="heat-fill" style="width:${Math.max(0,Math.min(100,k.heat))}%"></div></div></div>`:''}
+      </div>
+      ${(k.relatedStocks||[]).length?`<div class="kw-stocks">${k.relatedStocks.map(kwStockHtml).join('')}</div>`:''}
+      ${hasDetail?`<button type="button" class="kw-more" aria-expanded="false" data-kw-more>근거 기사와 영상 보기 ⌄</button>
+      <div class="kw-detail" style="display:none">${heads?`<div class="yt-head">근거 기사</div>${heads}`:''}${yt}</div>`:''}
+    </article>`;
+  }).join('');
+  el.innerHTML = `<p class="kw-intro">오늘 뉴스에서 뽑은 핵심 키워드 ${items.length}개예요. 키워드마다 왜 뜨는지와 연결된 종목을 붙였어요. ${(src==='gemini'||src==='groq')?'AI가 골랐어요.':'규칙으로 골랐어요.'} 관련 종목은 연결될 수 있는 종목일 뿐, 오른다는 뜻은 아니에요.</p>${cards}`;
+  el.querySelectorAll('[data-kw-more]').forEach(btn=>{
+    btn.onclick=()=>{
+      const d = btn.parentElement.querySelector('.kw-detail');
+      const open = d.style.display !== 'none';
+      d.style.display = open ? 'none' : 'block';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.textContent = open ? '근거 기사와 영상 보기 ⌄' : '접기 ⌃';
+    };
+  });
+  el.querySelectorAll('[data-star]').forEach(btn=>{
+    btn.onclick=()=>toggleWatch(btn.dataset.star, btn.dataset.name, 'keyword');
+  });
+}
+
+/* ===== 오늘의 종목 탭 ===== */
+const STOCK_CHIPS = [
+  {key:'krStocks', label:'국내주식'},
+  {key:'usStocks', label:'해외주식'},
+  {key:'etf', label:'ETF'},
+  {key:'pick', label:'내일 주목'},
+  {key:'dip', label:'저점 관찰'},
+  {key:'long', label:'장기 가치'},
+];
+function stockListHtml(secKey, isPick){
+  const secDef = SECTIONS.find(x=>x.key===secKey);
+  let meta = secDef.meta;
+  if (isPick) meta = (data.picksSource==='gemini'||data.picksSource==='groq') ? PICK_META_AI : PICK_META_RULE;
+  const sec = data.sections?.[secKey];
+  if (secDef.kind==='screen' && sec?.method) meta = sec.method + (sec.screened ? ` 후보 ${sec.screened}종목 중 상위 ${(sec.items||[]).length}개예요.` : '');
+  const foot = isPick ? FOOT_PICK : secDef.kind==='screen' ? FOOT_SCREEN : FOOT_TODAY;
+  return `<h3 class="sec-title" style="font-size:19px;font-weight:900;margin:12px 0 2px">${isPick ? secDef.titlePick : secDef.titleToday}</h3><p class="sec-meta">${esc(meta)}</p><div class="acc-list" data-sec="${secKey}">${listHtml(secKey, isPick)}</div><p class="foot-note">${foot}</p>`;
+}
+function renderStocksTab(){
+  const el = $('#stockArea');
+  if (!STOCK_CHIPS.some(c=>c.key===subs.chip)) subs.chip = 'krStocks';
+  const chips = `<div class="stock-chips" aria-label="종목 분류">${STOCK_CHIPS.map(c=>`<button data-chip="${c.key}" class="${c.key===subs.chip?'active':''}" aria-pressed="${c.key===subs.chip}">${c.label}</button>`).join('')}</div>`;
+  let subChips = '', body = '';
+  const subRow = (group, keys) => `<div class="subchips" aria-label="세부 분류">${keys.map(k=>`<button data-subchip="${group}:${k}" class="${subs[group]===k?'active':''}" aria-pressed="${subs[group]===k}">${SUB_LABELS[k]}</button>`).join('')}</div>`;
+  if (subs.chip==='etf') {
+    if (!['krEtfs','usEtfs'].includes(subs.etf)) subs.etf = 'krEtfs';
+    subChips = subRow('etf', ['krEtfs','usEtfs']);
+    body = stockListHtml(subs.etf, false);
+  } else if (subs.chip==='pick') {
+    if (!['krStocks','usStocks','krEtfs','usEtfs'].includes(subs.pickSub)) subs.pickSub = 'krStocks';
+    subChips = subRow('pickSub', ['krStocks','usStocks','krEtfs','usEtfs']);
+    body = stockListHtml(subs.pickSub, true);
+  } else if (subs.chip==='dip') {
+    if (!['dipKr','dipUs'].includes(subs.dipSub)) subs.dipSub = 'dipKr';
+    subChips = subRow('dipSub', ['dipKr','dipUs']);
+    body = stockListHtml(subs.dipSub, false);
+  } else if (subs.chip==='long') {
+    if (!['longKr','longUs'].includes(subs.longSub)) subs.longSub = 'longKr';
+    subChips = subRow('longSub', ['longKr','longUs']);
+    body = stockListHtml(subs.longSub, false);
+  } else {
+    body = stockListHtml(subs.chip, false);
+  }
+  el.innerHTML = chips + `<div class="list-card">${subChips}${body}</div>`;
+  el.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{ subs.chip = b.dataset.chip; saveView(); render(); });
+  el.querySelectorAll('[data-subchip]').forEach(b=>b.onclick=()=>{
+    const [group, key] = b.dataset.subchip.split(':');
+    subs[group] = key; saveView(); render();
+  });
+  el.querySelectorAll('.acc-list').forEach(c=>bindRows(c, c.dataset.sec));
+}
+function applyTab(){
+  document.querySelectorAll('.tabbar [role=tab]').forEach(t=>{
+    const on = t.dataset.tab === activeTab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  $('#panel-keywords').hidden = activeTab !== 'keywords';
+  $('#panel-stocks').hidden = activeTab !== 'stocks';
+}
+
 function renderHowto(){
   const body = `<ul class="howto-list">
       <li><b>데이터 출처</b> — 네이버 증권(국내주식·ETF·해외 시총·수급·업종), Yahoo Finance(해외 시세·시장 지표), 연합뉴스 RSS(경제·세계 뉴스), Nasdaq 캘린더(미국 일정)</li>
@@ -865,53 +981,46 @@ function render(){
   $('#dataInfo').textContent = fmtBasis(data.generatedAtKST);
   renderMarketStrip();
   renderBriefing();
+  renderKeywords();
   renderGlossary();
-  renderTopPicks();
   renderWatchlist();
+  renderStocksTab();
   renderFlow();
   renderSectors();
   renderSchedule();
   renderScorecard();
-
   renderHowto();
-
-  // 접이식 목록 행들 — 첫 화면은 요약 한 줄씩만 보여요.
-  const todayFirst = firstOf('krStocks', false);
-  $('#todayAcc').innerHTML = listAccHtml('today', '오늘의 시장',
-    todayFirst ? `국내 1위 <b>${esc(todayFirst.name)}</b> <span class="${cls(todayFirst.changePct)}">${arrow(todayFirst.changePct)} ${fmtPct1(todayFirst.changePct)}</span>` : '',
-    ['krStocks','usStocks','krEtfs','usEtfs'], false, FOOT_TODAY);
-  const pickFirst = firstOf('krStocks', true) || firstOf('usStocks', true);
-  $('#pickAcc').innerHTML = listAccHtml('pick', '내일 주목',
-    pickFirst ? `1위 <b>${esc(pickFirst.name)}</b>${pickFirst.score!=null?` · 관심도 ${pickFirst.score}점`:''}` : '',
-    ['krStocks','usStocks','krEtfs','usEtfs'], true, FOOT_PICK);
   const newsFirst = firstOf('economy', false);
-  $('#newsAcc').innerHTML = listAccHtml('news', '뉴스',
+  $('#newsAcc').innerHTML = listAccHtml('news', '전체 헤드라인 보기',
     newsFirst ? esc(trimReason(newsFirst.title || newsFirst.name, 30)) : '',
     ['economy','world'], false, FOOT_NEWS);
-  const dipFirst = firstOf('dipKr', false) || firstOf('dipUs', false);
-  $('#dipAcc').innerHTML = listAccHtml('dip', '저점 관찰 — 저점 근접·반등',
-    dipFirst ? `국장 1위 <b>${esc(dipFirst.name)}</b>${dipFirst.score!=null?` · 관찰 점수 ${dipFirst.score}`:''}` : '',
-    ['dipKr','dipUs'], false, FOOT_SCREEN);
-  const longFirst = firstOf('longKr', false) || firstOf('longUs', false);
-  $('#longAcc').innerHTML = listAccHtml('long', '장기 가치 관찰',
-    longFirst ? `국장 1위 <b>${esc(longFirst.name)}</b>${longFirst.score!=null?` · 가치 점수 ${longFirst.score}`:''}` : '',
-    ['longKr','longUs'], false, FOOT_SCREEN);
-
   document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{
     const [accKey, secKey] = b.dataset.sub.split(':');
     subs[accKey] = secKey;
     saveView(); render();
   });
-  document.querySelectorAll('.acc-list').forEach(el=>bindRows(el, el.dataset.sec));
+  document.querySelectorAll('#panel-keywords .acc-list').forEach(el=>bindRows(el, el.dataset.sec));
+  applyTab();
 }
+document.querySelectorAll('.tabbar [role=tab]').forEach(t=>{
+  t.addEventListener('click', ()=>{ activeTab = t.dataset.tab; saveTab(); applyTab(); });
+  t.addEventListener('keydown', e=>{
+    if (e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+    e.preventDefault();
+    activeTab = activeTab==='keywords' ? 'stocks' : 'keywords';
+    saveTab(); applyTab();
+    document.querySelector(`.tabbar [data-tab="${activeTab}"]`).focus();
+  });
+});
 $('#refreshBtn').onclick=()=>loadData(true);
 $('#shareBtn').onclick=async()=>{
   const url = 'https://economic-keywords-top20.vercel.app/';
   const headline = data?.briefing?.headline;
   const dateTxt = $('#todayDate').textContent;
-  const text = `${dateTxt} 오늘의 경제 키워드 TOP 20${headline?` — ${headline}`:''}\n아침 8시, 3분 안에 오늘 볼 종목 결정`;
+  const kwTop = (data?.todayKeywords?.items||[]).slice(0,3).map(k=>k.keyword).join(' · ');
+  const text = `${dateTxt} 오늘의 경제 키워드${kwTop?` — ${kwTop}`:headline?` — ${headline}`:''}\n키워드와 연결된 종목까지 한 번에`;
   if (navigator.share) {
-    try { await navigator.share({title:'오늘의 경제 키워드 TOP 20', text, url}); return; }
+    try { await navigator.share({title:'오늘의 경제 키워드', text, url}); return; }
     catch(e){ if (e?.name==='AbortError') return; }
   }
   try {
