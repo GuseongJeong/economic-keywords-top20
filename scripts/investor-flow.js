@@ -63,7 +63,7 @@ async function attachInvestorFlow(items, { concurrency = 8, timeoutMs = 6000 } =
     organValue: sum('organValue'),
     doubleBuy: got.filter((it) => flows[it.symbol].doubleBuy).map((it) => it.name),
     doubleSellCount: got.filter((it) => flows[it.symbol].doubleSell).length,
-    note: `국내 시총 TOP ${items.length} 합산 (종가×순매수 수량 근사) · 네이버 증권`,
+    note: `국내 큰 회사 ${items.length}곳 합산`,
   };
   console.log(`investor-flow: ${got.length}/${items.length} items, date ${date}, doubleBuy ${summary.doubleBuy.length}`);
   return summary;
