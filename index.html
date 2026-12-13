@@ -23,72 +23,83 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --surface:#f6f7f9; --text:#101828; --dim:#667085; --border:#e4e7ec;
-  --accent:#101828; --on-accent:#ffffff; --up:#d92d20; --down:#175cd3;
+  --bg:#f4f6f8; --card:#ffffff; --surface:#eef1f5; --text:#101828; --dim:#5b6b7f; --border:#e2e8f0;
+  --accent:#175cd3; --on-accent:#ffffff; --up:#d92d20; --down:#175cd3;
+  --up-tint:rgba(217,45,32,.10); --down-tint:rgba(23,92,211,.10);
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0c111d; --surface:#161c2c; --text:#f2f4f7; --dim:#98a2b3; --border:#26304a;
-    --accent:#f2f4f7; --on-accent:#0c111d; --up:#f97066; --down:#84adff;
+    --bg:#0b101c; --card:#151d2e; --surface:#1b2438; --text:#f2f4f7; --dim:#9aa7ba; --border:#26304a;
+    --accent:#84adff; --on-accent:#0c111d; --up:#f97066; --down:#84adff;
+    --up-tint:rgba(249,112,102,.14); --down-tint:rgba(132,173,255,.14);
   }
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+body{margin:0;font-size:15px;line-height:1.55;font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
 a{color:var(--text)}
 .wrap{max-width:768px;margin:0 auto;padding:0 16px 40px}
 header{padding-top:20px}
-.date{font-size:14px;font-weight:700;color:var(--dim)}
+.date{font-size:13px;font-weight:700;color:var(--dim)}
 .headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-h1{font-size:30px;font-weight:900;line-height:1.3;margin:6px 0 8px}
-.sub{font-size:14px;color:var(--dim);line-height:1.6;margin:0}
-.sub b{color:var(--up)}
-.basis{font-size:14px;color:var(--dim);margin:8px 0 0}
+h1{font-size:28px;letter-spacing:-.02em;font-weight:900;line-height:1.3;margin:6px 0 8px}
+.sub{font-size:13px;color:var(--dim);line-height:1.6;margin:0}
+.sub b{color:var(--accent)}
+.basis{font-size:13px;font-variant-numeric:tabular-nums;color:var(--dim);margin:8px 0 0}
 button.refresh{flex:none;border:none;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:8px 16px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
-.viewnav{display:flex;gap:4px;background:var(--surface);border-radius:999px;padding:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+.stickynav{position:sticky;top:0;z-index:50;margin:20px -16px 0;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.viewnav{display:flex;gap:4px;background:var(--surface);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none}
 .viewnav::-webkit-scrollbar{display:none}
-.viewnav button{flex:1 0 auto;border:none;background:transparent;padding:10px 12px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;color:var(--dim);white-space:nowrap}
+.viewnav button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;background:transparent;padding:9px 10px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;color:var(--dim);white-space:nowrap}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;flex:none}
+.viewnav button.active .nav-dot,.viewnav button.active-pick .nav-dot{opacity:1}
+.viewnav button:focus-visible,.subnav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .viewnav button.active{background:var(--accent);color:var(--on-accent)}
-.viewnav button.active-pick{background:var(--up);color:#ffffff}
-.subnav{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.viewnav button.active-pick{background:var(--accent);color:var(--on-accent)}
+.subnav{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .subnav::-webkit-scrollbar{display:none}
-.subnav button{flex:none;border:1px solid var(--border);background:var(--bg);color:var(--dim);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
+.subnav button{flex:none;border:1px solid var(--border);background:var(--card);color:var(--dim);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
 .subnav button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:8px 0}
 .metric{font-size:13px;color:var(--dim);line-height:1.6}
 .metric b{color:var(--text);font-variant-numeric:tabular-nums}
 h2.sec-title{font-size:20px;font-weight:900;margin:20px 0 4px}
-.sec-meta{font-size:14px;color:var(--dim);line-height:1.6;margin:0 0 16px}
+.sec-meta{font-size:13px;color:var(--dim);line-height:1.6;margin:0 0 16px}
 .item{border-bottom:1px solid var(--border)}
 .row{display:block;width:100%;text-align:left;background:none;border:none;padding:12px 0;cursor:pointer;font-family:inherit;color:inherit}
 .row-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .row-left{display:flex;gap:0;min-width:0}
-.rank{font-size:20px;font-weight:900;width:32px;flex:none;color:var(--dim);line-height:1.4}
-.rank.top3{color:var(--up)}
+.rank{font-size:15px;font-weight:900;width:28px;flex:none;color:var(--dim);line-height:1.4}
+.rank.top3{color:var(--accent)}
 .row-body{min-width:0}
-.name{font-size:16px;font-weight:700;line-height:1.4}
-.row-sub{font-size:14px;color:var(--dim);margin-top:2px;line-height:1.5}
-.row-meta{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.5}
-.row-score{font-size:12px;font-weight:700;color:var(--up);margin-top:2px;line-height:1.5}
+.name{font-size:15px;font-weight:700;line-height:1.4}
+.row-sub{font-size:13px;color:var(--dim);margin-top:2px;line-height:1.5}
+.row-meta{font-size:13px;font-variant-numeric:tabular-nums;color:var(--dim);margin-top:2px;line-height:1.5}
+.row-score{font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.5}
 .row-right{flex:none;text-align:right}
-.price{font-size:16px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.change{font-size:14px;font-weight:700;white-space:nowrap;margin-top:2px;font-variant-numeric:tabular-nums}
+.price{font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.change{display:inline-block;font-size:13px;font-weight:700;white-space:nowrap;margin-top:3px;padding:2px 8px;border-radius:999px;background:var(--surface);font-variant-numeric:tabular-nums}
+.change.up{background:var(--up-tint)} .change.down{background:var(--down-tint)}
 .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--dim)}
-.news-title{font-size:16px;font-weight:700;line-height:1.4}
+.news-title{font-size:15px;font-weight:700;line-height:1.4}
 .rel-why{font-size:12px;color:var(--dim);font-weight:400}
 .rel-us{font-size:11px;color:var(--dim);font-weight:400;border:1px solid var(--border);border-radius:999px;padding:0 5px;white-space:nowrap}
 .rel-price{font-size:12px;color:var(--dim);font-weight:400;white-space:nowrap}
 .news-sub{font-size:14px;color:var(--dim);line-height:1.5;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.detail{padding:0 4px 16px 44px;font-size:14px;line-height:20px}
+.detail{padding:0 4px 16px 40px;font-size:15px;line-height:1.6}
 .detail p{margin:0 0 6px}
 .detail a{color:var(--text)}
 .badge{display:inline-block;background:var(--surface);border:1px solid var(--border);color:var(--dim);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
 a.srcbtn{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;background:var(--surface);border-radius:999px;padding:0 16px;font-size:14px;font-weight:700;color:var(--text);text-decoration:none}
 .foot-note{font-size:12px;color:var(--dim);line-height:1.6;margin-top:16px}
-details.howto{margin-top:32px;background:var(--surface);border-radius:16px;padding:16px}
-details.howto summary{cursor:pointer;font-size:14px;font-weight:700}
-details.howto p{font-size:14px;line-height:20px;color:var(--dim);margin:12px 0 0}
-aside.caution{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
-aside.caution h3{font-size:14px;font-weight:900;color:var(--up);margin:0 0 8px}
+details.howto{margin-top:24px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+details.howto summary{cursor:pointer;font-size:15px;font-weight:700}
+details.howto ul{margin:12px 0 0;padding-left:20px}
+details.howto li{font-size:15px;line-height:1.6;color:var(--dim);margin:4px 0}
+details.howto li b{color:var(--text)}
+details.howto p{font-size:13px;line-height:1.6;color:var(--dim);margin:12px 0 0}
+aside.caution{margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+aside.caution h3{font-size:15px;font-weight:900;color:var(--text);margin:0 0 6px}
+aside.caution p{font-size:15px;line-height:1.6;margin:0}
 aside.caution ul{list-style:disc;padding-left:20px;margin:0}
 aside.caution li{font-size:14px;line-height:20px;margin:4px 0}
 .empty{padding:16px 0;color:var(--dim);font-size:14px}
@@ -101,33 +112,38 @@ a.yt-item{display:flex;gap:10px;align-items:flex-start;text-decoration:none;colo
 .ctx-wrap{margin-top:16px}
 .ctx-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .ctx-strip::-webkit-scrollbar{display:none}
-.ctx-chip{flex:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;min-width:92px}
+.ctx-chip{flex:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 12px;min-width:92px}
 .ctx-label{font-size:12px;font-weight:700;color:var(--dim);white-space:nowrap}
 .ctx-value{font-size:16px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:2px}
 .ctx-change{font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ctx-note{font-size:12px;color:var(--dim);margin-top:4px}
-.card{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
-.card h3{font-size:14px;font-weight:900;margin:0 0 8px}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.card h3{font-size:13px;font-weight:900;color:var(--dim);margin:0 0 8px}
 .card .badge{margin:0 0 8px}
-.brief-head{font-size:18px;font-weight:900;line-height:1.4;margin:0 0 8px}
-.brief-lines{margin:0;padding-left:20px}
-.brief-lines li{font-size:14px;line-height:20px;margin:4px 0}
+.brief-head{font-size:20px;font-weight:900;line-height:1.4;letter-spacing:-.01em;margin:0 0 10px}
+.brief-lines{margin:0;padding:0;list-style:none;counter-reset:brief}
+.brief-lines li{counter-increment:brief;position:relative;font-size:15px;line-height:1.6;margin:6px 0;padding-left:26px}
+.brief-lines li::before{content:counter(brief);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:900;line-height:18px;text-align:center}
 .score-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:20px;padding:4px 0;border-bottom:1px solid var(--border)}
 .score-row:last-of-type{border-bottom:none}
 .score-row .score-label{font-weight:700;white-space:nowrap}
 .score-row .score-vals{color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
 .score-overall{font-size:14px;line-height:20px;margin:0 0 8px}
 .score-note{font-size:12px;color:var(--dim);line-height:1.6;margin:8px 0 0}
-.score-top{font-size:12px;color:var(--dim);line-height:1.7;margin-top:8px}
+.score-bar-row{display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:10px;padding:5px 0}
+.score-bar-label{font-size:13px;font-weight:700;white-space:nowrap}
+.score-bar{height:8px;border-radius:999px;background:var(--surface);overflow:hidden}
+.score-bar-fill{height:100%;border-radius:999px;background:var(--accent)}
+.score-bar-vals{font-size:13px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
 .sched-row{display:flex;gap:8px;font-size:14px;line-height:20px;padding:4px 0;border-bottom:1px solid var(--border)}
 .sched-row:last-of-type{border-bottom:none}
 .sched-cat{flex:none;font-size:12px;font-weight:700;color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:1px 8px;height:fit-content;white-space:nowrap}
 .sched-body{min-width:0}
 .sched-detail{font-size:12px;color:var(--dim)}
 .flow-line{font-size:14px;line-height:20px;margin:0}
-.flow-badge{font-weight:700;color:var(--up)}
+.flow-badge{font-weight:700;color:var(--accent)}
 .headbtns{flex:none;display:flex;flex-direction:column;gap:8px}
-button.share{border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);padding:8px 16px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
+button.share{border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);padding:8px 16px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
 .sec-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:560px){.sec-cols{grid-template-columns:1fr}}
 .sec-col h4{font-size:12px;font-weight:900;color:var(--dim);margin:0 0 6px}
@@ -139,9 +155,9 @@ button.share{border:1px solid var(--border);border-radius:999px;background:var(-
 .breadth-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:6px;background:var(--border)}
 .breadth-bar .b-up{background:var(--up)} .breadth-bar .b-down{background:var(--down)} .breadth-bar .b-flat{background:var(--dim);opacity:.45}
 .star{flex:none;border:none;background:none;cursor:pointer;font-size:18px;line-height:1.4;padding:0 2px 0 8px;color:var(--dim);font-family:inherit}
-.star.on{color:#f79009}
+.star.on{color:var(--accent)}
 .watch-chips{display:flex;flex-wrap:wrap;gap:8px}
-.watch-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:6px 8px 6px 12px;font-size:14px;font-weight:700}
+.watch-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 8px 6px 12px;font-size:14px;font-weight:700}
 .watch-chip .w-chg{font-weight:700;font-variant-numeric:tabular-nums}
 .watch-chip .w-none{font-size:12px;color:var(--dim);font-weight:400}
 .watch-chip button{border:none;background:none;cursor:pointer;color:var(--dim);font-size:14px;padding:0 2px;font-family:inherit;line-height:1}
@@ -149,9 +165,9 @@ button.share{border:1px solid var(--border);border-radius:999px;background:var(-
 .card.acc{margin-top:10px;padding:0;overflow:hidden}
 #scorecard .card.acc{margin-top:16px}
 .acc-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:12px 16px;background:none;border:none;cursor:pointer;font-family:inherit;color:inherit;text-align:left}
-.acc-head:focus-visible{outline:2px solid var(--down);outline-offset:-2px;border-radius:16px}
+.acc-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:16px}
 .acc-head-main{flex:1;min-width:0}
-.acc-title{display:block;font-size:14px;font-weight:900;line-height:1.4}
+.acc-title{display:block;font-size:15px;font-weight:900;line-height:1.4}
 .acc-summary{display:block;font-size:13px;color:var(--dim);line-height:1.5;margin-top:2px;font-variant-numeric:tabular-nums;word-break:keep-all}
 .acc-summary b{color:var(--text);font-weight:700}
 .acc-chev{flex:none;width:20px;height:20px;color:var(--dim);transition:transform .28s ease}
@@ -188,8 +204,10 @@ button.share{border:1px solid var(--border);border-radius:999px;background:var(-
   <div id="flowLine"></div>
   <div id="schedule"></div>
   <div id="sectors"></div>
-  <nav class="viewnav" id="viewNav" aria-label="보기 방식"></nav>
-  <div class="subnav" id="subNav" aria-label="세부 분류"></div>
+  <div class="stickynav">
+    <nav class="viewnav" id="viewNav" aria-label="보기 방식"></nav>
+    <div class="subnav" id="subNav" aria-label="세부 분류"></div>
+  </div>
   <h2 class="sec-title" id="sectionTitle"></h2>
   <p class="sec-meta" id="sectionMeta"></p>
   <div id="list"></div>
@@ -197,22 +215,16 @@ button.share{border:1px solid var(--border);border-radius:999px;background:var(-
   <div id="scorecard"></div>
   <details class="howto">
     <summary>이 페이지, 이렇게 만들었어요</summary>
-    <p>이 페이지는 매일 아침 08:00 KST에 GitHub Actions가 네이버 증권(국내주식·ETF), Yahoo Finance(해외주식·ETF)와 연합뉴스 RSS(경제·세계 뉴스)에서 최신 데이터를 가져와 만듭니다. 가져온 데이터는 저장소에 저장되고 Vercel이 자동으로 다시 배포합니다. 새로고침 버튼을 누르면 <code>/api/data</code>에서 실시간 데이터를 다시 가져옵니다. 경제·세계 뉴스를 누르면 관련주와 함께 유튜브에서 찾은 관련 영상도 보여줍니다. 영상을 가져오지 못하면 유튜브 검색 링크로 대신합니다.</p>
-    <p>‘내일 주목’은 등락률·거래량·관련 뉴스를 종합한 뒤, Gemini AI(사용량을 다 쓰면 Groq AI)가 있는 경우 AI가 이유·리스크·관련 뉴스를 한 문장씩 써서 점수를 매깁니다. AI 키가 없으면 규칙으로 계산한 신호를 보여줍니다. 화면에는 AI 분석인지 규칙 신호인지 표시됩니다. 어떤 경우에도 상승을 보장하지 않으며, 투자 권유가 아닙니다.</p>
-    <p>상단 시장 지표(코스피·코스닥·S&amp;P 500·나스닥·환율·VIX·미국 10년물·유가·금)와 ‘오늘의 3줄 브리핑’은 같은 새로고침 시점의 값입니다. 브리핑은 AI가 쓰거나, AI를 쓸 수 없으면 지표와 헤드라인을 규칙으로 조합해 만듭니다. ‘어제 픽 성적표’는 전날 주목 종목이 오늘 어떻게 됐는지를 떨어진 종목까지 포함해 그대로 집계한 관찰 기록으로, 수익률이 아닙니다.</p>
-    <p>‘오늘의 일정’은 국내 공모주(네이버 증권)와 미국 실적·경제지표·배당락(Nasdaq 캘린더)을 모아 보여줍니다. 국내 실적·배당 일정은 아직 넣지 못했어요. ‘수급’은 국내 시총 TOP 20 종목의 외국인·기관 순매수 합산(종가×수량 근사, 전일 확정치)이며, 시장 전체 수급이 아닙니다.</p>
-    <p>‘업종·테마와 시장 폭’은 네이버 증권의 업종·테마 등락률 순위와 코스피·코스닥 상승/하락/보합 종목수(ETF·ETN 포함)입니다. 종목 옆 별(☆)을 누르면 ‘내 관심종목’에 담기며, 이 기기의 브라우저에만 저장됩니다(서버에 보내지 않아요). 오늘 목록에 없는 관심종목은 가격을 표시하지 않습니다. 브리핑 아래 카드(관심종목·수급·일정·업종·테마·성적표)는 제목을 눌러 펼칠 수 있고, 펼친 상태는 이 기기에 기억됩니다.</p>
-    <p>‘저점 근접 · 반등 관찰’과 ‘장기 가치 관찰’은 AI 추천이 아니라 공개된 숫자로 거르는 규칙 스크리닝입니다. 저점 관찰은 52주 최저가와의 거리·고점 대비 낙폭·거래량·수급으로, 장기 가치는 PER·PBR·배당수익률·수급·시가총액으로 점수를 매기며, 공식은 각 섹션 제목 아래에 적어 두었습니다. 지표는 네이버 증권 종목 정보 기준입니다. 이 종목들도 ‘어제 픽 성적표’에 함께 기록해 다음 날 등락을 그대로 공개합니다.</p>
-    <p>국내주식 순위는 네이버 증권 실시간 시세를 바탕으로 한 시가총액 상위입니다. 시총은 현재가 × 상장주식수로 계산합니다. 해외주식·ETF 시총(달러)은 네이버 해외주식 시세의 시가총액 값을 씁니다. 네이버는 공식 금융 API가 없어서 사이트 내부 주소를 쓰기 때문에, 가져오지 못하면 시총을 ‘확인 불가’로 표기합니다. 가격은 실시간 체결가와 다를 수 있습니다.</p>
+    <ul>
+      <li><b>데이터 출처</b> — 네이버 증권(국내주식·ETF·해외 시총·수급·업종), Yahoo Finance(해외 시세·시장 지표), 연합뉴스 RSS(경제·세계 뉴스), Nasdaq 캘린더(미국 일정)</li>
+      <li><b>AI 분석 방식</b> — ‘내일 주목’과 3줄 브리핑은 Gemini AI(사용량을 다 쓰면 Groq AI)가 쓰고, 쓸 수 없으면 규칙 신호로 대신해요. 저점·장기 섹션은 공개된 공식의 규칙 스크리닝이에요.</li>
+      <li><b>매일 8시 갱신</b> — 매일 아침 08:00 KST에 자동 새로고침하고, 새로고침 버튼으로 실시간 데이터를 다시 가져올 수 있어요.</li>
+    </ul>
+    <p>기사별 관련주(국내 87·미국 38 후보 중 최대 3개, 간접 영향은 그렇게 표시)와 관련 유튜브 영상을 함께 보여줍니다. 국내 실적·배당 일정은 무료 소스가 없어 아직 넣지 못했고, 수급은 국내 시총 TOP 20 합산(전일 확정치)입니다. 관심종목과 카드 펼침 상태는 이 기기에만 저장됩니다. 네이버는 공식 금융 API가 없어 내부 주소를 쓰므로, 가져오지 못하면 해당 항목은 ‘확인 불가’로 표기합니다.</p>
   </details>
   <aside class="caution" role="note">
-    <h3>⚠️ 꼭 읽어주세요 — 투자 주의</h3>
-    <ul>
-      <li>주목 점수는 종목끼리 비교한 상대 점수예요. AI 분석은 상승을 보장하지 않으니 참고만 하고, 투자 판단은 본인 책임이에요.</li>
-      <li>이 페이지의 ‘내일 주목’은 <b>오를 가능성을 보여주는 신호</b>일 뿐, 내일 상승을 <b>보장하지 않습니다</b>. 투자 권유가 아니며, 투자 판단과 그에 따른 책임은 <b>본인에게 있습니다</b>.</li>
-      <li>‘저점 근접’과 ‘저평가’는 그만큼 떨어졌거나 실적이 나빠졌다는 뜻일 수 있어요. 추가 하락 가능성을 배제하지 않으니 근거 숫자를 직접 확인하세요.</li>
-      <li>가격·뉴스는 표시된 출처·시간 기준이며, 실시간 체결가와 다를 수 있습니다.</li>
-    </ul>
+    <h3>꼭 읽어주세요 — 투자 주의</h3>
+    <p>이 페이지는 <b>가능성 신호</b>이며 투자 권유가 아닙니다. 저점 근접·저평가는 추가 하락 가능성을 배제하지 않으며, 투자 판단과 책임은 본인에게 있습니다.</p>
   </aside>
 </main>
 </div>
@@ -231,10 +243,10 @@ const SECTIONS = [
 ];
 // 보기 방식: 위쪽 큰 분류를 고르고, 아래 작은 분류로 좁혀요.
 const VIEWS = [
-  {key:'today', label:'오늘의 시장', subs:['krStocks','usStocks','krEtfs','usEtfs']},
+  {key:'today', label:'오늘', subs:['krStocks','usStocks','krEtfs','usEtfs']},
   {key:'pick', label:'내일 주목', subs:['krStocks','usStocks','krEtfs','usEtfs']},
-  {key:'dip', label:'저점 관찰', subs:['dipKr','dipUs']},
-  {key:'long', label:'장기 가치', subs:['longKr','longUs']},
+  {key:'dip', label:'저점', subs:['dipKr','dipUs']},
+  {key:'long', label:'장기', subs:['longKr','longUs']},
   {key:'news', label:'뉴스', subs:['economy','world']},
 ];
 const SUB_LABELS = {krStocks:'국내주식', usStocks:'해외주식', krEtfs:'ETF 국장', usEtfs:'ETF 미장', dipKr:'국장', dipUs:'미장', longKr:'국장', longUs:'미장', economy:'경제 키워드', world:'세계 뉴스'};
@@ -517,14 +529,14 @@ function renderScorecard(){
   const o = sc.overall || {};
   const rows = Object.keys(SCORE_LABELS).map(k=>{
     const s = sc.sections?.[k]; if (!s || !s.count) return '';
-    return `<div class="score-row"><span class="score-label">${SCORE_LABELS[k]}</span><span class="score-vals">상승 ${s.up}/${s.count} (${s.upPct==null?'확인 불가':s.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(s.avgChangePct)}">${fmtSignedPct(s.avgChangePct)}</span></span></div>`;
+    const pct = s.upPct==null ? 0 : Math.max(0, Math.min(100, s.upPct));
+    return `<div class="score-bar-row"><span class="score-bar-label">${SCORE_LABELS[k]}</span><span class="score-bar" role="img" aria-label="${SCORE_LABELS[k]} 상승 ${s.up}/${s.count}종목"><span class="score-bar-fill" style="display:block;width:${pct.toFixed(1)}%"></span></span><span class="score-bar-vals">${s.up}/${s.count} · 평균 <span class="${cls(s.avgChangePct)}">${fmtSignedPct(s.avgChangePct)}</span></span></div>`;
   }).join('');
   const so = sc.screenOverall;
   const screenLine = so?.count ? `<p class="score-note">저점 관찰·장기 가치 종목은 상승 ${so.up}/${so.count}종목 (${so.upPct==null?'확인 불가':so.upPct.toFixed(1)+'%'}) · 평균 ${fmtSignedPct(so.avgChangePct)}였어요.</p>` : '';
   const cum = sc.cumulative?.days ? `<p class="score-note">누적 ${sc.cumulative.days}일 · 총 ${sc.cumulative.count}종목 중 상승 ${sc.cumulative.up}종목 (${sc.cumulative.upPct==null?'확인 불가':sc.cumulative.upPct.toFixed(1)+'%'}) · 평균 ${fmtSignedPct(sc.cumulative.avgChangePct)}</p>` : '';
-  const top = (sc.sections?.krStocks?.items||[]).slice(0,5).map(p=>`${esc(p.name)} <span class="${cls(p.changePct)}">${arrow(p.changePct)} ${fmtPct(p.changePct)}</span>`).join(' · ');
   const summary = `${esc(sc.date)} 픽 상승 <b>${o.up}/${o.count}종목</b> (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span>`;
-  $('#scorecard').innerHTML = accHtml('scorecard', '어제 픽 성적표', summary, `<p class="score-overall">${esc(sc.date)} 주목 종목의 오늘 등락이에요. 전체 상승 ${o.up}/${o.count}종목 (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span></p>${rows}${top?`<div class="score-top">국내 주목 상위 5: ${top}</div>`:''}${screenLine}${cum}<p class="score-note">떨어진 종목도 빼지 않고 그대로 집계한 관찰 기록이에요. 수익률이 아니며, 과거 등락이 내일 상승을 보장하지 않아요. 투자 판단은 본인 책임이에요.</p>`);
+  $('#scorecard').innerHTML = accHtml('scorecard', '어제 픽 성적표', summary, `<p class="score-overall">${esc(sc.date)} 주목 종목의 오늘 등락이에요. 전체 상승 ${o.up}/${o.count}종목 (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span></p>${rows}${screenLine}${cum}<p class="score-note">떨어진 종목도 빼지 않고 그대로 집계한 관찰 기록이에요. 수익률이 아니며, 과거 등락이 내일 상승을 보장하지 않아요. 투자 판단은 본인 책임이에요.</p>`);
 }
 function render(){
   // 구 데이터(새 섹션 없음)에서는 해당 보기 방식을 숨겨요.
@@ -547,7 +559,7 @@ function render(){
   renderSchedule();
   renderSectors();
   renderScorecard();
-  $('#viewNav').innerHTML = availViews.map(v=>`<button data-v="${v.key}" class="${v.key===view?(v.key==='pick'?'active-pick':'active'):''}" aria-pressed="${v.key===view}">${v.label}</button>`).join('');
+  $('#viewNav').innerHTML = availViews.map(v=>`<button data-v="${v.key}" class="${v.key===view?(v.key==='pick'?'active-pick':'active'):''}" aria-pressed="${v.key===view}"><span class="nav-dot" aria-hidden="true"></span>${v.label}</button>`).join('');
   document.querySelectorAll('#viewNav button').forEach(b=>b.onclick=()=>{
     view = b.dataset.v;
     const subs = VIEWS.find(v=>v.key===view).subs.filter(k=>data.sections?.[k]);
