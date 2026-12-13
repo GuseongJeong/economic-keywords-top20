@@ -394,6 +394,14 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
 
   if (aiCount > 0) data.picksSource = providers.picksUsed.has('gemini') ? 'gemini' : 'groq';
 
+  // 오늘의 키워드 TOP 5-7: the site's identity (two-tab redesign).
+  // Rule fallback already sits in data.todayKeywords (fetch-data /
+  // api/data); this only overwrites it on a valid AI answer.
+  let keywordsApplied = 0;
+  try {
+    keywordsApplied = await analyzeKeywords(data, { timeoutMs, providers });
+  } catch (e) { console.log('analyze-picks: keywords skipped:', String(e).slice(0, 200)); }
+
   // Gemini-picked related stocks for economy/world headlines. Independent
   // of the picks above: runs even if picks failed. Any failure keeps the
   // rule-based related stocks already in the data; changePct for symbols
@@ -404,14 +412,6 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
     relatedCount = await analyzeRelated(data, apiKey, { timeoutMs, batchAll, providers });
     if (relatedCount > 0) console.log(`analyze-picks: AI related stocks applied to ${relatedCount} headlines`);
   } catch (e) { console.log('analyze-picks: related stocks skipped:', String(e).slice(0, 200)); }
-
-  // 오늘의 키워드 TOP 5-7: the site's identity (two-tab redesign).
-  // Rule fallback already sits in data.todayKeywords (fetch-data /
-  // api/data); this only overwrites it on a valid AI answer.
-  let keywordsApplied = 0;
-  try {
-    keywordsApplied = await analyzeKeywords(data, { timeoutMs, providers });
-  } catch (e) { console.log('analyze-picks: keywords skipped:', String(e).slice(0, 200)); }
 
   // 오늘의 3줄 브리핑: one small AI call from market context + headlines
   // + top picks. fetch-data.js / api/data.js already put a rule-based
