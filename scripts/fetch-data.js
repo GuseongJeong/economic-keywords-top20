@@ -15,6 +15,7 @@ const { attachInvestorFlow } = require('./investor-flow');
 const { fetchSectors } = require('./sectors');
 const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, PICK_SECTIONS, ALL_SECTIONS } = require('./scorecard');
 const { fetchKrFundamentals, buildDipItems, buildLongItems, DIP_METHOD, LONG_METHOD } = require('./screen-sections');
+const { ruleKeywords } = require('./today-keywords');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -261,6 +262,8 @@ async function main() {
   // Rule briefing first; analyze-picks.js overwrites it with an AI one
   // when a key is present and the call succeeds.
   data.briefing = ruleBriefing(data);
+  // 오늘의 키워드 (규칙 예비): analyze-picks.js가 AI 키워드로 덮어씁니다.
+  try { data.todayKeywords = ruleKeywords(data); } catch (e) { console.log('rule keywords skipped:', String(e).slice(0, 150)); }
   data.schedule = await schedulePromise;
   data.investorFlow = investorFlow;
   data.sectors = await sectorsPromise;
@@ -349,6 +352,7 @@ async function main() {
 async function fillRelatedQuotes(saved, ruleData) {
   const need = new Set();
   for (const key of ['economy', 'world']) for (const it of (saved.sections?.[key]?.items || [])) for (const s of (it.relatedStocks || [])) if (s.changePct == null && s.symbol) need.add(s.symbol);
+  for (const kw of (saved.todayKeywords?.items || [])) for (const s of (kw.relatedStocks || [])) if (s.changePct == null && s.symbol) need.add(s.symbol);
   if (!need.size) return { filled: 0, restored: 0 };
   const quotes = {};
   // Naver realtime only serves Korean symbols (.KS/.KQ) — US symbols go
@@ -378,6 +382,20 @@ async function fillRelatedQuotes(saved, ruleData) {
       if (!kept.length) restored++;
     });
   }
+  // 오늘의 키워드 관련 종목도 같은 방식으로 채웁니다.
+  (saved.todayKeywords?.items || []).forEach((kw, idx) => {
+    const kept = (kw.relatedStocks || []).filter((s) => {
+      if (quotes[s.symbol]) {
+        s.changePct = quotes[s.symbol].changePct;
+        if (quotes[s.symbol].price != null) s.price = quotes[s.symbol].price;
+        s.currency = quotes[s.symbol].currency || (isUsSymbol(s.symbol) ? 'USD' : 'KRW');
+        filled++; return true;
+      }
+      return s.changePct != null;
+    });
+    kw.relatedStocks = kept.length ? kept : (ruleData.todayKeywords?.items?.[idx]?.relatedStocks || []);
+    if (!kept.length) restored++;
+  });
   console.log(`related quotes: filled ${filled}, restored rule-based for ${restored} headlines`);
   return { filled, restored };
 }
