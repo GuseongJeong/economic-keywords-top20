@@ -195,8 +195,8 @@ function buildLongItems(candidates, { headlines = [], limit = 20 } = {}) {
   return { items: rows.slice(0, limit), screened: rows.length };
 }
 
-const DIP_METHOD = '이렇게 골랐어요: 대형·주요 종목 후보에서 52주 최저가에 가깝고(40점), 고점 대비 낙폭이 크고(30점), 거래량이 늘고(15점), 수급이 돌아서는(15점, 해외는 중립 7점) 순으로 점수를 매긴 규칙 스크리닝이에요. AI 추천이 아니며, 저점 근접은 추가 하락 가능성을 배제하지 않아요.';
-const LONG_METHOD = '이렇게 골랐어요: PER이 낮고(30점), PBR이 낮고(25점), 배당수익률이 높고(20점), 외국인·기관 수급이 좋고(15점, 해외는 중립 7점), 시총이 큰(10점) 순으로 점수를 매긴 규칙 스크리닝이에요. 적자 종목과 시총 하한(국내 1조원·해외 100억 달러) 미만은 제외했어요. AI 추천이 아니며, 저평가는 실적 악화의 반영일 수 있어요.';
+const DIP_METHOD = '이렇게 골랐어요: 1년 최저가에 가깝고, 고점에서 많이 내려왔고, 거래가 늘어난 종목을 앞에 뒀어요. 더 떨어질 수도 있어요.';
+const LONG_METHOD = '이렇게 골랐어요: 이익·자산에 비해 싸고 배당을 주는 종목을 앞에 뒀어요. 적자이거나 너무 작은 회사는 뺐어요. 싸다고 꼭 오르는 건 아니에요.';
 
 module.exports = {
   fetchKrFundamentals, metricsFromInfos, parseNum,
