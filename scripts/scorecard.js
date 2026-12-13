@@ -102,9 +102,24 @@ function computeScorecard(archive, today, priceBySymbol) {
   }
   const overall = statsOf(allRows);
   const screenOverall = statsOf(screenRows);
+  // 휴장 구간 채점 방지: 픽 가격과 채점 가격 사이에 거래일이 없으면
+  // (예: 토·일 픽을 일·월 개장 전 가격과 비교) 전 종목 0%가 됩니다.
+  // 이를 성적으로 기록하면 누적 상승 비율이 주말마다 오염되므로,
+  // 전 종목 보합이면 채점하지 않고 휴장으로 표시합니다.
+  const allFlat = overall.count > 0 && overall.flat === overall.count
+    && (screenOverall.count === 0 || screenOverall.flat === screenOverall.count);
+  if (allFlat) {
+    delete entry.result;
+    return {
+      status: 'pending',
+      message: '휴장일이라 어제 픽 채점을 건너뛰었어요. 다음 거래일 픽부터 채점해요.',
+      date: entry.date, scoredOn: today, overall, screenOverall,
+    };
+  }
   entry.result = { scoredOn: today, overall };
-  // 누적: result가 남은 모든 날짜(오늘 채점한 것 포함)를 합산.
-  const done = (archive || []).filter((e) => e.result?.overall?.count);
+  // 누적: result가 남은 날짜 중 휴장(전 종목 보합) 기록은 제외하고 합산.
+  const done = (archive || []).filter((e) => e.result?.overall?.count
+    && e.result.overall.flat !== e.result.overall.count);
   const cumCount = done.reduce((a, e) => a + e.result.overall.count, 0);
   const cumUp = done.reduce((a, e) => a + e.result.overall.up, 0);
   const cumAvg = cumCount
