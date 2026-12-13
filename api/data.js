@@ -12,6 +12,7 @@ const { fetchUsMarketCaps, applyUsMarketCaps } = require('../scripts/us-marketca
 const { fetchSchedule } = require('../scripts/schedule.js');
 const { attachInvestorFlow } = require('../scripts/investor-flow.js');
 const { fetchSectors } = require('../scripts/sectors.js');
+const { ruleKeywords } = require('../scripts/today-keywords.js');
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url, ms = 8000) {
@@ -135,6 +136,9 @@ module.exports = async (req, res) => {
     // after a manual refresh.)
     data.marketContext = await ctxPromise;
     data.briefing = ruleBriefing(data);
+    // 오늘의 키워드 (규칙 예비): AI가 성공하면 analyzePicks가 덮어씁니다.
+    try { data.todayKeywords = ruleKeywords(data); } catch { /* keyword tab falls back to headlines */ }
+    const ruleKeywordsBackup = data.todayKeywords;
     data.investorFlow = investorFlow;
     data.sectors = await sectorsPromise;
     data.schedule = await schedulePromise;
@@ -159,6 +163,7 @@ module.exports = async (req, res) => {
     try {
       const need = new Set();
       for (const key of ['economy', 'world']) for (const it of data.sections[key].items) for (const s of (it.relatedStocks || [])) if (s.changePct == null && s.symbol) need.add(s.symbol);
+      for (const kw of (data.todayKeywords?.items || [])) for (const s of (kw.relatedStocks || [])) if (s.changePct == null && s.symbol) need.add(s.symbol);
       if (need.size) {
         const quotes = {};
         const krNeed = [...need].filter((s) => !isUsSymbol(s));
@@ -181,9 +186,34 @@ module.exports = async (req, res) => {
             it.relatedStocks = kept.length ? kept : ruleRelated[key][idx];
           });
         }
+        (data.todayKeywords?.items || []).forEach((kw, idx) => {
+          const kept = (kw.relatedStocks || []).filter((s) => {
+            if (quotes[s.symbol]) {
+              s.changePct = quotes[s.symbol].changePct;
+              if (quotes[s.symbol].price != null) s.price = quotes[s.symbol].price;
+              s.currency = quotes[s.symbol].currency || (isUsSymbol(s.symbol) ? 'USD' : 'KRW');
+              return true;
+            }
+            return s.changePct != null;
+          });
+          kw.relatedStocks = kept.length ? kept : (ruleKeywordsBackup?.items?.[idx]?.relatedStocks || []);
+        });
       }
     } catch { /* keep whatever related stocks are already there */ }
     try { await ytPromise; } catch { /* relatedVideos stay empty; frontend shows search link */ }
+    // 키워드 카드 영상 보강: 규칙 키워드는 영상 수집 전에 만들어졌을 수 있어요.
+    try {
+      const heads = [...data.sections.economy.items, ...data.sections.world.items];
+      for (const kw of (data.todayKeywords?.items || [])) {
+        if ((kw.relatedVideos || []).length) continue;
+        const titles = new Set((kw.headlines || []).map(h => h.title));
+        const seen = new Set(); const vids = [];
+        for (const h of heads) if (titles.has(h.title)) for (const v of (h.relatedVideos || [])) {
+          if (v?.videoId && !seen.has(v.videoId) && vids.length < 3) { seen.add(v.videoId); vids.push(v); }
+        }
+        kw.relatedVideos = vids;
+      }
+    } catch { /* videos optional on keyword cards */ }
     res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');
     res.status(200).json(data);
   } catch(e){ res.status(502).json({error:String(e), fallback:true}); }
