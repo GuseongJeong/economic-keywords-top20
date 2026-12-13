@@ -139,7 +139,7 @@ async function fetchSchedule(usSymbols = []) {
     date: today,
     events: events.slice(0, 12),
     categories: okCats,
-    note: '국내 공모주는 네이버 증권, 미국 실적·경제지표·배당락은 Nasdaq 캘린더 기준입니다. 미국 일정 날짜는 미국 현지 날짜입니다.',
+    note: '미국 일정 날짜는 미국 현지 날짜예요.',
   };
 }
 
