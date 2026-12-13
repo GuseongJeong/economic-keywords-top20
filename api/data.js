@@ -3,6 +3,9 @@
 // cap) with Yahoo Finance fallback, Yahoo for US stocks/ETFs, Yonhap RSS.
 // No API keys. On live-source failure it returns { error, fallback:true }
 // and the frontend falls back to public/data.json (daily GitHub Action snapshot).
+// Successful responses are cached for 5 minutes (CDN s-maxage + in-memory
+// memo + in-flight de-duplication) so repeated refresh presses share one
+// AI run; see REFRESH_CACHE_TTL_MS below. Errors are never cached.
 const { naverSection, naverQuotes } = require('../scripts/naver.js');
 const { RELATED_BY_SYMBOL, isUsSymbol, KR_UNIVERSE, US_UNIVERSE } = require('../scripts/related-universe.js');
 const { fetchKrFundamentals, buildDipItems, buildLongItems, DIP_METHOD, LONG_METHOD } = require('../scripts/screen-sections.js');
@@ -66,7 +69,20 @@ function pick(q, headlines) {
     reason:`${q.name}은(는) 전일 대비 ${ch>=0?'+':''}${ch}%이며, 거래량은 평균 대비 ${vr?Math.round(vr*100)/100+'배':'확인 불가'}입니다.`+(news.length?` 관련 뉴스: ${news[0].title}`:''),
     risk:'뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.', relatedNews:news};
 }
-module.exports = async (req, res) => {
+// Refresh cache: many visitors pressing 새로고침 must not each trigger
+// AI calls (Gemini/Groq free quota). Three layers, all 5 minutes:
+//  1) Vercel CDN via Cache-Control s-maxage (see handler below),
+//  2) in-memory memo per warm function instance,
+//  3) in-flight de-duplication: concurrent presses on one instance
+//     share a single build instead of starting parallel AI runs.
+// Only successful (200) payloads are cached; errors are no-store so a
+// transient failure never sticks for 5 minutes.
+const REFRESH_CACHE_TTL_MS = 5 * 60 * 1000;
+const REFRESH_CACHE_CONTROL = 'public, max-age=0, s-maxage=300, stale-while-revalidate=600';
+let refreshMemo = null; // { at: epochMs, body: dataObject }
+let refreshInflight = null; // Promise<{status, body}> shared by concurrent presses
+
+async function buildData() {
   try {
     const [eco, world] = await Promise.all([
       fetchText('https://www.yna.co.kr/rss/economy.xml').then(rss).catch(()=>[]),
@@ -91,7 +107,7 @@ module.exports = async (req, res) => {
     const usExtraPromise=Promise.all(US_UNIVERSE.filter(x=>!U.usStocks.some(([s])=>s===x.symbol)).map(async x=>[x.symbol,await quote(x.symbol,x.name)])).catch(()=>[]);
     const [kr,us,krE,usE] = await Promise.all([krSection('krStocks','marketCap'),section('usStocks','volume'),krSection('krEtfs','tradingValue'),section('usEtfs','volume')]);
     const usCaps=await usCapPromise; applyUsMarketCaps(us,usCaps); applyUsMarketCaps(usE,usCaps);
-    if (!kr.items.length && !us.length) return res.status(502).json({error:'live sources unavailable', fallback:true});
+    if (!kr.items.length && !us.length) return { status: 502, body: { error: 'live sources unavailable', fallback: true } };
     const krItems = kr.items, krEItems = krE.items;
     const investorFlow=await attachInvestorFlow(krItems,{concurrency:10,timeoutMs:5000}).catch(()=>null);
     const krSourceName = (kr.source === 'naver' || krE.source === 'naver') ? 'naver' : 'yahoo';
@@ -214,7 +230,54 @@ module.exports = async (req, res) => {
         kw.relatedVideos = vids;
       }
     } catch { /* videos optional on keyword cards */ }
-    res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');
-    res.status(200).json(data);
-  } catch(e){ res.status(502).json({error:String(e), fallback:true}); }
+    return { status: 200, body: data };
+  } catch (e) { return { status: 502, body: { error: String(e), fallback: true } }; }
+}
+
+let buildImpl = buildData; // swapped only by tests
+
+module.exports = async (req, res) => {
+  try {
+    const now = Date.now();
+    if (refreshMemo && now - refreshMemo.at < REFRESH_CACHE_TTL_MS) {
+      res.setHeader('Cache-Control', REFRESH_CACHE_CONTROL);
+      res.setHeader('Age', String(Math.floor((now - refreshMemo.at) / 1000)));
+      res.setHeader('X-Refresh-Cache', 'memo');
+      return res.status(200).json(refreshMemo.body);
+    }
+    if (!refreshInflight) {
+      refreshInflight = buildImpl()
+        .then((result) => {
+          if (result.status === 200) refreshMemo = { at: Date.now(), body: result.body };
+          return result;
+        })
+        .finally(() => { refreshInflight = null; });
+    }
+    const result = await refreshInflight;
+    if (result.status === 200) {
+      // s-maxage: Vercel's CDN caches this for 5 minutes and serves
+      // later refresh presses without invoking the function (no AI).
+      // max-age=0 keeps browsers revalidating so they see the CDN copy.
+      // stale-while-revalidate lets the CDN serve the recent result
+      // while one background revalidation runs after the 5 minutes.
+      res.setHeader('Cache-Control', REFRESH_CACHE_CONTROL);
+      res.setHeader('X-Refresh-Cache', 'miss');
+    } else {
+      res.setHeader('Cache-Control', 'no-store');
+    }
+    return res.status(result.status).json(result.body);
+  } catch (e) {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(502).json({ error: String(e), fallback: true });
+  }
+};
+
+// Test hooks (not used in production): seed/inspect the memo and swap
+// the builder so header behaviour can be verified without live sources.
+module.exports._test = {
+  TTL_MS: REFRESH_CACHE_TTL_MS,
+  CACHE_CONTROL: REFRESH_CACHE_CONTROL,
+  setMemo(body, at = Date.now()) { refreshMemo = { at, body }; },
+  clear() { refreshMemo = null; refreshInflight = null; },
+  setBuilder(fn) { buildImpl = fn || buildData; },
 };
