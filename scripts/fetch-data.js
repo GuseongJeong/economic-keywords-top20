@@ -13,7 +13,7 @@ const { fetchUsMarketCaps, applyUsMarketCaps } = require('./us-marketcap');
 const { fetchSchedule } = require('./schedule');
 const { attachInvestorFlow } = require('./investor-flow');
 const { fetchSectors } = require('./sectors');
-const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, PICK_SECTIONS, ALL_SECTIONS } = require('./scorecard');
+const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, gradeTarget, PICK_SECTIONS, ALL_SECTIONS } = require('./scorecard');
 const { fetchKrFundamentals, buildDipItems, buildLongItems, DIP_METHOD, LONG_METHOD } = require('./screen-sections');
 const { ruleKeywords } = require('./today-keywords');
 
@@ -297,7 +297,7 @@ async function main() {
   try {
     const saved = JSON.parse(fs.readFileSync(outPath, 'utf8'));
     await fillRelatedQuotes(saved, data);
-    // 어제 픽 성적표: archive today's final picks (AI or rule) inside
+    // 주목 종목 성적표: archive today's final picks (AI or rule) inside
     // data.json — the workflow commits only this file, so the archive
     // rides along and tomorrow's run scores it. Seed from the previous
     // data.json picks when no archive exists yet (first run of this
@@ -318,10 +318,13 @@ async function main() {
           if (q.symbol && q.price != null) priceBySymbol[q.symbol] = q.price;
         }
       }
-      const past = archive.filter((e) => e.date < today);
-      if (past.length) {
+      // 채점 대상은 공정성 규칙(평일 픽 + 장 두 번 경과)을 통과한
+      // 가장 최근 날짜 — 주말 픽이나 어제 픽이 대상이 아닐 수 있어
+      // 가격 조회도 같은 대상 기준으로 합니다.
+      const target = gradeTarget(archive, today);
+      if (target) {
         const need = new Set();
-        for (const key of ALL_SECTIONS) for (const p of (past[past.length - 1].sections[key] || [])) {
+        for (const key of ALL_SECTIONS) for (const p of (target.sections[key] || [])) {
           if (priceBySymbol[p.symbol] == null) need.add(p.symbol);
         }
         if (need.size) {
