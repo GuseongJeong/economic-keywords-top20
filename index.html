@@ -807,9 +807,9 @@ function renderScorecard(){
   const sc = data.scorecard;
   if (!sc) { $('#scorecard').innerHTML = ''; return; }
   if (sc.status !== 'ready') {
-    const msg = sc.message || '내일부터 어제 픽 성적표가 표시됩니다.';
-    $('#scorecard').innerHTML = accHtml('scorecard', '어제 픽 성적표 — 어제 주목 종목, 오늘 어땠나', esc(msg.split('.')[0] + '.'),
-      `<p class="score-overall">${esc(msg)}</p><p class="score-note">전날 주목 종목이 오늘 어떻게 됐는지, 떨어진 종목까지 포함해 그대로 공개해요. 수익률이 아니며 상승을 보장하지 않아요.</p>`);
+    const msg = sc.message || '주목 종목은 장이 하루 지난 뒤 채점해요. 채점 결과가 나오면 여기에 보여줘요.';
+    $('#scorecard').innerHTML = accHtml('scorecard', '주목 종목 성적표 — 고른 종목, 그 뒤 어땠나', esc(msg.split('.')[0] + '.'),
+      `<p class="score-overall">${esc(msg)}</p><p class="score-note">주목 종목이 그 뒤 어떻게 됐는지, 떨어진 종목까지 포함해 그대로 공개해요. 수익률이 아니며 상승을 보장하지 않아요.</p>`);
     return;
   }
   const o = sc.overall || {};
@@ -822,7 +822,7 @@ function renderScorecard(){
   const screenLine = so?.count ? `<p class="score-note">바닥 반등·장기 가치 종목은 상승 ${so.up}/${so.count}종목 (${so.upPct==null?'확인 불가':so.upPct.toFixed(1)+'%'}) · 평균 ${fmtSignedPct(so.avgChangePct)}였어요.</p>` : '';
   const cum = sc.cumulative?.days ? `<p class="score-note">누적 ${sc.cumulative.days}일 · 총 ${sc.cumulative.count}종목 중 상승 ${sc.cumulative.up}종목 (${sc.cumulative.upPct==null?'확인 불가':sc.cumulative.upPct.toFixed(1)+'%'}) · 평균 ${fmtSignedPct(sc.cumulative.avgChangePct)}</p>` : '';
   const summary = `${esc(sc.date)} 픽 상승 <b>${o.up}/${o.count}종목</b> (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span>`;
-  $('#scorecard').innerHTML = accHtml('scorecard', '어제 픽 성적표 — 어제 주목 종목, 오늘 어땠나', summary, `<p class="score-overall">${esc(sc.date)} 주목 종목의 오늘 등락이에요. 전체 상승 ${o.up}/${o.count}종목 (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span></p>${rows}${screenLine}${cum}<p class="score-note">떨어진 종목도 빼지 않고 그대로 집계한 관찰 기록이에요. 수익률이 아니며, 과거 등락이 내일 상승을 보장하지 않아요. 투자 판단은 본인 책임이에요.</p>`);
+  $('#scorecard').innerHTML = accHtml('scorecard', '주목 종목 성적표 — 고른 종목, 그 뒤 어땠나', summary, `<p class="score-overall">${esc(sc.date)}에 고른 주목 종목이 그 뒤 어떻게 됐는지예요. 전체 상승 ${o.up}/${o.count}종목 (${o.upPct==null?'확인 불가':o.upPct.toFixed(1)+'%'}) · 평균 <span class="${cls(o.avgChangePct)}">${fmtSignedPct(o.avgChangePct)}</span></p>${rows}${screenLine}${cum}<p class="score-note">떨어진 종목도 빼지 않고 그대로 집계한 관찰 기록이에요. 수익률이 아니며, 과거 등락이 내일 상승을 보장하지 않아요. 투자 판단은 본인 책임이에요.</p>`);
 }
 
 /* ===== 종목/뉴스 행 ===== */
