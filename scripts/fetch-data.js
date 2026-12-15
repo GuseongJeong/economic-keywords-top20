@@ -20,6 +20,12 @@ const { fetchPopularKeywords } = require('./popular-keywords');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// 선택 데이터용 상한: 약속이 멈춰도 fallback으로 진행 (일일 실행 보호)
+function withDeadline(promise, ms, fallback, label) {
+  let timer;
+  const limit = new Promise((r) => { timer = setTimeout(() => { console.log(`${label}: deadline ${ms}ms exceeded, using fallback`); r(fallback); }, ms); });
+  return Promise.race([Promise.resolve(promise).catch(() => fallback), limit]).finally(() => clearTimeout(timer));
+}
 
 async function fetchText(url, timeoutMs = 9000) {
   const c = new AbortController();
@@ -168,6 +174,16 @@ async function fetchSection(key, sortBy) {
 
 async function main() {
   const outPath = process.argv[2] || 'public/data.json';
+  // 전체 워치독: 5분을 넘기면 강제 종료. 이번 실행에서 data.json이
+  // 이미 쓰였으면 성공(0), 아니면 실패(1)로 끝내 워크플로가 매달리지 않게.
+  const startedAt = Date.now();
+  const watchdog = setTimeout(() => {
+    let wrote = false;
+    try { wrote = fs.statSync(outPath).mtimeMs >= startedAt; } catch {}
+    console.log(`watchdog: 300s exceeded, data written=${wrote}, exiting`);
+    process.exit(wrote ? 0 : 1);
+  }, 300000);
+  watchdog.unref?.();
   const prev = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : null;
   const generatedAt = new Date().toISOString();
   const [eco, world] = await Promise.all([fetchRss('https://www.yna.co.kr/rss/economy.xml'), fetchRss('https://www.yna.co.kr/rss/international.xml')]);
@@ -178,20 +194,19 @@ async function main() {
   // relatedVideos empty and the frontend shows a search link instead.
   const economyItems = eco.slice(0, 20).map((h) => ({ ...h, relatedVideos: [] }));
   const worldItems = world.slice(0, 20).map((h) => ({ ...h, relatedVideos: [] }));
-  const ytPromise = attachRelatedVideos([...economyItems, ...worldItems], { concurrency: 5, timeoutMs: 5000, deadlineMs: 25000 })
-    .catch(() => 0);
+  const ytPromise = withDeadline(attachRelatedVideos([...economyItems, ...worldItems], { concurrency: 5, timeoutMs: 5000, deadlineMs: 25000 }), 35000, 0, 'youtube');
   // Market context strip (indices/FX/rates/commodities) overlaps too.
-  const schedulePromise = fetchSchedule([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s)).catch(() => null);
-  const usCapPromise = fetchUsMarketCaps([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s).concat(US_UNIVERSE.map((x) => x.symbol))).catch(() => ({}));
+  const schedulePromise = withDeadline(fetchSchedule([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s)), 25000, null, 'schedule');
+  const usCapPromise = withDeadline(fetchUsMarketCaps([...UNIVERSE.usStocks, ...UNIVERSE.usEtfs].map(([s]) => s).concat(US_UNIVERSE.map((x) => x.symbol))), 40000, {}, 'us-marketcap');
   // 저점/장기 스크리닝 후보: 국내 87종목 지표+시세, 해외 후보 중
   // usStocks 유니버스에 없는 종목의 Yahoo 시세. 전부 겹쳐서 가져옵니다.
-  const krFundPromise = fetchKrFundamentals(KR_UNIVERSE.map((x) => x.symbol)).catch(() => ({}));
-  const krScreenQuotesPromise = naverQuotes(KR_UNIVERSE.map((x) => x.symbol)).catch(() => ({}));
+  const krFundPromise = withDeadline(fetchKrFundamentals(KR_UNIVERSE.map((x) => x.symbol)), 40000, {}, 'kr-fundamentals');
+  const krScreenQuotesPromise = withDeadline(naverQuotes(KR_UNIVERSE.map((x) => x.symbol)), 30000, {}, 'kr-screen-quotes');
   const usExtraSymbols = US_UNIVERSE.filter((x) => !UNIVERSE.usStocks.some(([s]) => s === x.symbol));
   const usExtraPromise = Promise.all(usExtraSymbols.map(async (x) => [x.symbol, await yahooQuote(x.symbol, x.name)])).catch(() => []);
-  const ctxPromise = fetchMarketContext().catch((e) => { console.log('market-context skipped:', String(e).slice(0, 150)); return []; });
-  const sectorsPromise = fetchSectors().catch(() => null);
-  const popularPromise = fetchPopularKeywords({ timeoutMs: 9000 }).catch(() => null);
+  const ctxPromise = withDeadline(fetchMarketContext(), 25000, [], 'market-context');
+  const sectorsPromise = withDeadline(fetchSectors(), 20000, null, 'sectors');
+  const popularPromise = withDeadline(fetchPopularKeywords({ timeoutMs: 7000, budgetMs: 15000 }), 18000, null, 'popular');
   // Korean sections: Naver first (real market cap), Yahoo fallback.
   // naverSection throws on any failure; an empty result also falls back.
   async function krWithFallback(key, sortBy) {
@@ -209,7 +224,7 @@ async function main() {
   const usCaps = await usCapPromise;
   applyUsMarketCaps(us.items, usCaps);
   applyUsMarketCaps(usEtf.items, usCaps);
-  const investorFlow = await attachInvestorFlow(kr.items).catch(() => null);
+  const investorFlow = await withDeadline(attachInvestorFlow(kr.items), 25000, null, 'investor-flow');
   // 저점 근접·반등 관찰 + 장기 가치 관찰 (규칙 스크리닝, AI 아님)
   const [krFund, krScreenQuotes, usExtra] = await Promise.all([krFundPromise, krScreenQuotesPromise, usExtraPromise]);
   const krItemBy = Object.fromEntries(kr.items.map((q) => [q.symbol, q]));
@@ -291,7 +306,7 @@ async function main() {
   if (process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY) {
     try {
       const { spawnSync } = require('child_process');
-      const r = spawnSync(process.execPath, [path.join(__dirname, 'analyze-picks.js'), outPath], { encoding: 'utf8', timeout: 180000, env: process.env });
+      const r = spawnSync(process.execPath, [path.join(__dirname, 'analyze-picks.js'), outPath], { encoding: 'utf8', timeout: 150000, killSignal: 'SIGKILL', env: process.env });
       if (r.stdout) console.log(r.stdout.trim());
       if (r.stderr) console.log('analyze-picks stderr:', r.stderr.slice(0, 500));
     } catch (e) { console.log('analyze-picks skipped:', String(e).slice(0, 200)); }
@@ -414,5 +429,7 @@ async function fillRelatedQuotes(saved, ruleData) {
   console.log(`related quotes: filled ${filled}, restored rule-based for ${restored} headlines`);
   return { filled, restored };
 }
-if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) main()
+  .then(() => process.exit(0)) // 멈춘 선택 fetch가 프로세스를 붙잡지 않게
+  .catch((e) => { console.error(e); process.exit(1); });
 module.exports = { main, fillRelatedQuotes };
