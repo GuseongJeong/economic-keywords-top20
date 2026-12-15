@@ -16,6 +16,7 @@ const { fetchSectors } = require('./sectors');
 const { kstDate, dateOfGenerated, buildArchiveEntry, mergeArchive, computeScorecard, gradeTarget, PICK_SECTIONS, ALL_SECTIONS } = require('./scorecard');
 const { fetchKrFundamentals, buildDipItems, buildLongItems, DIP_METHOD, LONG_METHOD } = require('./screen-sections');
 const { ruleKeywords } = require('./today-keywords');
+const { fetchPopularKeywords } = require('./popular-keywords');
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -190,6 +191,7 @@ async function main() {
   const usExtraPromise = Promise.all(usExtraSymbols.map(async (x) => [x.symbol, await yahooQuote(x.symbol, x.name)])).catch(() => []);
   const ctxPromise = fetchMarketContext().catch((e) => { console.log('market-context skipped:', String(e).slice(0, 150)); return []; });
   const sectorsPromise = fetchSectors().catch(() => null);
+  const popularPromise = fetchPopularKeywords({ timeoutMs: 9000 }).catch(() => null);
   // Korean sections: Naver first (real market cap), Yahoo fallback.
   // naverSection throws on any failure; an empty result also falls back.
   async function krWithFallback(key, sortBy) {
@@ -265,6 +267,16 @@ async function main() {
   // 오늘의 키워드 (규칙 예비): analyze-picks.js가 AI 키워드로 덮어씁니다.
   try { data.todayKeywords = ruleKeywords(data); } catch (e) { console.log('rule keywords skipped:', String(e).slice(0, 150)); }
   data.schedule = await schedulePromise;
+  // 오늘의 인기 키워드 (구글 급상승 + 유튜브 인기 동영상). 실패한
+  // 목록은 이전 data.json 값을 이어서 보여줍니다.
+  const popular = await popularPromise;
+  data.popularKeywords = {
+    google: popular?.google?.length ? popular.google : (prev?.popularKeywords?.google || []),
+    youtube: popular?.youtube?.length ? popular.youtube : (prev?.popularKeywords?.youtube || []),
+    source: popular?.source || prev?.popularKeywords?.source || { google: null, youtube: null },
+    generatedAt: popular?.generatedAt || prev?.popularKeywords?.generatedAt || null,
+  };
+  console.log(`popular: google ${data.popularKeywords.google.length} (${data.popularKeywords.source.google}) youtube ${data.popularKeywords.youtube.length} (${data.popularKeywords.source.youtube})`);
   data.investorFlow = investorFlow;
   data.sectors = await sectorsPromise;
   // Keep previous picks under their old keys for fallback use (harmless, ignored by the app).
