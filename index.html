@@ -260,7 +260,7 @@ aside.caution p b{color:var(--text)}
 .tagline{font-size:15px;color:var(--dim);line-height:1.55;margin:2px 0 0}
 .tagline b{color:var(--accent)}
 .tabbar{position:sticky;top:0;z-index:50;display:flex;gap:4px;margin:16px -16px 0;padding:10px 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.tabbar [role=tab]{flex:1;border:none;background:var(--surface);color:var(--dim);padding:14px 8px;border-radius:14px;cursor:pointer;font-size:18px;font-weight:900;font-family:inherit;white-space:nowrap}
+.tabbar [role=tab]{flex:1;min-width:0;border:none;background:var(--surface);color:var(--dim);padding:13px 4px;border-radius:14px;cursor:pointer;font-size:16px;font-weight:900;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabbar [role=tab][aria-selected=true]{background:var(--accent);color:var(--on-accent)}
 .tabbar [role=tab]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .panel{padding-top:18px}
@@ -356,6 +356,22 @@ aside.caution p b{color:var(--text)}
 @media (prefers-reduced-motion: reduce){
   .lotto-ball.spinning{animation:none}
 }
+
+/* ===== 인기 키워드 탭: 구글 급상승 + 유튜브 인기 동영상 ===== */
+.pop-intro{font-size:15px;color:var(--dim);line-height:1.6;margin:0 2px 12px;word-break:keep-all}
+.pop-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text)}
+.pop-row:last-child{border-bottom:none}
+.pop-rank{flex:none;width:30px;height:30px;border-radius:50%;background:var(--surface);color:var(--dim);font-size:15px;font-weight:900;line-height:30px;text-align:center}
+.pop-rank.top3{background:var(--accent);color:var(--on-accent)}
+.pop-main{flex:1;min-width:0}
+.pop-name{display:block;font-size:17px;font-weight:700;line-height:1.45;word-break:keep-all}
+.pop-meta{display:block;font-size:13px;color:var(--dim);line-height:1.5;margin-top:2px;word-break:keep-all}
+.pop-side{flex:none;font-size:13px;font-weight:700;color:var(--accent);background:var(--down-tint);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pop-thumb{flex:none;width:96px;height:54px;object-fit:cover;border-radius:10px;background:var(--surface)}
+.pop-empty{font-size:15px;color:var(--dim);line-height:1.65;margin:6px 0}
+.pop-empty a{color:var(--accent);font-weight:700}
+.pop-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:400px){.pop-thumb{width:80px;height:45px}.pop-name{font-size:16px}}
 </style>
 </head>
 <body>
@@ -378,6 +394,7 @@ aside.caution p b{color:var(--text)}
 <nav class="tabbar" role="tablist" aria-label="보기 방식">
   <button role="tab" id="tab-keywords" aria-selected="true" aria-controls="panel-keywords" data-tab="keywords">오늘의 키워드</button>
   <button role="tab" id="tab-stocks" aria-selected="false" aria-controls="panel-stocks" data-tab="stocks" tabindex="-1">오늘의 종목</button>
+  <button role="tab" id="tab-popular" aria-selected="false" aria-controls="panel-popular" data-tab="popular" tabindex="-1">인기 키워드</button>
 </nav>
 <main>
   <section class="panel" id="panel-keywords" role="tabpanel" aria-labelledby="tab-keywords">
@@ -399,6 +416,9 @@ aside.caution p b{color:var(--text)}
       <div id="schedule"></div>
       <div id="scorecard"></div>
     </div>
+  </section>
+  <section class="panel" id="panel-popular" role="tabpanel" aria-labelledby="tab-popular" hidden>
+    <div id="popularArea"></div>
   </section>
   <div class="menu-stack" style="margin-top:14px">
     <div id="lotto"></div>
@@ -454,9 +474,9 @@ const NAME_ONLY = {
   usEtfs:['SPDR S&P 500','Invesco QQQ','Vanguard S&P 500','iShares Russell 2000','SPDR Dow Jones','Vanguard Total Stock','ARK Innovation','Technology Select','Financial Select','Energy Select'],
 };
 let data = null;
-let subs = {today:'krStocks', pick:'krStocks', news:'economy', dip:'dipKr', long:'longKr', chip:'krStocks', etf:'krEtfs', pickSub:'krStocks', dipSub:'dipKr', longSub:'longKr'};
+let subs = {today:'krStocks', pick:'krStocks', news:'economy', dip:'dipKr', long:'longKr', chip:'krStocks', etf:'krEtfs', pickSub:'krStocks', dipSub:'dipKr', longSub:'longKr', popular:'google'};
 let activeTab = 'keywords';
-try { const t = localStorage.getItem('econ-tab-v1'); if (t==='keywords' || t==='stocks') activeTab = t; } catch(e){}
+try { const t = localStorage.getItem('econ-tab-v1'); if (t==='keywords' || t==='stocks' || t==='popular') activeTab = t; } catch(e){}
 function saveTab(){ try { localStorage.setItem('econ-tab-v1', activeTab); } catch(e){} }
 try {
   const saved = JSON.parse(localStorage.getItem('econ-view-v3') || 'null');
@@ -599,6 +619,13 @@ function preserveDaily(prevData){
   if (!data.investorFlow && prevData.investorFlow) data.investorFlow = prevData.investorFlow;
   if (!data.sectors && prevData.sectors) data.sectors = prevData.sectors;
   if ((!data.todayKeywords?.items?.length) && prevData.todayKeywords?.items?.length) data.todayKeywords = prevData.todayKeywords;
+  if (prevData.popularKeywords) {
+    if (!data.popularKeywords) data.popularKeywords = prevData.popularKeywords;
+    else {
+      if (!data.popularKeywords.google?.length && prevData.popularKeywords.google?.length) data.popularKeywords.google = prevData.popularKeywords.google;
+      if (!data.popularKeywords.youtube?.length && prevData.popularKeywords.youtube?.length) data.popularKeywords.youtube = prevData.popularKeywords.youtube;
+    }
+  }
   for (const k of ['dipKr','dipUs','longKr','longUs']) {
     if ((!data.sections?.[k]?.items?.length) && prevData.sections?.[k]?.items?.length) {
       data.sections[k] = prevData.sections[k];
@@ -1099,6 +1126,7 @@ function applyTab(){
   });
   $('#panel-keywords').hidden = activeTab !== 'keywords';
   $('#panel-stocks').hidden = activeTab !== 'stocks';
+  $('#panel-popular').hidden = activeTab !== 'popular';
 }
 
 function renderHowto(){
@@ -1106,6 +1134,7 @@ function renderHowto(){
       <li><b>오늘의 키워드</b> — 매일 아침 오늘 뉴스에서 핵심 키워드를 뽑고, 왜 뜨는지와 연결된 종목을 붙여요.</li>
       <li><b>오늘의 종목</b> — 순위는 회사 크기와 거래량 기준이에요. ‘내일 주목’은 뉴스와 거래 흐름을 종합한 가능성 신호예요.</li>
       <li><b>저점·장기 종목</b> — 가격, 이익, 배당 같은 숫자를 보고 골랐어요. 싸게 내려온 종목도 더 떨어질 수 있어요.</li>
+      <li><b>인기 키워드</b> — 구글에서 급상승 중인 검색어와 유튜브 인기 동영상을 순위대로 보여줘요.</li>
       <li><b>매일 아침 갱신</b> — 아침 8시쯤 새 데이터로 바뀌어요. 새로고침 버튼을 누르면 그때 다시 가져와요.</li>
     </ul>
     <p class="howto-note">기사나 키워드와 연결이 직접적이지 않은 종목은 ‘간접 영향’이라고 표시해요. 숫자를 가져오지 못한 항목은 ‘확인 불가’로 보여줘요. 관심종목은 이 기기에만 저장돼요.</p>`;
@@ -1243,6 +1272,43 @@ async function copyLotto(){
   }
 }
 
+/* ===== 인기 키워드 탭: 구글 급상승 검색어 / 유튜브 인기 동영상 ===== */
+function renderPopular(){
+  const el = $('#popularArea');
+  if (!el) return;
+  const pop = data?.popularKeywords || {};
+  const google = Array.isArray(pop.google) ? pop.google : [];
+  const youtube = Array.isArray(pop.youtube) ? pop.youtube : [];
+  if (!['google','youtube'].includes(subs.popular)) subs.popular = 'google';
+  const chips = `<div class="stock-chips" role="group" aria-label="인기 키워드 종류">${[['google','구글 급상승'],['youtube','유튜브 인기']].map(([k,label])=>
+    `<button type="button" data-popular="${k}" class="${subs.popular===k?'active':''}" aria-pressed="${subs.popular===k}">${label}</button>`).join('')}</div>`;
+  let body = '';
+  if (subs.popular === 'google') {
+    body = google.length
+      ? `<div class="list-card">${google.slice(0,20).map((it,i)=>`
+        <a class="pop-row" href="${esc(it.link || ('https://www.google.com/search?q=' + encodeURIComponent(it.keyword||'')))}" target="_blank" rel="noopener">
+          <span class="pop-rank${i<3?' top3':''}">${i+1}</span>
+          <span class="pop-main"><span class="pop-name">${esc(it.keyword)}</span>${(it.news||[]).length?`<span class="pop-meta">${esc(it.news[0].title)}</span>`:''}</span>
+          ${it.traffic?`<span class="pop-side">검색 ${esc(it.traffic)}회</span>`:''}
+        </a>`).join('')}</div>
+        <p class="kw-note">구글에서 지금 급상승 중인 검색어예요. 누르면 구글 검색으로 이동해요.</p>`
+      : `<div class="list-card"><p class="pop-empty">지금은 구글 급상승 검색어를 가져오지 못했어요. <a href="https://trends.google.com/trending?geo=KR" target="_blank" rel="noopener">구글 트렌드에서 직접 보기</a></p></div>`;
+  } else {
+    const changeLabel = (c) => c==='NEW' ? '새로 진입' : c==='=' ? '순위 유지' : /^\+\d+$/.test(c||'') ? c.slice(1)+'단계 상승' : /^-\d+$/.test(c||'') ? c.slice(1)+'단계 하락' : '';
+    body = youtube.length
+      ? `<div class="list-card">${youtube.slice(0,20).map((it,i)=>`
+        <a class="pop-row" href="${esc(it.link || ('https://www.youtube.com/results?search_query=' + encodeURIComponent(it.title||'')))}" target="_blank" rel="noopener">
+          <span class="pop-rank${i<3?' top3':''}">${it.rank ?? i+1}</span>
+          ${it.thumbnail?`<img class="pop-thumb" src="${esc(it.thumbnail)}" alt="" loading="lazy">`:''}
+          <span class="pop-main"><span class="pop-name">${esc(it.title)}</span>${changeLabel(it.change)?`<span class="pop-meta">${changeLabel(it.change)}</span>`:''}</span>
+        </a>`).join('')}</div>
+        <p class="kw-note">한국에서 지금 인기 있는 유튜브 동영상이에요. 누르면 영상으로 이동해요.</p>`
+      : `<div class="list-card"><p class="pop-empty">지금은 유튜브 인기 동영상을 가져오지 못했어요. <a href="https://www.youtube.com/feed/charts" target="_blank" rel="noopener">유튜브 차트에서 직접 보기</a></p></div>`;
+  }
+  el.innerHTML = `<p class="pop-intro">경제 말고, 지금 사람들이 뭘 검색하고 뭘 보는지 한눈에 봐요.</p>${chips}${body}`;
+  el.querySelectorAll('[data-popular]').forEach(b=>b.onclick=()=>{ subs.popular = b.dataset.popular; saveView(); render(); });
+}
+
 function render(){
   $('#refreshBtn').textContent = '새로고침';
   $('#refreshBtn').disabled = false;
@@ -1257,6 +1323,7 @@ function render(){
   renderSectors();
   renderSchedule();
   renderScorecard();
+  renderPopular();
   renderHowto();
   const newsFirst = firstOf('economy', false);
   $('#newsAcc').innerHTML = listAccHtml('news', '전체 헤드라인 보기',
@@ -1275,7 +1342,9 @@ document.querySelectorAll('.tabbar [role=tab]').forEach(t=>{
   t.addEventListener('keydown', e=>{
     if (e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
     e.preventDefault();
-    activeTab = activeTab==='keywords' ? 'stocks' : 'keywords';
+    const order = ['keywords','stocks','popular'];
+    const dir = e.key==='ArrowRight' ? 1 : -1;
+    activeTab = order[(order.indexOf(activeTab) + dir + order.length) % order.length];
     saveTab(); applyTab();
     document.querySelector(`.tabbar [data-tab="${activeTab}"]`).focus();
   });
