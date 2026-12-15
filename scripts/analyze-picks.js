@@ -69,16 +69,14 @@ async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
   const failures = [];
   for (const model of MODELS) {
     if (exclude.includes(model)) continue;
+    let t;
     try {
       const c = new AbortController();
-      const t = setTimeout(() => c.abort(), timeoutMs);
-      let r;
-      try {
-        r = await fetch(`${ENDPOINT(model)}?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body), signal: c.signal,
-        });
-      } finally { clearTimeout(t); }
+      t = setTimeout(() => c.abort(), timeoutMs); // 본문 읽기까지 타임아웃 유지 (헤더 후 해제하면 본문 정체 시 무한 대기)
+      const r = await fetch(`${ENDPOINT(model)}?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body), signal: c.signal,
+      });
       // 400/401/403 = bad key or bad request: another model will not fix it.
       if (r.status === 400 || r.status === 401 || r.status === 403) {
         const detail = (await r.text().catch(() => '')).slice(0, 200);
@@ -110,7 +108,7 @@ async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
       const why = e.name === 'AbortError' ? `timeout after ${timeoutMs}ms` : String(e.message || e).slice(0, 200);
       failures.push(`${model}: ${why}`);
       console.log(`analyze-picks: ${model} failed: ${why}`);
-    }
+    } finally { clearTimeout(t); }
   }
   throw new Error(`all Gemini models failed [${failures.join(' | ')}]`);
 }
@@ -148,17 +146,15 @@ async function callGroq(prompt, apiKey, timeoutMs = 15000, exclude = []) {
     ];
     let done = false;
     for (let b = 0; b < bodies.length && !done; b++) {
+      let t;
       try {
         const c = new AbortController();
-        const t = setTimeout(() => c.abort(), timeoutMs);
-        let r;
-        try {
-          r = await fetch(GROQ_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-            body: JSON.stringify(bodies[b]), signal: c.signal,
-          });
-        } finally { clearTimeout(t); }
+        t = setTimeout(() => c.abort(), timeoutMs); // 본문 읽기까지 타임아웃 유지 (헤더 후 해제하면 본문 정체 시 무한 대기)
+        const r = await fetch(GROQ_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+          body: JSON.stringify(bodies[b]), signal: c.signal,
+        });
         if (r.status === 401 || r.status === 403) {
           const detail = (await r.text().catch(() => '')).slice(0, 200);
           const e = new Error(`Groq auth error HTTP ${r.status} on groq/${model}: ${detail}`);
@@ -195,7 +191,7 @@ async function callGroq(prompt, apiKey, timeoutMs = 15000, exclude = []) {
         failures.push(`groq/${model}: ${why}`);
         console.log(`analyze-picks: groq/${model} failed: ${why}`);
         done = true;
-      }
+      } finally { clearTimeout(t); }
     }
   }
   throw new Error(`all Groq models failed [${failures.join(' | ')}]`);
