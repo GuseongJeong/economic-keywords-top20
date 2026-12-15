@@ -16,6 +16,7 @@ const { fetchSchedule } = require('../scripts/schedule.js');
 const { attachInvestorFlow } = require('../scripts/investor-flow.js');
 const { fetchSectors } = require('../scripts/sectors.js');
 const { ruleKeywords } = require('../scripts/today-keywords.js');
+const { fetchPopularKeywords } = require('../scripts/popular-keywords.js');
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; EconomicKeywordsBot/1.0)', Accept: 'application/json, text/xml, */*' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function fetchText(url, ms = 8000) {
@@ -97,6 +98,7 @@ async function buildData() {
     const ytPromise=attachRelatedVideos([...economyItems,...worldItems],{concurrency:8,timeoutMs:4000,deadlineMs:7000}).catch(()=>0);
     // Market context strip, fetched in parallel; failures omit items.
     const ctxPromise=fetchMarketContext().catch(()=>[]);
+    const popularPromise=fetchPopularKeywords({timeoutMs:6000}).catch(()=>null);
     const sectorsPromise=Promise.race([fetchSectors({timeoutMs:5000}).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
     const schedulePromise=Promise.race([fetchSchedule([...U.usStocks,...U.usEtfs].map(([s])=>s)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]);
     const usCapPromise=fetchUsMarketCaps([...U.usStocks,...U.usEtfs].map(([s])=>s).concat(US_UNIVERSE.map(x=>x.symbol)),{concurrency:12,timeoutMs:4000}).catch(()=>({}));
@@ -158,6 +160,10 @@ async function buildData() {
     data.investorFlow = investorFlow;
     data.sectors = await sectorsPromise;
     data.schedule = await schedulePromise;
+    // 오늘의 인기 키워드: 늦으면 빈 목록으로 두고 프론트엔드가
+    // 이전 data.json 값을 이어서 보여줍니다 (preserveDaily).
+    data.popularKeywords = await Promise.race([popularPromise, new Promise(r=>setTimeout(()=>r(null),8000))])
+      || { google: [], youtube: [], source: { google: null, youtube: null }, generatedAt: null };
     // Optional AI picks: one batched AI call for all 4 sections
     // (Gemini first, Groq fallback when Gemini quota is exhausted).
     // Any failure / timeout / missing key keeps the rule-based picks above.
