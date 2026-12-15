@@ -36,6 +36,8 @@ const stripTags = (s) => decode(String(s || '').replace(/<[^>]+>/g, ' ')).replac
 // Class names are Google-internal and may change — RSS fallback below.
 function parseGoogleTrendsPage(html, limit = 20) {
   const out = []; const seen = new Set();
+  // 차단/동의 페이지 등 예상과 다른 거대 HTML에서 정규식이 오래 걸리지 않게 방어
+  if (!html || html.length > 3000000 || !html.includes('mZ3RIc')) return out;
   const re = /data-row-id="(\d+)"[\s\S]*?<div class="mZ3RIc">([\s\S]*?)<\/div>[\s\S]*?<div class="lqv0Cb">([\s\S]*?)<\/div>/g;
   for (const m of String(html || '').matchAll(re)) {
     const keyword = stripTags(m[2]);
@@ -89,6 +91,7 @@ function parseGoogleTrendsRss(xml, limit = 20) {
 // trending videos with their chart rank and movement
 // (NEW / +n / -n / =). A second hidden table is the music chart.
 function parseKworbTrending(html, limit = 20) {
+  if (!html || html.length > 3000000) return [];
   const section = String(html || '').match(/<div class="overall">([\s\S]*?)<\/table>/);
   const body = section ? section[1] : String(html || '');
   const out = []; const seen = new Set();
@@ -136,14 +139,22 @@ async function fetchYoutubePopular(timeoutMs) {
 }
 
 async function fetchPopularKeywords(opts = {}) {
-  const timeoutMs = opts.timeoutMs || 8000;
-  const [g, y] = await Promise.all([fetchGooglePopular(timeoutMs), fetchYoutubePopular(timeoutMs)]);
-  return {
-    google: g.items,
-    youtube: y.items,
-    source: { google: g.via, youtube: y.via },
-    generatedAt: new Date().toISOString(),
-  };
+  const timeoutMs = Math.min(opts.timeoutMs || 7000, 7000);
+  const budgetMs = opts.budgetMs || 15000; // 전체 상한: 어떤 경우에도 일일 실행을 붙잡지 않음
+  const work = Promise.all([fetchGooglePopular(timeoutMs), fetchYoutubePopular(timeoutMs)])
+    .then(([g, y]) => ({
+      google: g.items,
+      youtube: y.items,
+      source: { google: g.via, youtube: y.via },
+      generatedAt: new Date().toISOString(),
+    }))
+    .catch(() => ({ google: [], youtube: [], source: { google: null, youtube: null }, generatedAt: new Date().toISOString() }));
+  let timer;
+  const budget = new Promise((r) => { timer = setTimeout(() => {
+    console.log(`popular: budget ${budgetMs}ms exceeded, returning empty`);
+    r({ google: [], youtube: [], source: { google: null, youtube: null }, generatedAt: new Date().toISOString() });
+  }, budgetMs); });
+  try { return await Promise.race([work, budget]); } finally { clearTimeout(timer); }
 }
 
 module.exports = { parseGoogleTrendsPage, parseGoogleTrendsRss, parseKworbTrending, fetchPopularKeywords };
