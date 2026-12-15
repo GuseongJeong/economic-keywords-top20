@@ -331,6 +331,31 @@ aside.caution p b{color:var(--text)}
 .stock-chips.demoted button.active{background:var(--surface);color:var(--text);border-color:var(--dim)}
 .list-card.demoted{padding:4px 16px 12px;margin-top:8px}
 .list-card.demoted .sec-title{font-size:17px!important}
+
+/* ===== 재미 코너: 로또 번호 뽑아보기 (하단, 작게) ===== */
+.lotto-note{font-size:13px;color:var(--dim);line-height:1.6;margin:0 0 12px}
+.lotto-week-label{display:block;font-size:14px;font-weight:900;margin:0 0 8px}
+.lotto-spin-label{font-size:14px;font-weight:900;margin:16px 0 8px}
+.lotto-balls{display:flex;flex-wrap:wrap;gap:6px}
+.lotto-ball{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:inset 0 -3px 6px rgba(0,0,0,.18)}
+.lotto-ball.c1{background:#f7c948;color:#3a2b00}
+.lotto-ball.c2{background:#2f6fd0;color:#fff}
+.lotto-ball.c3{background:#e5484d;color:#fff}
+.lotto-ball.c4{background:#8a94a6;color:#fff}
+.lotto-ball.c5{background:#2e9e5b;color:#fff}
+.lotto-ball.empty{background:var(--surface);color:var(--dim);box-shadow:none;border:1px dashed var(--border)}
+@keyframes lotto-pop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-6px) scale(1.08)}100%{transform:translateY(0) scale(1)}}
+.lotto-ball.spinning{animation:lotto-pop .18s ease-in-out infinite}
+.lotto-actions{display:flex;gap:8px;margin-top:14px}
+.lotto-actions button{border-radius:999px;padding:10px 18px;cursor:pointer;font-size:15px;font-weight:900;font-family:inherit}
+.lotto-spin{border:none;background:var(--accent);color:var(--on-accent)}
+.lotto-copy{border:1px solid var(--border);background:var(--card);color:var(--text)}
+.lotto-actions button:disabled{opacity:.45;cursor:default}
+.lotto-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lotto-status{font-size:13px;color:var(--dim);line-height:1.6;margin:8px 0 0;min-height:0}
+@media (prefers-reduced-motion: reduce){
+  .lotto-ball.spinning{animation:none}
+}
 </style>
 </head>
 <body>
@@ -376,6 +401,7 @@ aside.caution p b{color:var(--text)}
     </div>
   </section>
   <div class="menu-stack" style="margin-top:14px">
+    <div id="lotto"></div>
     <div id="howto"></div>
   </div>
   <aside class="caution" role="note">
@@ -1086,6 +1112,137 @@ function renderHowto(){
   $('#howto').innerHTML = accHtml('howto', '이 페이지, 이렇게 만들었어요', '어떻게 골랐는지 · 매일 아침 갱신', body);
 }
 
+/* ===== 재미 코너: 로또 번호 뽑아보기 =====
+   로또는 완전 무작위예요. 어떤 번호도 맞힐 수 없고, 재미로만 봐주세요. */
+function lottoBallClass(n){
+  if (n <= 10) return 'c1';
+  if (n <= 20) return 'c2';
+  if (n <= 30) return 'c3';
+  if (n <= 40) return 'c4';
+  return 'c5';
+}
+function lottoBallsHtml(nums, spinning=false){
+  if (!nums || !nums.length)
+    return Array.from({length:6}, ()=>'<span class="lotto-ball empty" aria-hidden="true">?</span>').join('');
+  return nums.map(n=>`<span class="lotto-ball ${lottoBallClass(n)}${spinning?' spinning':''}">${n}</span>`).join('');
+}
+// 치우침 없이 뽑기 위해 넘치는 값은 버리고 다시 뽑아요.
+function cryptoRandomInt(max){
+  const limit = Math.floor(4294967296 / max) * max;
+  const buf = new Uint32Array(1);
+  let v;
+  do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+  return v % max;
+}
+function drawLottoNumbers(){
+  const pool = Array.from({length:45}, (_,i)=>i+1);
+  for (let i = 0; i < 6; i++){
+    const j = i + cryptoRandomInt(45 - i);
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0,6).sort((a,b)=>a-b);
+}
+// 이번 주 번호는 한국 시간 기준 그 주의 월요일을 씨앗으로 정해요.
+// 그래서 같은 주에는 누구에게나 같은 번호가 보이고, 주가 바뀌면 달라져요.
+function lottoWeekMonday(now = new Date()){
+  const kst = new Date(now.getTime() + 9*60*60*1000);
+  const day = kst.getUTCDay(); // 0=일요일
+  const diff = (day + 6) % 7;  // 월요일까지 거슬러 갈 일수
+  return new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() - diff));
+}
+function weeklyLottoNumbers(now = new Date()){
+  const mon = lottoWeekMonday(now);
+  const seedText = `lotto-${mon.getUTCFullYear()}-${mon.getUTCMonth()+1}-${mon.getUTCDate()}`;
+  let h = 2166136261;
+  for (let i = 0; i < seedText.length; i++){ h ^= seedText.charCodeAt(i); h = Math.imul(h, 16777619); }
+  let state = h >>> 0;
+  const rand = () => { // mulberry32
+    state = (state + 0x6D2B79F5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const pool = Array.from({length:45}, (_,i)=>i+1);
+  for (let i = 0; i < 6; i++){
+    const j = i + Math.floor(rand() * (45 - i));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0,6).sort((a,b)=>a-b);
+}
+function lottoWeekLabel(now = new Date()){
+  const mon = lottoWeekMonday(now);
+  const thu = new Date(mon.getTime() + 3*24*60*60*1000); // 그 주의 목요일 기준 주차
+  const nth = Math.ceil(thu.getUTCDate() / 7);
+  return `${thu.getUTCMonth()+1}월 ${nth}째 주 재미 번호`;
+}
+let lottoCurrent = null;
+let lottoSpinning = false;
+function renderLotto(){
+  const body = `
+    <p class="lotto-note">로또는 완전 무작위예요. 재미로만 봐주세요.</p>
+    <span class="lotto-week-label" id="lottoWeekLabel"></span>
+    <div class="lotto-balls" id="lottoWeekBalls" role="img" aria-label=""></div>
+    <p class="lotto-spin-label">직접 돌려보기</p>
+    <div class="lotto-balls" id="lottoBalls" aria-live="polite" aria-label="뽑은 로또 번호"></div>
+    <div class="lotto-actions">
+      <button type="button" class="lotto-spin" id="lottoSpinBtn">번호 뽑기</button>
+      <button type="button" class="lotto-copy" id="lottoCopyBtn" disabled>번호 복사</button>
+    </div>
+    <p class="lotto-status" id="lottoStatus" aria-live="polite"></p>`;
+  $('#lotto').innerHTML = accHtml('lotto', '재미로 뽑아보기', '이번 주 재미 번호 · 로또 번호 직접 돌려보기', body);
+  const weekNums = weeklyLottoNumbers();
+  $('#lottoWeekLabel').textContent = lottoWeekLabel();
+  const weekEl = $('#lottoWeekBalls');
+  weekEl.innerHTML = lottoBallsHtml(weekNums);
+  weekEl.setAttribute('aria-label', `이번 주 재미 번호 ${weekNums.join(', ')}`);
+  $('#lottoBalls').innerHTML = lottoBallsHtml(null);
+  $('#lottoSpinBtn').addEventListener('click', spinLotto);
+  $('#lottoCopyBtn').addEventListener('click', copyLotto);
+}
+function spinLotto(){
+  if (lottoSpinning) return;
+  const ballsEl = $('#lottoBalls'), spinBtn = $('#lottoSpinBtn'), copyBtn = $('#lottoCopyBtn'), statusEl = $('#lottoStatus');
+  const finish = () => {
+    lottoCurrent = drawLottoNumbers();
+    ballsEl.innerHTML = lottoBallsHtml(lottoCurrent);
+    ballsEl.setAttribute('aria-label', `뽑은 로또 번호 ${lottoCurrent.join(', ')}`);
+    statusEl.textContent = '';
+    spinBtn.textContent = '다시 뽑기';
+    spinBtn.disabled = false;
+    copyBtn.disabled = false;
+    lottoSpinning = false;
+  };
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) { finish(); return; }
+  lottoSpinning = true;
+  spinBtn.disabled = true;
+  copyBtn.disabled = true;
+  statusEl.textContent = '뽑는 중이에요…';
+  let ticks = 0;
+  const timer = setInterval(() => {
+    ballsEl.innerHTML = lottoBallsHtml(drawLottoNumbers(), true);
+    if (++ticks >= 9) { clearInterval(timer); finish(); }
+  }, 80);
+}
+async function copyLotto(){
+  if (!lottoCurrent) return;
+  const text = lottoCurrent.join(', ');
+  const statusEl = $('#lottoStatus');
+  try {
+    await navigator.clipboard.writeText(text);
+    statusEl.textContent = '번호를 복사했어요.';
+  } catch(e){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+      statusEl.textContent = '번호를 복사했어요.';
+    } catch(e2){ statusEl.textContent = `번호는 ${text}예요.`; }
+  }
+}
+
 function render(){
   $('#refreshBtn').textContent = '새로고침';
   $('#refreshBtn').disabled = false;
@@ -1140,6 +1297,7 @@ $('#shareBtn').onclick=async()=>{
     setTimeout(()=>{ $('#shareBtn').textContent = '공유하기'; }, 2000);
   } catch(e){}
 };
+renderLotto();
 loadData(false);
 </script>
 </body>
