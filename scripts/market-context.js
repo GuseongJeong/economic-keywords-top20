@@ -95,6 +95,12 @@ const fmtVal = (it) => it == null ? null
   : `${it.prefix || ''}${Number(it.value).toLocaleString('ko-KR', { minimumFractionDigits: it.decimals ?? 2, maximumFractionDigits: it.decimals ?? 2 })}${it.suffix || ''}`;
 const fmtChg = (it) => it?.changePct == null ? '' : `${it.changePct > 0 ? '▲' : it.changePct < 0 ? '▼' : ''}${Math.abs(it.changePct).toFixed(2)}%`;
 
+// "[연합뉴스 이 시각 헤드라인] - 10:30" 같은 메타 제목 판정.
+// 대표 뉴스·브리핑 근거·관련 영상 검색어로 쓰면 안 되는 제목입니다.
+function isMetaHeadline(t) {
+  return /이 시각 헤드라인|^\[연합뉴스\]|^\[.*헤드라인\]/.test(String(t || '').trim());
+}
+
 // AI가 없을 때의 규칙 브리핑: 시장 맥락 숫자와 헤드라인을 기계적으로
 // 조합합니다. 없는 숫자는 쓰지 않고, 항목이 없으면 그 문장을 빼거나
 // 확인 불가로 솔직하게 적습니다.
@@ -118,13 +124,22 @@ function ruleBriefing(data) {
     lines.push(parts.join('. ') + '.');
   }
   // 3줄: 오늘 볼 것 — 경제 헤드라인 + 주목 1위
+  // "[연합뉴스 이 시각 헤드라인]" 같은 메타 제목은 대표 뉴스로 쓰지 않음
+  const ecoTop = eco.find((i) => i?.title && !isMetaHeadline(i.title));
   const watch = [];
-  if (eco[0]?.title) watch.push(`오늘 경제 뉴스는 “${eco[0].title}” 등이 중심이에요`);
-  if (krPick?.name) watch.push(`국내 주목 1위는 ${krPick.name}(주목 점수 ${krPick.score})이에요. 가능성은 신호일 뿐 상승을 보장하지 않아요`);
+  if (ecoTop?.title) watch.push(`오늘 경제 뉴스는 “${ecoTop.title}” 등이 중심이에요`);
+  // 주목 1위 이름은 실제 픽 데이터에서만 가져옵니다. analyze-picks가
+  // AI 픽으로 교체한 뒤에는 규칙 브리핑을 다시 만들어 이름이 어긋나지
+  // 않게 합니다 (2026-12-16: 브리핑 KB금융 vs 실제 1위 삼성전자).
+  if (krPick?.name && krPick.score != null) watch.push(`국내 주목 1위는 ${krPick.name}(주목 점수 ${krPick.score})이에요. 가능성은 신호일 뿐 상승을 보장하지 않아요`);
   if (watch.length) lines.push(watch.join('. ') + '.');
-  while (lines.length < 3) lines.push(world[lines.length]?.title ? `세계 뉴스: “${world[lines.length].title}”` : '오늘의 순위를 아래에서 확인하세요. 투자 판단은 본인 책임이에요.');
+  const worldTop = world.filter((i) => i?.title && !isMetaHeadline(i.title));
+  while (lines.length < 3) {
+    const w = worldTop[lines.length];
+    lines.push(w?.title ? `세계 뉴스: “${w.title}”` : '오늘의 순위를 아래에서 확인하세요. 투자 판단은 본인 책임이에요.');
+  }
   const headlineBase = ctx.kospi ? `코스피 ${fmtVal(ctx.kospi)} ${dir(ctx.kospi)}` : ctx.sp500 ? `S&P 500 ${fmtVal(ctx.sp500)} ${dir(ctx.sp500)}` : '오늘의 시장 한눈에';
   return { headline: `${headlineBase} — 오늘 볼 것 3가지`, lines: lines.slice(0, 3), source: 'rule' };
 }
 
-module.exports = { fetchMarketContext, ruleBriefing, CONTEXT_DEFS };
+module.exports = { fetchMarketContext, ruleBriefing, isMetaHeadline, CONTEXT_DEFS };
