@@ -19,14 +19,14 @@ jobs:
         with:
            node-version: '20'
       - name: Fetch live data
-         env:
-           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+       env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
            GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
            MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
            GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-         run: node scripts/fetch-data.js public/data.json
+        run: node scripts/fetch-data.js public/data.json
       - name: Commit updated data
-         run: |
+        run: |
            git config user.name "github-actions[bot]"
            git config user.email "github-actions[bot]@users.noreply.github.com"
            git add public/data.json
