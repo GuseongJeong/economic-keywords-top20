@@ -35,6 +35,7 @@
 const fs = require('fs');
 const { RELATED_UNIVERSE, RELATED_BY_SYMBOL } = require('./related-universe');
 const { validKeywords } = require('./today-keywords');
+const { ruleBriefing, isMetaHeadline } = require('./market-context');
 
 const DEFAULT_MODELS = [
   // 2026-12-12: gemini-3.5-flash-lite is the only model verified to answer
@@ -284,6 +285,7 @@ async function analyzePicks(data, apiKey, opts = {}) {
   const timeoutMs = opts.timeoutMs || 15000;
   const providers = opts.providers || makeProviders(apiKey, opts.groqApiKey);
   const batchAll = !!opts.batchAll; // api/data.js: one call for all sections (serverless time limit)
+  const aiCall = opts.callAI || callAI; // 테스트에서 한도 소진 상황 주입용
   const sections = ['krStocks', 'usStocks', 'krEtfs', 'usEtfs'];
   const headlines = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])]
     .map((h) => ({ title: h.title, link: h.link }));
@@ -325,7 +327,11 @@ symbol은 위 종목 목록의 코드(예: 005930.KS)를 그대로 쓰세요. �
     return out.filter((p) => p.ai).length;
   };
 
+  // 픽은 가장 뒤에 둡니다 (아래 우선순위 순서 참조). 한도가 모자라면
+  // 픽이 규칙 신호로 떨어지고, 관련주·브리핑·키워드는 먼저 확보됩니다.
+  const runPicks = async () => {
   let aiCount = 0;
+  try {
   if (batchAll) {
     const allItems = sections.flatMap((k) => (data.sections[k]?.items || []).map((q) => ({ ...q, _section: k })));
     const prompt = `당신은 한국 주식 투자 정보를 요약하는 분석가입니다. 아래 4개 섹션의 종목 목록과 오늘의 뉴스 헤드라인을 보고, 섹션마다 내일 오를 '가능성'이 상대적으로 높은 종목을 골라주세요. 투자 권유가 아니며 상승을 보장하지 않습니다. 근거 없는 내용은 지어내지 마세요.
@@ -334,7 +340,7 @@ ${sections.map((k) => `섹션 ${k}:\n${(data.sections[k]?.items || []).map((q) =
 JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks":[...]},"krEtfs":{"picks":[...]},"usEtfs":{"picks":[...]}} 각 picks 항목 형식: {"symbol":"종목코드","score":50~99,"tags":["태그"],"reason":"40자 이내 한 문장","risk":"60자 이내 한 문장","newsIndexes":[번호, 최대 2개]} symbol은 위 종목 목록의 코드를 그대로 쓰세요. tags는 '정책','반등 기대','실적','테마주','뉴스 재료','거래량 급증','상승 모멘텀','세계 동향' 중에서 고르세요.`;
     let exclude = [];
     for (let attempt = 0; attempt < 2 && aiCount === 0; attempt++) {
-      const { text, model, provider } = await callAI(prompt, providers, timeoutMs, exclude);
+      const { text, model, provider } = await aiCall(prompt, providers, timeoutMs, exclude);
       const parsed = extractJson(text);
       let n = 0;
       for (const k of sections) n += applyPicks(k, parsed?.[k]?.picks);
@@ -353,7 +359,7 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
       try {
         let n = 0; let exclude = [];
         for (let attempt = 0; attempt < 2 && n === 0; attempt++) {
-          const { text, model, provider } = await callAI(buildPrompt(key, items), providers, timeoutMs, exclude);
+          const { text, model, provider } = await aiCall(buildPrompt(key, items), providers, timeoutMs, exclude);
           const parsed = extractJson(text);
           n = applyPicks(key, parsed?.picks);
           if (n > 0) providers.picksUsed.add(provider);
@@ -382,42 +388,44 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
     const newsItems = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
     if (newsItems.length) {
       const prompt = `아래 연합뉴스 제목 40개를 각각 40자 이내 한국어 한 문장으로 요약해주세요. 제목에 없는 내용을 지어내지 마세요. JSON만 출력하세요. 형식: {"summaries":["요약1","요약2",...]} 제목 순서와 개수를 그대로 유지하세요.\n${newsItems.slice(0, 40).map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
-      const { text } = await callAI(prompt, providers, timeoutMs);
+      const { text } = await aiCall(prompt, providers, timeoutMs);
       const parsed = extractJson(text);
       (parsed?.summaries || []).forEach((s, i) => { if (newsItems[i] && s) newsItems[i].summary = trunc(s, 40); });
     }
   } catch (e) { console.log('analyze-picks: news summaries skipped:', String(e).slice(0, 200)); }
 
+  } catch (e) { console.log('analyze-picks: picks failed, keeping rule picks:', String(e).slice(0, 300)); }
   if (aiCount > 0) data.picksSource = providers.picksUsed.has('gemini') ? 'gemini' : 'groq';
+  return aiCount;
+  };
 
-  // 오늘의 키워드 TOP 5-7: the site's identity (two-tab redesign).
-  // Rule fallback already sits in data.todayKeywords (fetch-data /
-  // api/data); this only overwrites it on a valid AI answer.
-  let keywordsApplied = 0;
-  try {
-    keywordsApplied = await analyzeKeywords(data, { timeoutMs, providers });
-  } catch (e) { console.log('analyze-picks: keywords skipped:', String(e).slice(0, 200)); }
-
-  // Gemini-picked related stocks for economy/world headlines. Independent
-  // of the picks above: runs even if picks failed. Any failure keeps the
-  // rule-based related stocks already in the data; changePct for symbols
-  // outside the section-1 universe is filled in by the caller (fetch-data
-  // / api/data.js) from live quotes.
+  // AI 호출 우선순위 (2026-12-16 아침: 픽·키워드가 한도를 먼저 써서
+  // 관련주가 경제 20×1개·세계 기본 삼총사로 굶었음):
+  //   1) 관련주  2) 브리핑  3) 오늘의 키워드  4) 픽  5) 뉴스 요약(픽 안)
+  // 한도가 중간에 소진되면 픽이 규칙 신호로 떨어지고, 앞 단계는 확보됩니다.
   let relatedCount = 0;
   try {
-    relatedCount = await analyzeRelated(data, apiKey, { timeoutMs, batchAll, providers });
+    relatedCount = await analyzeRelated(data, apiKey, { timeoutMs, batchAll, providers, callAI: opts.callAI });
     if (relatedCount > 0) console.log(`analyze-picks: AI related stocks applied to ${relatedCount} headlines`);
   } catch (e) { console.log('analyze-picks: related stocks skipped:', String(e).slice(0, 200)); }
 
-  // 오늘의 3줄 브리핑: one small AI call from market context + headlines
-  // + top picks. fetch-data.js / api/data.js already put a rule-based
-  // briefing in the data; this only overwrites it on a valid AI answer,
-  // so the card never disappears. Counted in the return value so main()
-  // writes the file even when only the briefing applied.
   let briefingApplied = 0;
   try {
-    briefingApplied = await analyzeBriefing(data, { timeoutMs, providers });
+    briefingApplied = await analyzeBriefing(data, { timeoutMs, providers, callAI: opts.callAI });
   } catch (e) { console.log('analyze-picks: briefing skipped:', String(e).slice(0, 200)); }
+
+  let keywordsApplied = 0;
+  try {
+    keywordsApplied = await analyzeKeywords(data, { timeoutMs, providers, callAI: opts.callAI });
+  } catch (e) { console.log('analyze-picks: keywords skipped:', String(e).slice(0, 200)); }
+
+  const aiCount = await runPicks();
+
+  // 규칙 브리핑은 AI 픽 교체 전에 만들어져 주목 1위 이름이 어긋날 수
+  // 있어요. 최종 픽 기준으로 다시 만듭니다 (AI 브리핑은 이름 없이 씀).
+  if (!briefingApplied && data.briefing?.source === 'rule') {
+    try { data.briefing = ruleBriefing(data); } catch { /* keep existing */ }
+  }
   return aiCount + relatedCount + briefingApplied + keywordsApplied;
 }
 
@@ -431,7 +439,7 @@ async function analyzeKeywords(data, opts = {}) {
   const heads = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
   if (heads.length < 5) return 0;
   const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
-  const prompt = `당신은 주식 초보자에게 오늘의 경제를 쉽게 설명하는 편집자입니다. 아래 연합뉴스 제목 40개에서 오늘 가장 중요한 경제 키워드 5~7개를 뽑아주세요.
+  const prompt = `당신은 주식 초보자에게 오늘의 경제를 쉽게 설명하는 편집자입니다. 아래 연합뉴스 제목 40개에서 오늘 가장 중요한 경제 키워드 후보를 7~9개 뽑아주세요. 비슷한 주제(예: 원유 가격과 유가 하락 전망)는 하나로 합치고, 연결 종목이 같은 키워드를 따로 만들지 마세요. 최종 카드 5~7개가 되도록 서로 다른 주제로 고르세요.
 규칙:
 - 키워드는 짧은 명사구로 쓰세요. 예: 반도체, 금리 인하, 원전 수출, 관세. 인사·행사 같은 경제와 무관한 제목은 무시하세요.
 - why는 주식 초보자도 이해하게 쉬운 말 1~2문장으로, 왜 오늘 이 키워드가 뜨는지와 주식시장과 어떻게 연결되는지 설명하세요. 전문용어를 쓰면 바로 풀어주세요.
@@ -443,7 +451,7 @@ JSON만 출력하세요. 형식: {"keywords":[{"keyword":"키워드","why":"쉬�
 ${candText}
 제목:
 ${heads.slice(0, 40).map((h, i) => `${i + 1}. ${h.title}`).join('\n')}`;
-  const { text, model, provider } = await callAI(prompt, providers, timeoutMs);
+  const { text, model, provider } = await (opts.callAI || callAI)(prompt, providers, timeoutMs);
   const items = validKeywords(extractJson(text), data);
   if (!items) {
     console.log(`analyze-picks: keywords via ${model} rejected (shape/language/symbols), keeping rule keywords, excerpt:`, text.slice(0, 200));
@@ -474,12 +482,11 @@ async function analyzeBriefing(data, opts = {}) {
   const ctx = (data.marketContext || [])
     .map((i) => `- ${i.label}: ${i.prefix || ''}${i.value}${i.suffix || ''} (전일대비 ${i.changePct == null ? '확인 불가' : i.changePct + '%'})`)
     .join('\n');
-  const eco = (data.sections?.economy?.items || []).slice(0, 8).map((h) => `- ${h.title}`).join('\n');
-  const world = (data.sections?.world?.items || []).slice(0, 8).map((h) => `- ${h.title}`).join('\n');
-  const topPicks = ['krStocks', 'usStocks'].map((k) => {
-    const p = data.sections?.[k]?.picks?.[0];
-    return p ? `- ${k === 'krStocks' ? '국내' : '해외'} 주목 1위: ${p.name} (주목 점수 ${p.score}, 전일대비 ${p.changePct ?? '확인 불가'}%)` : '';
-  }).filter(Boolean).join('\n');
+  // 메타 제목("[연합뉴스 이 시각 헤드라인]")은 근거에서 제외
+  const eco = (data.sections?.economy?.items || []).filter((h) => !isMetaHeadline(h.title)).slice(0, 8).map((h) => `- ${h.title}`).join('\n');
+  const world = (data.sections?.world?.items || []).filter((h) => !isMetaHeadline(h.title)).slice(0, 8).map((h) => `- ${h.title}`).join('\n');
+  // 주목 1위 이름은 넣지 않습니다: 브리핑은 픽 교체 전에 쓰이므로
+  // 이름이 최종 픽과 어긋날 수 있어요 (2026-12-16 KB금융 vs 삼성전자).
   const prompt = `당신은 한국 경제 뉴스를 아침에 3줄로 정리하는 편집자입니다. 아래 시장 지표와 헤드라인만 근거로 '오늘의 3줄 브리핑'을 써주세요.
 규칙:
 - 숫자는 아래에 주어진 것만 쓰세요. 없는 숫자를 지어내지 마세요.
@@ -492,10 +499,8 @@ ${ctx || '(지표 확인 불가)'}
 ${eco}
 세계 헤드라인:
 ${world}
-주목 종목:
-${topPicks}
 JSON만 출력하세요. 형식: {"headline":"한 줄 제목","lines":["1줄","2줄","3줄"]}`;
-  const { text, model, provider } = await callAI(prompt, providers, timeoutMs);
+  const { text, model, provider } = await (opts.callAI || callAI)(prompt, providers, timeoutMs);
   const briefing = validBriefing(extractJson(text));
   if (!briefing) {
     console.log(`analyze-picks: briefing via ${model} rejected (shape/language), keeping rule briefing, excerpt:`, text.slice(0, 200));
@@ -624,7 +629,7 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}${retry ? ` (추가로 ${h.need}개�
           need: 3 - (counts.get(i) || 0),
           exclude: counts.get(i) ? heads[i].relatedStocks.map((s) => s.name) : [],
         }));
-        const { text, model } = await callAI(buildPrompt(promptHeads, attempt > 0), providers, timeoutMs, exclude);
+        const { text, model } = await (opts.callAI || callAI)(buildPrompt(promptHeads, attempt > 0), providers, timeoutMs, exclude);
         const parsed = extractJson(text);
         const items = remap(parsed?.items, short);
         const existingFor = (isEco) => new Map(short
@@ -665,7 +670,7 @@ ${heads.map((h, i) => `${i + 1}. ${h.title}${retry ? ` (추가로 ${h.need}개�
           need: 3 - (counts.get(i) || 0),
           exclude: counts.get(i) ? items[i].relatedStocks.map((s) => s.name) : [],
         }));
-        const { text, model } = await callAI(buildPrompt(promptHeads, attempt > 0), providers, timeoutMs, exclude);
+        const { text, model } = await (opts.callAI || callAI)(buildPrompt(promptHeads, attempt > 0), providers, timeoutMs, exclude);
         const parsed = extractJson(text);
         const existing = new Map(short.filter((i) => counts.get(i)).map((i) => [i, items[i].relatedStocks]));
         const res = applyRelatedDetailed(data, remap(parsed?.items, short), key, 0, { existing });
