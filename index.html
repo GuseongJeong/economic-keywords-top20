@@ -839,7 +839,7 @@ function renderSchedule(){
   }
   const rows = events.map(e=>`<div class="sched-row"><span class="sched-cat">${esc(e.category)}</span><span class="sched-body">${esc(e.date ? e.date.slice(5)+' ' : '')}${esc(e.title)}${e.detail?` <span class="sched-detail">${esc(e.detail)}</span>`:''}</span></div>`).join('');
   const summary = `<b>${events.length}건</b> · ${esc(events[0].title)}${events.length>1?' 외':''}`;
-  $('#schedule').innerHTML = accHtml('schedule', '오늘의 일정 — 실적·공모·지표', summary, `${rows}<p class="score-note">미국 일정 날짜는 미국 현지 날짜예요.</p>`);
+  $('#schedule').innerHTML = accHtml('schedule', '오늘의 일정 — 실적·공모·지표', summary, `${rows}<p class="score-note">미국 일정은 한국시간 날짜로 바꿔 보여줘요.</p>`);
 }
 function secCol(title, rows){
   if (!rows?.length) return '';
