@@ -69,6 +69,63 @@ function stockEntry(data, cand, why) {
   };
 }
 
+// 키워드 중복 합치기 (2026-12-16: "원유 가격"과 "유가 추가 하락 전망"이
+// 같은 연결 종목으로 따로 카드가 됐음). 동의어 핵심어(유가=원유 등)를
+// 공유하거나, 연결 종목이 2개 이상 겹치면서 근거 헤드라인도 겹치면
+// 같은 주제로 보고 하나로 합칩니다.
+const SYNONYMS = [
+  ['유가', '원유', '석유'], ['금리', '기준금리'], ['환율', '원달러', '달러'],
+  ['반도체', 'HBM'], ['AI', '인공지능'], ['전기차', '배터리', '2차전지'],
+  ['가상자산', '비트코인', '코인'], ['부동산', '주택', '아파트'],
+];
+function coreTerms(keyword) {
+  const words = String(keyword || '').split(/[\s·/,-]+/).filter((w) => w.length >= 2);
+  const cores = new Set(words);
+  for (const group of SYNONYMS) {
+    if (group.some((g) => String(keyword).includes(g))) group.forEach((g) => cores.add(g));
+  }
+  return cores;
+}
+function similarKeywords(a, b) {
+  const ca = coreTerms(a.keyword); const cb = coreTerms(b.keyword);
+  const sharedCore = [...ca].some((w) => cb.has(w));
+  const stocksA = new Set((a.relatedStocks || []).map((s) => s.symbol));
+  const sharedStocks = (b.relatedStocks || []).filter((s) => stocksA.has(s.symbol)).length;
+  const headsA = new Set((a.headlines || []).map((h) => h.title));
+  const sharedHeads = (b.headlines || []).filter((h) => headsA.has(h.title)).length;
+  // 핵심어 공유 + 종목 겹침, 또는 종목이 거의 같고 근거 기사도 겹침
+  return (sharedCore && sharedStocks >= 1) || (sharedStocks >= 2 && sharedHeads >= 1) || sharedStocks >= 3;
+}
+function mergeKeywordInto(target, extra) {
+  target.heat = Math.max(target.heat || 0, extra.heat || 0);
+  if ((extra.why || '').length > (target.why || '').length) target.why = extra.why;
+  const seenS = new Set(target.relatedStocks.map((s) => s.symbol));
+  for (const s of extra.relatedStocks || []) {
+    if (target.relatedStocks.length >= 3) break;
+    if (!seenS.has(s.symbol)) { seenS.add(s.symbol); target.relatedStocks.push(s); }
+  }
+  const seenH = new Set((target.headlines || []).map((h) => h.title));
+  for (const h of extra.headlines || []) {
+    if ((target.headlines || []).length >= 3) break;
+    if (!seenH.has(h.title)) { seenH.add(h.title); target.headlines.push(h); }
+  }
+  const seenV = new Set((target.relatedVideos || []).map((v) => v.videoId));
+  for (const v of extra.relatedVideos || []) {
+    if ((target.relatedVideos || []).length >= 3) break;
+    if (v?.videoId && !seenV.has(v.videoId)) { seenV.add(v.videoId); target.relatedVideos.push(v); }
+  }
+  return target;
+}
+function dedupeKeywords(items) {
+  const out = [];
+  for (const item of items) {
+    const dup = out.find((o) => similarKeywords(o, item));
+    if (dup) mergeKeywordInto(dup, item);
+    else out.push(item);
+  }
+  return out;
+}
+
 // Validate an AI keyword answer. Returns items array or null (caller
 // keeps the rule fallback). Invented symbols are dropped; a keyword
 // left with no valid related stock is dropped; fewer than 5 surviving
@@ -95,9 +152,20 @@ function validKeywords(parsed, data) {
     seenKw.add(keyword);
     const heat = Math.max(1, Math.min(100, Math.round(Number(k.heat) || 50)));
     out.push(attachSources({ keyword, why, heat, relatedStocks: stocks }, data, k.headlineIndexes));
-    if (out.length >= 7) break;
+    if (out.length >= 10) break; // 합친 뒤 줄어들 수 있어 후보를 넉넉히 받음
   }
-  return out.length >= 5 ? out : null;
+  const deduped = dedupeKeywords(out);
+  // 합치기로 5개 미만이 되면 규칙 키워드(호출 전 data.todayKeywords에
+  // 들어 있는 예비 목록)에서 겹치지 않는 것으로 채웁니다.
+  if (deduped.length < 5) {
+    for (const cand of (data?.todayKeywords?.items || [])) {
+      if (deduped.length >= 5) break;
+      if (!cand?.keyword || !(cand.relatedStocks || []).length) continue;
+      if (deduped.some((o) => similarKeywords(o, cand))) continue;
+      deduped.push(cand);
+    }
+  }
+  return deduped.length >= 5 ? deduped.slice(0, 7) : null;
 }
 
 // ---- Rule fallback -------------------------------------------------
@@ -205,4 +273,4 @@ function ruleKeywords(data) {
   return { source: 'rule', items };
 }
 
-module.exports = { validKeywords, ruleKeywords, BANNED };
+module.exports = { validKeywords, ruleKeywords, dedupeKeywords, similarKeywords, BANNED };
