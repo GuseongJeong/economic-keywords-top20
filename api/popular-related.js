@@ -51,6 +51,9 @@ module.exports = async (req, res) => {
     const body = await getRelated({ q, type, videoId });
     const hasAny = body.articles.length || body.videos.length;
     res.setHeader('Cache-Control', hasAny ? CACHE_CONTROL : EMPTY_CACHE_CONTROL);
+    res.setHeader('Vercel-CDN-Cache-Control', hasAny
+      ? 'public, s-maxage=1800, stale-while-revalidate=3600'
+      : 'public, s-maxage=60, stale-while-revalidate=120');
     return res.status(200).json(body);
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');
