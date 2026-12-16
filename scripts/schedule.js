@@ -18,6 +18,32 @@ const NAVER_UA = { 'User-Agent': 'Mozilla/5.0 Chrome/120.0 Safari/537.36', Refer
 function kstDateStr(offsetDays = 0) {
   return new Date(Date.now() + 9 * 3600e3 + offsetDays * 86400e3).toISOString().slice(0, 10);
 }
+function addDays(dateStr, n) {
+  const d = new Date(`${dateStr}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+// 미국 동부시간(ET) 날짜+시각을 한국시간 날짜+시각으로 바꿉니다.
+// 서머타임(EDT/EST)은 Intl 시간대 규칙으로 계산합니다.
+function tzOffsetMs(timeZone, date) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+  }).formatToParts(date);
+  const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
+  const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  return asUtc - Math.floor(date.getTime() / 1000) * 1000;
+}
+function etToKst(etDate, etTime) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(etTime || '').trim());
+  if (!m) return null;
+  const [y, mo, d] = etDate.split('-').map(Number);
+  // ET 벽시계를 UTC로 가정한 뒤 그 시점의 ET 오프셋만큼 되돌립니다(2회 반복해 DST 경계 보정).
+  let utcMs = Date.UTC(y, mo - 1, d, +m[1], +m[2]);
+  for (let i = 0; i < 2; i++) utcMs = Date.UTC(y, mo - 1, d, +m[1], +m[2]) - tzOffsetMs('America/New_York', new Date(utcMs));
+  const kst = new Date(utcMs + 9 * 3600e3);
+  return { date: kst.toISOString().slice(0, 10), time: kst.toISOString().slice(11, 16), utcMs };
+}
 async function fetchJson(url, headers, timeoutMs = 12000) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), timeoutMs);
@@ -56,6 +82,8 @@ async function krIpoEvents(today, tomorrow) {
 }
 
 // 미국 실적: 오늘·내일(미국 날짜 기준) 시총 큰 순 + 유니버스 종목 우선.
+// 표시 날짜는 한국시간 기준입니다. 미국 장전 실적은 한국 같은 날 밤,
+// 장후 실적은 한국 다음 날 아침에 나오므로 장후만 날짜를 하루 뒤로 둡니다.
 async function usEarningsEvents(dates, universe) {
   const per = await Promise.all(dates.map(async (date) => {
     const d = await fetchJson(`https://api.nasdaq.com/api/calendar/earnings?date=${date}`, NASDAQ_UA);
@@ -65,14 +93,15 @@ async function usEarningsEvents(dates, universe) {
       symbol: r.symbol,
       name: r.name,
       mcap: Number(String(r.marketCap || '').replace(/[^0-9.]/g, '')) || 0,
-      time: r.time === 'time-pre-market' ? '장전' : r.time === 'time-after-hours' ? '장후' : '',
+      time: r.time === 'time-pre-market' ? '미국 장전' : r.time === 'time-after-hours' ? '미국 장후' : '',
+      afterHours: r.time === 'time-after-hours',
       eps: clean(r.epsForecast),
     })).filter((r) => r.symbol && (universe.has(r.symbol) || r.mcap >= 50e9));
   }));
   const all = per.flat().sort((a, b) => (universe.has(b.symbol) - universe.has(a.symbol)) || b.mcap - a.mcap);
   const seen = new Set();
   return all.filter((r) => !seen.has(r.symbol) && seen.add(r.symbol)).slice(0, 6).map((r) => ({
-    date: r.date, category: '미국 실적',
+    date: r.afterHours ? addDays(r.date, 1) : r.date, category: '미국 실적',
     title: `${r.name} (${r.symbol})${r.time ? ' ' + r.time : ''}`,
     detail: r.eps ? `EPS 예상 ${r.eps}` : '',
     source: 'Nasdaq',
@@ -80,21 +109,42 @@ async function usEarningsEvents(dates, universe) {
 }
 
 const ECON_KEYWORDS = ['CPI', 'PPI', 'PCE', 'GDP', 'FOMC', 'Federal Reserve', 'Interest Rate', 'Employment', 'Unemployment', 'Nonfarm', 'Retail Sales', 'Jobless', 'PMI', 'Consumer Confidence', 'Trade Balance', 'Exports', 'Imports', 'Industrial Production', 'Housing', 'Inflation'];
-async function econEvents(dates) {
-  const per = await Promise.all(dates.map(async (date) => {
-    const d = await fetchJson(`https://api.nasdaq.com/api/calendar/economicevents?date=${date}`, NASDAQ_UA);
+// Nasdaq 경제지표 API 실측(2026-12-16): date 파라미터보다 하루 앞선
+// 미국 동부 날짜의 일정이 돌아옵니다. 예) date=2026-12-16 → 12월 15일
+// 미국 일정(PPI 08:30 ET), date=2026-12-17 → 12월 16일 일정(소매판매
+// 08:30 ET). 시각 필드(gmt) 값도 GMT가 아니라 미국 동부 시각입니다.
+// 그래서 원하는 미국 날짜보다 하루 뒤 날짜로 조회하고, 동부 시각을
+// 한국시간으로 바꿔 표시합니다. 한국 지표도 같은 규칙(예: 한국 실업률
+// 18:00 ET = 다음 날 08:00 KST)이라 동일하게 변환합니다.
+async function econEvents(etDates, kstToday, kstTomorrow) {
+  const per = await Promise.all(etDates.map(async (etDate) => {
+    const d = await fetchJson(`https://api.nasdaq.com/api/calendar/economicevents?date=${addDays(etDate, 1)}`, NASDAQ_UA);
     return (d?.data?.rows || [])
       .filter((r) => ['United States', 'South Korea'].includes(r.country))
       .filter((r) => ECON_KEYWORDS.some((k) => String(r.eventName || '').includes(k)))
-      .map((r) => ({
-        date, category: '경제지표',
-        title: `${r.country === 'South Korea' ? '한국' : '미국'} ${clean(r.eventName)}`,
-        detail: [clean(r.consensus) ? `예상 ${clean(r.consensus)}` : '', clean(r.previous) ? `이전 ${clean(r.previous)}` : ''].filter(Boolean).join(' · '),
-        source: 'Nasdaq',
-      }));
+      .map((r) => {
+        const kst = etToKst(etDate, r.gmt);
+        if (!kst) return null;
+        const actual = clean(r.actual);
+        return {
+          date: kst.date, category: '경제지표', utcMs: kst.utcMs,
+          // 같은 이름 지표가 여럿이면(전년 대비·전월 대비) 예상치가 있는 쪽을 남깁니다.
+          hasConsensus: clean(r.consensus) ? 1 : 0,
+          title: `${r.country === 'South Korea' ? '한국' : '미국'} ${clean(r.eventName)}`,
+          detail: [`한국시간 ${kst.time}`, actual ? `실제 ${actual}` : '', clean(r.consensus) ? `예상 ${clean(r.consensus)}` : '', clean(r.previous) ? `이전 ${clean(r.previous)}` : ''].filter(Boolean).join(' · '),
+          source: 'Nasdaq',
+        };
+      })
+      .filter(Boolean)
+      // 한국시간 오늘·내일 일정만, 이미 한참 지난 발표는 빼고 보여줍니다.
+      .filter((e) => (e.date === kstToday || e.date === kstTomorrow) && e.utcMs >= Date.now() - 2 * 3600e3);
   }));
   const seen = new Set();
-  return per.flat().filter((e) => { const k = e.date + e.title; return !seen.has(k) && seen.add(k); }).slice(0, 6);
+  return per.flat()
+    .sort((a, b) => a.utcMs - b.utcMs || b.hasConsensus - a.hasConsensus)
+    .filter((e) => { const k = e.date + e.title; return !seen.has(k) && seen.add(k); })
+    .slice(0, 6)
+    .map(({ utcMs, hasConsensus, ...e }) => e);
 }
 
 // 배당락: 유니버스 종목만 (전체 목록은 수백 개라 의미가 없음).
@@ -122,7 +172,8 @@ async function fetchSchedule(usSymbols = []) {
   const jobs = [
     ['공모주', krIpoEvents(today, tomorrow)],
     ['미국 실적', usEarningsEvents([today, tomorrow], universe)],
-    ['경제지표', econEvents([today])],
+    // 경제지표는 미국 날짜 기준 어제~내일을 조회해 한국시간 오늘·내일로 거릅니다.
+    ['경제지표', econEvents([addDays(today, -1), today, tomorrow], today, tomorrow)],
     ['배당락', dividendEvents([today, tomorrow], universe)],
   ];
   const events = [];
@@ -139,8 +190,8 @@ async function fetchSchedule(usSymbols = []) {
     date: today,
     events: events.slice(0, 12),
     categories: okCats,
-    note: '미국 일정 날짜는 미국 현지 날짜예요.',
+    note: '미국 일정은 한국시간 날짜로 바꿔 보여줘요.',
   };
 }
 
-module.exports = { fetchSchedule, kstDateStr };
+module.exports = { fetchSchedule, kstDateStr, addDays, etToKst };
