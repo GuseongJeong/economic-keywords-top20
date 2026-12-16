@@ -165,14 +165,14 @@ async function buildData() {
     data.popularKeywords = await Promise.race([popularPromise, new Promise(r=>setTimeout(()=>r(null),8000))])
       || { google: [], youtube: [], source: { google: null, youtube: null }, generatedAt: null };
     // Optional AI picks: one batched AI call for all 4 sections
-    // (Gemini first, Groq fallback when Gemini quota is exhausted).
+    // (Gemini → Groq → Mistral fallback chain).
     // Any failure / timeout / missing key keeps the rule-based picks above.
     const ruleRelated = { economy: data.sections.economy.items.map((h) => h.relatedStocks), world: data.sections.world.items.map((h) => h.relatedStocks) };
-    if (process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY) {
+    if (process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY || process.env.MISTRAL_API_KEY) {
       try {
         const { analyzePicks } = require('../scripts/analyze-picks.js');
         const deadline = Promise.race([
-          analyzePicks(data, process.env.GEMINI_API_KEY, { batchAll: true, timeoutMs: 12000, groqApiKey: process.env.GROQ_API_KEY }),
+          analyzePicks(data, process.env.GEMINI_API_KEY, { batchAll: true, timeoutMs: 12000, groqApiKey: process.env.GROQ_API_KEY, mistralApiKey: process.env.MISTRAL_API_KEY }),
           new Promise((_, rej) => setTimeout(() => rej(new Error('ai timeout')), 30000)),
         ]);
         await deadline;
