@@ -68,9 +68,14 @@ function parseYouTubeSearch(html, limit = 3) {
       const title = runsText(v.title);
       if (title) {
         seen.add(v.videoId);
+        // 영상 설명 한 조각: 검색 결과의 detailedMetadataSnippets
+        // (없으면 descriptionSnippet). 없으면 빈 값 — 지어내지 않음.
+        const description = (runsText(v.detailedMetadataSnippets?.[0]?.snippetText)
+          || runsText(v.descriptionSnippet)).replace(/\s+/g, ' ').slice(0, 200);
         out.push({
           title: title.slice(0, 120),
           channel: (runsText(v.ownerText) || runsText(v.longBylineText)).slice(0, 60),
+          ...(description ? { description } : {}),
           videoId: v.videoId,
           thumbnail: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`,
           url: `https://www.youtube.com/watch?v=${v.videoId}`,
