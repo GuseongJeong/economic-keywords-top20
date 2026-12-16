@@ -16,20 +16,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-         with:
+        with:
            node-version: '20'
       - name: Fetch live data
-          env:
-            GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-            GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-            MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-            GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          run: node scripts/fetch-data.js public/data.json
+         env:
+           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+         run: node scripts/fetch-data.js public/data.json
       - name: Commit updated data
-          run: |
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add public/data.json
-            git diff --cached --quiet || git commit -m "chore: daily data refresh $(date -u +%Y-%m-%d)"
-            git push
+         run: |
+           git config user.name "github-actions[bot]"
+           git config user.email "github-actions[bot]@users.noreply.github.com"
+           git add public/data.json
+           git diff --cached --quiet || git commit -m "chore: daily data refresh $(date -u +%Y-%m-%d)"
+           git push
 
