@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T23:10:54.603Z",
-  "generatedAtKST": "2026-12-22 08:11:05 KST",
+  "generatedAt": "2026-12-21T23:55:01.984Z",
+  "generatedAtKST": "2026-12-22 08:55:16 KST",
   "picksSource": "rule",
   "sources": {
     "stocks": "네이버 증권 (국내주식·ETF) / Yahoo Finance (해외주식·ETF)",
@@ -458,9 +458,14 @@
           "tags": [
             "뉴스 재료"
           ],
-          "reason": "삼성전자은(는) 전일 대비 +0%이며, 거래량은 평균 대비 1배입니다. 관련 뉴스: 삼성전자, 수출 호조에 4.2% 급등…SK하이닉스도 1.8%↑(종합)",
+          "reason": "삼성전자은(는) 전일 대비 +0%이며, 거래량은 평균 대비 1배입니다. 관련 뉴스: 삼성전자, CES 2027서 3단 입체음향 사운드바 신제품 공개",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": [
+            {
+              "title": "삼성전자, CES 2027서 3단 입체음향 사운드바 신제품 공개",
+              "link": "https://www.yna.co.kr/view/AKR20261222033500003",
+              "pubDate": "Tue, 22 Dec 2026 08:52:45 +0900"
+            },
             {
               "title": "삼성전자, 수출 호조에 4.2% 급등…SK하이닉스도 1.8%↑(종합)",
               "link": "https://www.yna.co.kr/view/AKR20261221031951008",
@@ -1283,6 +1288,30 @@
           ]
         },
         {
+          "symbol": "AMZN",
+          "name": "아마존",
+          "price": 270,
+          "changePct": 1.98,
+          "volume": 41374700,
+          "avgVolume": 43787711,
+          "marketCap": 2915438350064,
+          "tradingValue": 11155446614,
+          "currency": "USD",
+          "score": 72,
+          "tags": [
+            "뉴스 재료"
+          ],
+          "reason": "아마존은(는) 전일 대비 +1.98%이며, 거래량은 평균 대비 0.94배입니다. 관련 뉴스: 아마존, 원전 전력 20년 통째 계약…SMR도 검토",
+          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
+          "relatedNews": [
+            {
+              "title": "아마존, 원전 전력 20년 통째 계약…SMR도 검토",
+              "link": "https://www.yna.co.kr/view/AKR20261222024400009",
+              "pubDate": "Tue, 22 Dec 2026 08:08:55 +0900"
+            }
+          ]
+        },
+        {
           "symbol": "NFLX",
           "name": "넷플릭스",
           "price": 63,
@@ -1341,24 +1370,6 @@
               "pubDate": "Tue, 22 Dec 2026 06:34:01 +0900"
             }
           ]
-        },
-        {
-          "symbol": "AMZN",
-          "name": "아마존",
-          "price": 270,
-          "changePct": 1.98,
-          "volume": 41374700,
-          "avgVolume": 43787711,
-          "marketCap": 2915438350064,
-          "tradingValue": 11155446614,
-          "currency": "USD",
-          "score": 67,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "아마존은(는) 전일 대비 +1.98%이며, 거래량은 평균 대비 0.94배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
         },
         {
           "symbol": "V",
@@ -1933,9 +1944,9 @@
               "pubDate": "Mon, 21 Dec 2026 14:23:27 +0900"
             },
             {
-              "title": "외국인 취업자 118만명…임금근로자 절반 월 200만∼300만원",
-              "link": "https://www.yna.co.kr/view/AKR20261221074800004",
-              "pubDate": "Mon, 21 Dec 2026 12:00:01 +0900"
+              "title": "美, 연 1천200만원 '밴스표 보육 보조금' 지급…이민자 제외",
+              "link": "https://www.yna.co.kr/view/AKR20261222010500071",
+              "pubDate": "Tue, 22 Dec 2026 06:46:25 +0900"
             }
           ]
         },
@@ -1967,9 +1978,9 @@
               "pubDate": "Mon, 21 Dec 2026 14:23:27 +0900"
             },
             {
-              "title": "외국인 취업자 118만명…임금근로자 절반 월 200만∼300만원",
-              "link": "https://www.yna.co.kr/view/AKR20261221074800004",
-              "pubDate": "Mon, 21 Dec 2026 12:00:01 +0900"
+              "title": "美, 연 1천200만원 '밴스표 보육 보조금' 지급…이민자 제외",
+              "link": "https://www.yna.co.kr/view/AKR20261222010500071",
+              "pubDate": "Tue, 22 Dec 2026 06:46:25 +0900"
             }
           ]
         },
@@ -2011,9 +2022,14 @@
           "tags": [
             "뉴스 재료"
           ],
-          "reason": "KODEX 반도체은(는) 전일 대비 +0%이며, 거래량은 평균 대비 1배입니다. 관련 뉴스: 원/달러 환율, 반도체 수출 훈풍에 3거래일째 하락…1,332.4원",
+          "reason": "KODEX 반도체은(는) 전일 대비 +0%이며, 거래량은 평균 대비 1배입니다. 관련 뉴스: [마켓뷰] 美 대중 반도체 수출규제 강화…국내증시 영향은",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": [
+            {
+              "title": "[마켓뷰] 美 대중 반도체 수출규제 강화…국내증시 영향은",
+              "link": "https://www.yna.co.kr/view/AKR20261222024300008",
+              "pubDate": "Tue, 22 Dec 2026 08:12:37 +0900"
+            },
             {
               "title": "원/달러 환율, 반도체 수출 훈풍에 3거래일째 하락…1,332.4원",
               "link": "https://www.yna.co.kr/view/AKR20261221130000002",
@@ -2023,11 +2039,6 @@
               "title": "호남권반도체산단 토허제 94% 축소…부동산거래 숨통 트이나",
               "link": "https://www.yna.co.kr/view/AKR20261221119700054",
               "pubDate": "Mon, 21 Dec 2026 15:35:27 +0900"
-            },
-            {
-              "title": "반도체 호황 이후는…정부, 한국 경제 새 성장 동력 모색",
-              "link": "https://www.yna.co.kr/view/AKR20261221101300002",
-              "pubDate": "Mon, 21 Dec 2026 15:10:00 +0900"
             }
           ]
         },
@@ -2093,9 +2104,9 @@
               "pubDate": "Mon, 21 Dec 2026 14:23:27 +0900"
             },
             {
-              "title": "외국인 취업자 118만명…임금근로자 절반 월 200만∼300만원",
-              "link": "https://www.yna.co.kr/view/AKR20261221074800004",
-              "pubDate": "Mon, 21 Dec 2026 12:00:01 +0900"
+              "title": "美, 연 1천200만원 '밴스표 보육 보조금' 지급…이민자 제외",
+              "link": "https://www.yna.co.kr/view/AKR20261222010500071",
+              "pubDate": "Tue, 22 Dec 2026 06:46:25 +0900"
             }
           ]
         },
@@ -2743,9 +2754,14 @@
           "tags": [
             "뉴스 재료"
           ],
-          "reason": "iShares 20+ Year Treasury은(는) 전일 대비 -0.45%이며, 거래량은 평균 대비 0.77배입니다. 관련 뉴스: 한우 안심·등심 가격 1년 새 20% 넘게 상승…내년에도 비싸다",
+          "reason": "iShares 20+ Year Treasury은(는) 전일 대비 -0.45%이며, 거래량은 평균 대비 0.77배입니다. 관련 뉴스: 삼성전자, CES 2027서 3단 입체음향 사운드바 신제품 공개",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": [
+            {
+              "title": "삼성전자, CES 2027서 3단 입체음향 사운드바 신제품 공개",
+              "link": "https://www.yna.co.kr/view/AKR20261222033500003",
+              "pubDate": "Tue, 22 Dec 2026 08:52:45 +0900"
+            },
             {
               "title": "한우 안심·등심 가격 1년 새 20% 넘게 상승…내년에도 비싸다",
               "link": "https://www.yna.co.kr/view/AKR20261221140000030",
@@ -2755,11 +2771,6 @@
               "title": "군산항, 해상풍력 기자재 수송 기지로…1천200억원 민간 투자",
               "link": "https://www.yna.co.kr/view/AKR20261221099400055",
               "pubDate": "Mon, 21 Dec 2026 17:00:02 +0900"
-            },
-            {
-              "title": "천안 동천안산단, 충남경제자유구역 지정…2029년 준공 목표",
-              "link": "https://www.yna.co.kr/view/AKR20261221132800063",
-              "pubDate": "Mon, 21 Dec 2026 16:12:38 +0900"
             }
           ]
         },
@@ -5708,6 +5719,632 @@
       "title": "오늘의 경제키워드",
       "items": [
         {
+          "title": "삼성전자, CES 2027서 3단 입체음향 사운드바 신제품 공개",
+          "link": "https://www.yna.co.kr/view/AKR20261222033500003",
+          "pubDate": "Tue, 22 Dec 2026 08:52:45 +0900",
+          "relatedVideos": [
+            {
+              "title": "삼성전자, 'CES 2026'서 사운드 기기 라인업 공개",
+              "channel": "한눈뉴스 데일리",
+              "description": "삼성전자, 'CES 2026'서 사운드 기기.",
+              "videoId": "WHivUJVkPSc",
+              "thumbnail": "https://i.ytimg.com/vi/WHivUJVkPSc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=WHivUJVkPSc"
+            },
+            {
+              "title": "[기업] LG전자, CES서 사운드바 등 음향기기 신제품 공개 / YTN",
+              "channel": "YTN",
+              "description": "LG전자가 세계 최대 가전 IT 전시회 CES에서 프리미엄 홈 오디오 시스템 'LG 사운드 스위트'의 콤팩트 라인업을 공개합니다. 신제품은 ...",
+              "videoId": "gWW_8NuBtk0",
+              "thumbnail": "https://i.ytimg.com/vi/gWW_8NuBtk0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=gWW_8NuBtk0"
+            },
+            {
+              "title": "The First Look 2027 | Teaser | Samsung",
+              "channel": "Samsung",
+              "description": "The Next Era of TV begins. Get a first glimpse in the teaser now. The First Look on January 4, 2027, at 7 PM PST at Wynn Las ...",
+              "videoId": "4LTI-rGQ5cU",
+              "thumbnail": "https://i.ytimg.com/vi/4LTI-rGQ5cU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=4LTI-rGQ5cU"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "직접 관련: 삼성전자 신제품 발표"
+            },
+            {
+              "symbol": "005830.KS",
+              "name": "DB손해보험",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 가전보험 수요 증가",
+              "price": 167800
+            },
+            {
+              "symbol": "035420.KS",
+              "name": "NAVER",
+              "changePct": 0,
+              "price": 156600,
+              "currency": "KRW",
+              "why": "간접 영향: 스마트홈 플랫폼 연계"
+            }
+          ]
+        },
+        {
+          "title": "유안타증권 \"산타랠리, 코스피보다 코스닥 주목\"",
+          "link": "https://www.yna.co.kr/view/AKR20261222031400008",
+          "pubDate": "Tue, 22 Dec 2026 08:47:03 +0900",
+          "relatedVideos": [
+            {
+              "title": "[경제쏙] 우리 증시 '산타랠리' 올까? 지난 20년 코스닥·코스피 봤더니‥ (2026.12.21/뉴스외전/MBC)",
+              "channel": "MBCNEWS",
+              "description": "출연: 고 란 경제뉴스 큐레이터 Q 급증한 대미 수출‥美 불만 해소 방안은? Q 미국, 무역·안보 연계 압박‥대응책은? Q 한은 지방이전 ...",
+              "videoId": "XdeTGOLlhfI",
+              "thumbnail": "https://i.ytimg.com/vi/XdeTGOLlhfI/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=XdeTGOLlhfI"
+            },
+            {
+              "title": "다사다난 2026 증시, 산타랠리에 대하여...",
+              "channel": "우리 주식은 안 물어요",
+              "description": "투자에 대한 판단은 본인에게 있습니다. '안물라'는 참고만 해주세요※ [인터넷 TV 신규 가입 52+휴대폰 구매 50+정수기 렌탈 30 총 ...",
+              "videoId": "TFp0sJUTEUI",
+              "thumbnail": "https://i.ytimg.com/vi/TFp0sJUTEUI/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=TFp0sJUTEUI"
+            },
+            {
+              "title": "'산타랠리' 앞두고 코스피 반등했지만…아직 방심하면 안되는 이유ㅣ종목쇼ㅣ261221 #보안주 #LG전자급등 #삼전닉스상승",
+              "channel": "한국경제TV",
+              "description": "보안주 #LG전자급등 #삼전닉스상승 '산타랠리' 앞두고 코스피 반등했지만…아직 방심하면 안되는 이유ㅣ종목쇼ㅣ261221 ...",
+              "videoId": "1xCR64gOscg",
+              "thumbnail": "https://i.ytimg.com/vi/1xCR64gOscg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=1xCR64gOscg"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "055550.KS",
+              "name": "신한지주",
+              "changePct": 0,
+              "price": 83600,
+              "currency": "KRW",
+              "why": "직접 관련: 코스닥 기업 다수 은행 거래"
+            },
+            {
+              "symbol": "105560.KS",
+              "name": "KB금융",
+              "changePct": 0,
+              "price": 140200,
+              "currency": "KRW",
+              "why": "간접 영향: 증시 상승 시 금융주 수혜"
+            },
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
+              "currency": "USD",
+              "why": "간접 영향: 글로벌 투자자 자금 흐름"
+            }
+          ]
+        },
+        {
+          "title": "불법사금융 적발부터 세금 추징까지…정부 4개 기관 공조",
+          "link": "https://www.yna.co.kr/view/AKR20261222010100002",
+          "pubDate": "Tue, 22 Dec 2026 08:45:00 +0900",
+          "relatedVideos": [
+            {
+              "title": "악덕 사채업자 253명 조사, 1,597억 세금 추징",
+              "channel": "국세청",
+              "description": "경기가 어려운데다 신용이 낮은 취약 계층은 돈이 필요해도 쉽게 구할 데가 없죠. 그러다보니 일단 급한 불을 끄기 위해 불법 사금융 ...",
+              "videoId": "LcUXNmdAi0g",
+              "thumbnail": "https://i.ytimg.com/vi/LcUXNmdAi0g/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=LcUXNmdAi0g"
+            },
+            {
+              "title": "불법사금융·불법추심 피해로 힘들어하시는 분들의 궁금증! 딱 정리해드립니다!",
+              "channel": "금융감독원(Financial Supervisory Service)",
+              "description": "시도 때도 없는 불법 추심으로 힘드시다면 금융감독원 불법사금융지킴이에서 불법 추심자의 전화번호나 카카오톡·라인 계정 이용 ...",
+              "videoId": "ocbYm6P0F5k",
+              "thumbnail": "https://i.ytimg.com/vi/ocbYm6P0F5k/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=ocbYm6P0F5k"
+            },
+            {
+              "title": "고리대부업자 등 189명 조사, 1,206억 원 세금 추징",
+              "channel": "국세청",
+              "description": "국세청은 고리대부업자 등 서민에게 피해를 주는 민생관련 탈세혐의자 180여 명을 조사해 1200억 원의 세금을 추징했습니다.",
+              "videoId": "KCUtgvlyL0o",
+              "thumbnail": "https://i.ytimg.com/vi/KCUtgvlyL0o/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=KCUtgvlyL0o"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "005830.KS",
+              "name": "DB손해보험",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "직접 관련: 사금융 관련 보험 리스크",
+              "price": 167800
+            },
+            {
+              "symbol": "005940.KS",
+              "name": "NH투자증권",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 증권사 수수료 증가",
+              "price": 24250
+            },
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
+              "currency": "USD",
+              "why": "간접 영향: 해외 자금 회수 영향"
+            }
+          ]
+        },
+        {
+          "title": "충남도, 경제자유구역 3개 지구 토지거래허가구역 지정",
+          "link": "https://www.yna.co.kr/view/AKR20261222032300063",
+          "pubDate": "Tue, 22 Dec 2026 08:43:27 +0900",
+          "relatedVideos": [
+            {
+              "title": "충남도, 충남 미래 100년! 충남경제자유구역 지정 확정 - 박수현 충남도지사 기자회견",
+              "channel": "뜨래마루",
+              "description": "충남 천안·아산·서산·당진 등 4개 시, 8.36㎢(약 253만 평)가 경제자유구역으로 지정됐다. 충남도가 지난 2024년 7월 정부에 경제자유 ...",
+              "videoId": "u2MFqduKJEw",
+              "thumbnail": "https://i.ytimg.com/vi/u2MFqduKJEw/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=u2MFqduKJEw"
+            },
+            {
+              "title": "충남도, 충남 미래 100년! 충남경제자유구역 지정 확정",
+              "channel": "뜨래마루",
+              "description": "천안·아산·서산·당진 253만 평 규모 비수도권 단일 시·도 최대 규모…지정 신청 2년 5개월 만에 결실 반도체·디스플레이·이차전지·수소 ...",
+              "videoId": "6RDHoOIH2nQ",
+              "thumbnail": "https://i.ytimg.com/vi/6RDHoOIH2nQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=6RDHoOIH2nQ"
+            },
+            {
+              "title": "충남도, 경제자유구역 본격 추진…연구 용역 착수",
+              "channel": "LG헬로비전 충남",
+              "description": "충남도, 경제자유구역 본격 추진…연구 용역 착수.",
+              "videoId": "UG4mv5CVZl0",
+              "thumbnail": "https://i.ytimg.com/vi/UG4mv5CVZl0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=UG4mv5CVZl0"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "005490.KS",
+              "name": "POSCO홀딩스",
+              "changePct": 0,
+              "price": 273500,
+              "currency": "KRW",
+              "why": "직접 관련: 조선업 부지 개발"
+            },
+            {
+              "symbol": "009540.KS",
+              "name": "HD한국조선해양",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 조선 플랜트 수요 확대",
+              "price": 261500
+            },
+            {
+              "symbol": "CAT",
+              "name": "캐터필러",
+              "changePct": 1.81,
+              "currency": "USD",
+              "why": "간접 영향: 건설장비 수요 증가",
+              "price": 581
+            }
+          ]
+        },
+        {
+          "title": "서산사랑상품권 할인율 10%→11% 상향…구매한도 40만원→30만원",
+          "link": "https://www.yna.co.kr/view/AKR20261222029100063",
+          "pubDate": "Tue, 22 Dec 2026 08:42:23 +0900",
+          "relatedVideos": [
+            {
+              "title": "서산사랑상품권 7월부터 구매 한도액 40만 원 상향│서산시TV",
+              "channel": "서산시TV",
+              "description": "2025. 6. 24.(화) 충남방송뉴스 - 서산사랑상품권 7월부터 구매 한도액 40만 원 상향 #서산시 #해뜨는서산 #뉴스쇼츠 #shorts ...",
+              "videoId": "BrSxxVytxCA",
+              "thumbnail": "https://i.ytimg.com/vi/BrSxxVytxCA/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=BrSxxVytxCA"
+            },
+            {
+              "title": "9월부터 서산사랑상품권 할인율 13% 확대 시행│서산시TV",
+              "channel": "서산시TV",
+              "description": "2025. 8. 27. TJB뉴스 - 9월부터 대전·서산 캐시백 13%확대 시행 #서산시 #해뜨는서산 #뉴스쇼츠 #shorts #NEWS_shorts #서산사랑 ...",
+              "videoId": "C2-x7Wi75b8",
+              "thumbnail": "https://i.ytimg.com/vi/C2-x7Wi75b8/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=C2-x7Wi75b8"
+            },
+            {
+              "title": "서산사랑상품권 이거 안쓰면 손해라고? 10%할인 ㅣ 서산잇슈",
+              "channel": "서산시TV",
+              "description": "지역화폐, 주부만 쓰는거라고? 품절, 매진을 이어가는 서산사랑상품권!! 핫한 이유를 서산잇슈에서 살펴봤습니다! 10%추가 할인 실화 ...",
+              "videoId": "BVOtZcKKa80",
+              "thumbnail": "https://i.ytimg.com/vi/BVOtZcKKa80/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=BVOtZcKKa80"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "139480.KS",
+              "name": "이마트",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "직접 관련: 서산상품권 유통 확대",
+              "price": 69100
+            },
+            {
+              "symbol": "007070.KS",
+              "name": "GS리테일",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 편의점 매출 증가",
+              "price": 20300
+            },
+            {
+              "symbol": "WMT",
+              "name": "월마트",
+              "changePct": -0.1,
+              "price": 122,
+              "currency": "USD",
+              "why": "간접 영향: 해외 유통 트렌드 연계"
+            }
+          ]
+        },
+        {
+          "title": "한투증권, LG생활건강 목표가↓…\"4분기 실적 기대치 하회 전망\"",
+          "link": "https://www.yna.co.kr/view/AKR20261222030600008",
+          "pubDate": "Tue, 22 Dec 2026 08:36:52 +0900",
+          "relatedVideos": [
+            {
+              "title": "[LG전자 주가전망] 화요일 기가 막히네요!! \"이 가격\" 찍을때 몽땅 팝시다!!",
+              "channel": "내일상한가",
+              "description": "lg전자 #lg전자목표가 #lg전자주가전망 □ 용왕 구독자 전용 안내 □ 용왕을 믿고 구독해주신 분들께 흐름 좋은 종목만 선별해 문자로 ...",
+              "videoId": "QekRZgvZpfs",
+              "thumbnail": "https://i.ytimg.com/vi/QekRZgvZpfs/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=QekRZgvZpfs"
+            },
+            {
+              "title": "[생방송]상승 신호 ‘LG전자’ 공략 적중다음 상승 신호 삼성전자? / 여승재 전문가 라이브 261222",
+              "channel": "투자의 공식",
+              "description": "여승재 전문가와 함께하는 방법 https://band.us/@tgpartner #주식 #투자 #여승재 #반도체 #2차전지 #sk하이닉스 #삼성전자 ...",
+              "videoId": "qMk254Tp73M",
+              "thumbnail": "https://i.ytimg.com/vi/qMk254Tp73M/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=qMk254Tp73M"
+            },
+            {
+              "title": "[1222 모닝한투] 필리지수 4거래일만의 하락, 빅테크 중심 강세. 10년물 5% 재돌파, 미국 긴축 우려는 끝나지 않았다",
+              "channel": "한국투자증권",
+              "description": "한국투자증권 앱에서 바로 확인하세요 https://neosmtsrenewal.onelink.me/kj1W/3s8to0ip 모닝한투 필리지수 4거래일만의 ...",
+              "videoId": "NHaK7WBKNHs",
+              "thumbnail": "https://i.ytimg.com/vi/NHaK7WBKNHs/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=NHaK7WBKNHs"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "051900.KS",
+              "name": "LG생활건강",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "직접 관련: LG생활건강 실적 전망",
+              "price": 235000
+            },
+            {
+              "symbol": "090430.KS",
+              "name": "아모레퍼시픽",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 뷰티소비 감소 우려",
+              "price": 133900
+            },
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "삼성전자 반도체 사업이 LG생활건강의 소비재 수요와 연계된 직접 관련"
+            }
+          ]
+        },
+        {
+          "title": "NH증권 \"대한조선, 유조선 호황에 고수익 지속…주주환원 확대\"",
+          "link": "https://www.yna.co.kr/view/AKR20261222029500008",
+          "pubDate": "Tue, 22 Dec 2026 08:33:06 +0900",
+          "relatedVideos": [
+            {
+              "title": "대한조선, 원유운반선에 집중했더니…영업이익률 25%에 2,500억 추가 수주",
+              "channel": "서울경제TV",
+              "description": "대한조선, 원유운반선 2척 2500억 원 추가 수주…3분기 영업이익률 25.2%·2030년까지 일감 확보 * 본 방송은 11월 12일에 촬영 ...",
+              "videoId": "8CWAnHrE9Uc",
+              "thumbnail": "https://i.ytimg.com/vi/8CWAnHrE9Uc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=8CWAnHrE9Uc"
+            },
+            {
+              "title": "매출보다 이익이 더 뛰었다…대한조선, 8분기 연속 이익률 20%대",
+              "channel": "서울경제TV",
+              "description": "대한조선 #조선업 #조선주 #실적개선 #영업이익 #이익률 #수익성 #선박수주 #조선업호황 #기업실적.",
+              "videoId": "0Q2OytUbsFI",
+              "thumbnail": "https://i.ytimg.com/vi/0Q2OytUbsFI/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=0Q2OytUbsFI"
+            },
+            {
+              "title": "20년 만의 발주, 대한조선 택했다…원유운반선 2척 2,498억 원 수주",
+              "channel": "서울경제TV",
+              "description": "대한조선 #조선주 #원유운반선 #유조선 #선박수주 #조선업 #조선업호황 #해운업 #수주실적 #국내조선.",
+              "videoId": "CE3cO7froJI",
+              "thumbnail": "https://i.ytimg.com/vi/CE3cO7froJI/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=CE3cO7froJI"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "010140.KS",
+              "name": "삼성중공업",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "직접 관련: 대한조선 실적 전망",
+              "price": 16000
+            },
+            {
+              "symbol": "042660.KS",
+              "name": "한화오션",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 조선 수주 확대",
+              "price": 52000
+            },
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": 1.84,
+              "currency": "USD",
+              "why": "간접 영향: 방산 선박 수요 연계",
+              "price": 205
+            }
+          ]
+        },
+        {
+          "title": "부산해양금융발전협의회, 해양금융 중심지 전략 논의",
+          "link": "https://www.yna.co.kr/view/AKR20261222025600051",
+          "pubDate": "Tue, 22 Dec 2026 08:26:49 +0900",
+          "relatedVideos": [
+            {
+              "title": "K-해양금융 혁신 포럼 기조강연 II : 해양금융중심지 부산의 비전",
+              "channel": "KMI 한국해양수산개발원",
+              "description": "K-해양금융 혁신 포럼 기조강연 II : 해양금융중심지 부산의 비전.",
+              "videoId": "zFJxdlRSmro",
+              "thumbnail": "https://i.ytimg.com/vi/zFJxdlRSmro/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=zFJxdlRSmro"
+            },
+            {
+              "title": "연 2조원의 금융시장 원화 선박금융의 미래, 원화선박금융 PART2 #해양금융 #해양금융중심지 #부산금융중심지 #부산 #금융중심지",
+              "channel": "Busan Finance Center",
+              "videoId": "yF_OdKBPCZQ",
+              "thumbnail": "https://i.ytimg.com/vi/yF_OdKBPCZQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=yF_OdKBPCZQ"
+            },
+            {
+              "title": "[제7회] 부산해양금융세미나 - 발표 Ⅰ(우리나라 FFA 거래의 구조와 활성화 방안)",
+              "channel": "Maritime Finance Specialists",
+              "description": "[제7회] 부산해양금융세미나 - 발표 Ⅰ 오우진 하나투자증권 차장님께서 '우리나라 FFA 거래의 구조와 활성화 방안'이라는 주제로 강의 ...",
+              "videoId": "JPlegl9K53o",
+              "thumbnail": "https://i.ytimg.com/vi/JPlegl9K53o/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=JPlegl9K53o"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "011200.KS",
+              "name": "HMM",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "직접 관련: 해양금융 중심지 논의",
+              "price": 23300
+            },
+            {
+              "symbol": "005490.KS",
+              "name": "POSCO홀딩스",
+              "changePct": 0,
+              "price": 273500,
+              "currency": "KRW",
+              "why": "간접 영향: 조선·해운 연계"
+            },
+            {
+              "symbol": "010950.KS",
+              "name": "S-Oil",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: S-Oil 정유·에너지 가격 변동이 부산해양금융발전협의회와 ",
+              "price": 94500
+            }
+          ]
+        },
+        {
+          "title": "DS증권 \"미국발 LNG선 발주 본격화…내년부터 선가 상승 전망\"",
+          "link": "https://www.yna.co.kr/view/AKR20261222026700008",
+          "pubDate": "Tue, 22 Dec 2026 08:25:42 +0900",
+          "relatedVideos": [
+            {
+              "title": "오늘의 산업분석(10/27)-1 삼성·현대·대우 LNG 프로젝트 가동 지연, 수요는 견조",
+              "channel": "보통사람의 리포트 브리핑",
+              "description": "DS투자증권 「지연되는 LNG프로젝트의 가동 시점. 수요는 여전히 견조하다」(2026-10-27) 리포트를 바탕으로 재구성·해설한 영상 ...",
+              "videoId": "-ny-Xc2Uv78",
+              "thumbnail": "https://i.ytimg.com/vi/-ny-Xc2Uv78/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=-ny-Xc2Uv78"
+            },
+            {
+              "title": "[탑픽리포트] LNG 시대의 교집합: 보냉재 시장의 구조적 성장과 수혜주 분석, DS투자증권 #LNG #보냉재 #한국카본 #동성화인텍 #VLEC #조선업호황 #FLNG #미국LNG",
+              "channel": "주식으로 세상 이해하기",
+              "description": "[산업 리포트 요약] LNG 시대의 교집합: 보냉재 시장의 구조적 성장과 수혜주 분석 1. 서론: LNG 패러다임 변화와 보냉재 산업의 ...",
+              "videoId": "b8EI0Jj_7KU",
+              "thumbnail": "https://i.ytimg.com/vi/b8EI0Jj_7KU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=b8EI0Jj_7KU"
+            },
+            {
+              "title": "[컴퍼니 백브리핑] 카타르발 LNG선 발주, 왜 쏟아지나 f. 글로벌모니터 김수헌 대표",
+              "channel": "언더스탠딩 : 세상의 모든 지식",
+              "description": "백브리핑의 모든 영상은 [삼프로TV 백브리핑] 채널에 업로드됩니다. 1) 아래 링크를 누르고 2) 구독을 누르면 3) 백브리핑을 편리하게 ...",
+              "videoId": "zVrlIkFj8xQ",
+              "thumbnail": "https://i.ytimg.com/vi/zVrlIkFj8xQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=zVrlIkFj8xQ"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "010950.KS",
+              "name": "S-Oil",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "직접 관련: LNG선 발주와 정유 연계",
+              "price": 94500
+            },
+            {
+              "symbol": "034020.KS",
+              "name": "두산에너빌리티",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 에너지 설비 수요",
+              "price": 51900
+            },
+            {
+              "symbol": "XOM",
+              "name": "엑슨모빌",
+              "changePct": 1.03,
+              "currency": "USD",
+              "why": "간접 영향: 글로벌 LNG 가격 변동",
+              "price": 156
+            }
+          ]
+        },
+        {
+          "title": "부산이 키운 무역 인재, 지역 수출·해운·물류 현장서 활약",
+          "link": "https://www.yna.co.kr/view/AKR20261222025900051",
+          "pubDate": "Tue, 22 Dec 2026 08:22:19 +0900",
+          "relatedVideos": [
+            {
+              "title": "부산 없으면 수출이 멈춘다? | 뿌산 #shorts",
+              "channel": "뿌산",
+              "description": "부산 없으면 수출이 멈춘다? 부산 경제, 전국에서 얼마나 중요할까요? 숫자로 보면 반전이 있습니다 ✓ ① 경제 규모 4.7% 지역내 ...",
+              "videoId": "EBezC9so-vs",
+              "thumbnail": "https://i.ytimg.com/vi/EBezC9so-vs/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=EBezC9so-vs"
+            },
+            {
+              "title": "[해양수산TV] 해양수도 부산 겹경사 터졌다🎉 이재명 대통령도 극찬한 북극항로 개척 & 국내 최대 해운사 HMM 부산 이전!",
+              "channel": "해양수산TV",
+              "description": "해양수도 부산을 향한 거대한 퍼즐이 하나씩 맞춰지고 있습니다! 국내 컨테이너선의 첫 북극해 운항 성공과 국내 최대 해운기업 HMM ...",
+              "videoId": "mHtUglzRKmc",
+              "thumbnail": "https://i.ytimg.com/vi/mHtUglzRKmc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=mHtUglzRKmc"
+            },
+            {
+              "title": "[해양수산TV] ⚓'북극항로'가 부산 경제 살릴까? 부산-후쿠오카 포럼서 논의된 한일 해운 협력의 미래",
+              "channel": "해양수산TV",
+              "description": "부산과 일본 후쿠오카의 경제 협력이 단순한 관광과 인적 교류를 넘어, 바닷길을 통한 새로운 비즈니스 창출로 도약할 전망입니다.",
+              "videoId": "6op9QtYUEr0",
+              "thumbnail": "https://i.ytimg.com/vi/6op9QtYUEr0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=6op9QtYUEr0"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "011200.KS",
+              "name": "HMM",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "직접 관련: 해운·물류 인재 활용",
+              "price": 23300
+            },
+            {
+              "symbol": "086280.KS",
+              "name": "현대글로비스",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 물류 플랫폼 성장",
+              "price": 225000
+            },
+            {
+              "symbol": "AMZN",
+              "name": "아마존",
+              "changePct": 1.98,
+              "price": 270,
+              "currency": "USD",
+              "why": "간접 영향: 글로벌 물류 서비스 확대"
+            }
+          ]
+        },
+        {
+          "title": "[마켓뷰] 美 대중 반도체 수출규제 강화…국내증시 영향은",
+          "link": "https://www.yna.co.kr/view/AKR20261222024300008",
+          "pubDate": "Tue, 22 Dec 2026 08:12:37 +0900",
+          "relatedVideos": [
+            {
+              "title": "[영자신문] 미 하원, 반도체 수출 규제 강화안 만장일치로 가결",
+              "channel": "임인재 고급영어",
+              "description": "Passes new exp AIs 의외가 통과시킨다 새로운 수출 제한 조치들을 AI 반도체들에 대한 새로운 수출제한 조치들을 통과시킨다 ...",
+              "videoId": "mUM05R_lUkg",
+              "thumbnail": "https://i.ytimg.com/vi/mUM05R_lUkg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=mUM05R_lUkg"
+            },
+            {
+              "title": "[마켓뉴스NOW] 美 반도체 수출통제법 만장일치 통과 | Market Now 2 (20261221)",
+              "channel": "이데일리TV",
+              "description": "반도체 #반도체수출통제법 #반도체수출규제 #미국상원 #미국반도체 #미중갈등 #미중반도체갈등 #반도체패권 #삼성전자 #삼성전 ...",
+              "videoId": "44qxo--EMf0",
+              "thumbnail": "https://i.ytimg.com/vi/44qxo--EMf0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=44qxo--EMf0"
+            },
+            {
+              "title": "대중국 수출 통제 강화에 흔들리는 반도체…증시는 올랐지만 반도체는 '약세' #반도체전망 #삼성전자 #sk하이닉스",
+              "channel": "한국경제TV",
+              "description": "반도체주는 하락 ㆍ美 하원, 대중 AI 반도체 수출 규제 강화 법안 가결 ㆍ\"삼성전자, 내년 HBM 점유율 40%…SK하이닉스 추월 전망\" ...",
+              "videoId": "fScZglWEJK0",
+              "thumbnail": "https://i.ytimg.com/vi/fScZglWEJK0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=fScZglWEJK0"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": 0,
+              "price": 1247000,
+              "currency": "KRW",
+              "why": "직접 관련: 반도체 수출 규제 영향"
+            },
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "간접 영향: 파운드리 매출 감소"
+            },
+            {
+              "symbol": "NVDA",
+              "name": "엔비디아",
+              "changePct": 0.16,
+              "price": 141,
+              "currency": "USD",
+              "why": "간접 영향: 미국 반도체 기업 연계"
+            }
+          ]
+        },
+        {
           "title": "강원 등 4개 특별자치시도 \"국세·지방세 7대 3으로\"…공동 건의",
           "link": "https://www.yna.co.kr/view/AKR20261221149100062",
           "pubDate": "Tue, 22 Dec 2026 08:00:02 +0900",
@@ -5739,19 +6376,28 @@
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 0
+              "symbol": "105560.KS",
+              "name": "KB금융",
+              "changePct": 0,
+              "price": 140200,
+              "currency": "KRW",
+              "why": "직접 관련: 지방세 정책과 은행 대출"
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 0
+              "symbol": "055550.KS",
+              "name": "신한지주",
+              "changePct": 0,
+              "price": 83600,
+              "currency": "KRW",
+              "why": "간접 영향: 지방 금융 수요 확대"
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
+              "currency": "USD",
+              "why": "간접 영향: 해외 투자자 정책 관심"
             }
           ]
         },
@@ -5789,17 +6435,26 @@
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": 0
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "직접 관련: 이화공영 증자와 반도체 부품"
             },
             {
               "symbol": "000660.KS",
               "name": "SK하이닉스",
-              "changePct": 0
+              "changePct": 0,
+              "price": 1247000,
+              "currency": "KRW",
+              "why": "간접 영향: 메모리 부품 수요"
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0
+              "symbol": "AMD",
+              "name": "AMD",
+              "changePct": -1.54,
+              "price": 505,
+              "currency": "USD",
+              "why": "간접 영향: 글로벌 반도체 투자 확대"
             }
           ]
         },
@@ -5809,28 +6464,27 @@
           "pubDate": "Tue, 22 Dec 2026 07:30:00 +0900",
           "relatedVideos": [
             {
-              "title": "「기원 EP.7」멸망 후 30년 북두칠성",
-              "channel": "기원",
-              "description": "기원 #생존과학 #아포칼립스 #문명재건 #과학다큐.",
-              "videoId": "xmBpwaVXx20",
-              "thumbnail": "https://i.ytimg.com/vi/xmBpwaVXx20/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=xmBpwaVXx20"
+              "title": "Learn to tell time for Kids | 7:30 #shorts #kidslearning",
+              "channel": "Auntie Noe Noe - Songs, Games & Learning for Kids",
+              "description": "Learn how to tell the time. Learn new concepts with Auntie Noe Noe. #time #learning.",
+              "videoId": "u9v9bCRZfmg",
+              "thumbnail": "https://i.ytimg.com/vi/u9v9bCRZfmg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=u9v9bCRZfmg"
             },
             {
-              "title": "Years of Upheaval, 30회, EP30, #07",
-              "channel": "옛드",
-              "description": "Years of Upheaval(여명의 눈동자), 30회, EP30, 1992/01/16, MBC TV, Republic of Korea 김기문과 해후하는 대치.",
-              "videoId": "sMQCerTYW2w",
-              "thumbnail": "https://i.ytimg.com/vi/sMQCerTYW2w/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=sMQCerTYW2w"
+              "title": "🔴LIVE ! លទ្ធផលឆ្នោតយួន | ម៉ោង 07:30 នាទី | ថ្ងៃទី 21/12/2026 | ផ្ទះ ឆ្នោតយួន",
+              "channel": "ផ្ទះ ឆ្នោតយួន",
+              "description": "ផ្ទះឆ្នោតយួន #លទ្ធផលឆ្នោតយួន #លទ្ធផលឆ្នោតវៀតណាម ...",
+              "videoId": "Is0b59CqQ3o",
+              "thumbnail": "https://i.ytimg.com/vi/Is0b59CqQ3o/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Is0b59CqQ3o"
             },
             {
-              "title": "[새벽예배] 기도의 힘 2025/07/30",
-              "channel": "두레김진홍",
-              "description": "두레수도원 2025-07-30 새벽예배 김진홍 목사 설교 방송입니다. 두레수도원 예배는 새벽예배 오전 6시, 오전예배 오전 11시, 저녁예배 ...",
-              "videoId": "E9icuMZKr8Q",
-              "thumbnail": "https://i.ytimg.com/vi/E9icuMZKr8Q/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=E9icuMZKr8Q"
+              "title": "2024/07/30 방송 (더 클래스 룸)",
+              "channel": "이도투",
+              "videoId": "ruwMFtMIFiE",
+              "thumbnail": "https://i.ytimg.com/vi/ruwMFtMIFiE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=ruwMFtMIFiE"
             }
           ],
           "relatedStocks": [
@@ -5840,23 +6494,23 @@
               "changePct": 0,
               "price": 185600,
               "currency": "KRW",
-              "why": "간접 영향: 전체 시장 흐름에 반도체가 핵심"
+              "why": "직접 관련: 전체 시장 흐름에 영향"
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
+              "symbol": "005490.KS",
+              "name": "POSCO홀딩스",
               "changePct": 0,
-              "price": 1247000,
+              "price": 273500,
               "currency": "KRW",
-              "why": "간접 영향: 반도체 경기와 연동된 주가 움직임"
+              "why": "간접 영향: 조선·철강 전반"
             },
             {
-              "symbol": "035720.KS",
-              "name": "카카오",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 인터넷 플랫폼이 전체 경기와 연관",
-              "price": 30350
+              "symbol": "MSFT",
+              "name": "마이크로소프트",
+              "changePct": 1.46,
+              "price": 459,
+              "currency": "USD",
+              "why": "간접 영향: 글로벌 IT 시장 동향"
             }
           ]
         },
@@ -5874,46 +6528,46 @@
               "url": "https://www.youtube.com/watch?v=XUH6DBUG6xA"
             },
             {
-              "title": "한우 등심 가격 비교 | 엄마네한우 1++ 투뿔등심 200g 골라담기 36,900원",
-              "channel": "유신님",
-              "description": "집에서 한우 구워 먹으려고 등심을 고르다 가격에 망설이셨다면, 엄마네한우 1++ 투뿔등심 200g 골라담기입니다. 정가 79000원 ...",
-              "videoId": "O4qtcUvJYT8",
-              "thumbnail": "https://i.ytimg.com/vi/O4qtcUvJYT8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=O4qtcUvJYT8"
-            },
-            {
               "title": "\"소 한 마리 팔 때마다 161만 원 손해\" 4년 적자 끝에 한우 안심 100g 1만6631원, 소값 사이클의 장부",
               "channel": "가게장부",
               "description": "한우 #소고기 #물가 #고기 #경제 11월 한우 1등급 안심 100g은 1만6631원으로 1년 새 27.1% 올라, 통계 공개 이후 가장 비싸 ...",
               "videoId": "u5m6RlpFzBg",
               "thumbnail": "https://i.ytimg.com/vi/u5m6RlpFzBg/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=u5m6RlpFzBg"
+            },
+            {
+              "title": "한우 등심 가격 비교 | 엄마네한우 1++ 투뿔등심 200g 골라담기 36,900원",
+              "channel": "유신님",
+              "description": "집에서 한우 구워 먹으려고 등심을 고르다 가격에 망설이셨다면, 엄마네한우 1++ 투뿔등심 200g 골라담기입니다. 정가 79000원 ...",
+              "videoId": "O4qtcUvJYT8",
+              "thumbnail": "https://i.ytimg.com/vi/O4qtcUvJYT8/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=O4qtcUvJYT8"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "001800.KS",
-              "name": "오리온",
+              "symbol": "051900.KS",
+              "name": "LG생활건강",
               "changePct": 0,
               "currency": "KRW",
-              "why": "간접 영향: 한우 가격 상승이 식품 매출에 반영",
-              "price": 24050
+              "why": "직접 관련: 한우·식품 가격 상승",
+              "price": 235000
             },
             {
-              "symbol": "004370.KS",
-              "name": "농심",
+              "symbol": "090430.KS",
+              "name": "아모레퍼시픽",
               "changePct": 0,
               "currency": "KRW",
-              "why": "간접 영향: 고기 가격 상승이 스낵·식품 수요에 영향",
-              "price": 336000
+              "why": "간접 영향: 프리미엄 화장품 소비 증가",
+              "price": 133900
             },
             {
-              "symbol": "139480.KS",
-              "name": "이마트",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 유통채널을 통한 고가 육류 판매 확대",
-              "price": 69100
+              "symbol": "WMT",
+              "name": "월마트",
+              "changePct": -0.1,
+              "price": 122,
+              "currency": "USD",
+              "why": "간접 영향: 해외 식품 가격 연동"
             }
           ]
         },
@@ -5923,14 +6577,6 @@
           "pubDate": "Tue, 22 Dec 2026 07:00:03 +0900",
           "relatedVideos": [
             {
-              "title": "튀르키예 락트립 2026 EP.23 몸살 기운 속 Efe Cemal 7a(5.12a) 레드포인트 성공🔥 게이크바이으르 작별 → 안탈리아 이동😅 벤콩부부 세계여행",
-              "channel": "벤콩부부 세계여행",
-              "description": "안녕하세요! 벤콩부부 세계여행 & 부부암벽단 벤자민, 제이콩입니다~ ‍♂️ 오늘은 게이크바이으르 캠프를 떠나 안탈리아 시내로 ...",
-              "videoId": "xZ7RF0MFukw",
-              "thumbnail": "https://i.ytimg.com/vi/xZ7RF0MFukw/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=xZ7RF0MFukw"
-            },
-            {
               "title": "안탈리아 vs 코니아, 실패 없는 터키 여행 코스 추천 #튀르키예 여행,#오브룩 싱크홀, #터키 여행, #안탈리아, #카파도키아",
               "channel": "쉬엄쉬엄길을따라",
               "description": "터키 안탈리아 여행을 계획 중인가요? 버스 이동 중 만나는 오브룩 싱크홀부터 안탈리아 항구의 낭만까지, 튀르키예 여행 코스를 소개 ...",
@@ -5939,38 +6585,46 @@
               "url": "https://www.youtube.com/watch?v=RvH6Qz53mlY"
             },
             {
-              "title": "[ENG] 안탈리아 입성 ! 렌트카 반납 격정 드라마 찍은 날! 이제 다시 뚜벅이 여행~ - 터키 안탈리아 ㅣ튀르키예 한 달 살기 [ 해외 여행 브이로그 ]",
-              "channel": "우끼뚜끼 ♪ wggi_dggi",
-              "description": "4K로 촬영한 영상이니 고화질로 설정하시면 시청하기 더 좋아요 ] 우끼뚜끼 부부입니다. 터키 한 달 살기 시작합니다. 세계 여행을 ...",
-              "videoId": "NTcyQZGZjms",
-              "thumbnail": "https://i.ytimg.com/vi/NTcyQZGZjms/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=NTcyQZGZjms"
+              "title": "아름다운 터키 안탈리아(Antalya)의 해안을 둘러보고 다시 돌아가는 길입니다. [2013/09/07]",
+              "channel": "HandolTV",
+              "description": "제 목 : 아름다운 터키 안탈리아(Antalya)의 해안을 둘러보고 다시 돌아가는 길입니다. ▣ 촬영일자 : 2013-09-07(토) 오전 9:23 ▣ 런 타 ...",
+              "videoId": "w0K9O6FJRkg",
+              "thumbnail": "https://i.ytimg.com/vi/w0K9O6FJRkg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=w0K9O6FJRkg"
+            },
+            {
+              "title": "터키 안탈리아(Antalya)의 아름다운 바다로 유람선이 출발을 합니다. [2013/09/07]",
+              "channel": "HandolTV",
+              "description": "제 목 : 터키 안탈리아(Antalya)의 아름다운 바다로 유람선이 출발을 합니다. ▣ 촬영일자 : 2013-09-07(토) 오전 8:28 ▣ 런 타 임 : 29초 ...",
+              "videoId": "dK88WPMhuSA",
+              "thumbnail": "https://i.ytimg.com/vi/dK88WPMhuSA/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=dK88WPMhuSA"
             }
           ],
           "relatedStocks": [
+            {
+              "symbol": "035720.KS",
+              "name": "카카오",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "직접 관련: 플랫폼 기업 글로벌 진출",
+              "price": 30350
+            },
             {
               "symbol": "035420.KS",
               "name": "NAVER",
               "changePct": 0,
               "price": 156600,
               "currency": "KRW",
-              "why": "간접 영향: 플랫폼 기업이 글로벌 IT 트렌드에 민감"
+              "why": "간접 영향: AI 서비스 확대"
             },
             {
-              "symbol": "035720.KS",
-              "name": "카카오",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 디지털 플랫폼이 해외 시장 변화에 영향",
-              "price": 30350
-            },
-            {
-              "symbol": "036570.KS",
-              "name": "엔씨소프트",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 게임 산업도 국제 흐름에 연동",
-              "price": 178500
+              "symbol": "GOOGL",
+              "name": "알파벳",
+              "changePct": 2.72,
+              "price": 290,
+              "currency": "USD",
+              "why": "간접 영향: 글로벌 AI 경쟁"
             }
           ]
         },
@@ -5988,46 +6642,46 @@
               "url": "https://www.youtube.com/watch?v=Cs66y_iH58g"
             },
             {
-              "title": "[현대오토에버 주가전망] **고발하겠습니다** 결국 이번에도 똑같이 가고 있네요. 주주분들 이번에는 다른 이야기 전부 내려놓겠습니다 앞으로 딱 '이것'에 집중하세요",
-              "channel": "ADVEN",
-              "description": "각종 문의 또는 자료요청, 응원 링크 ✓https://vvd.bz/bql4 ☝️\" 010-7464-4619\" 문자로 \"신청\" 전송 ...",
-              "videoId": "ulqIM4cgUzE",
-              "thumbnail": "https://i.ytimg.com/vi/ulqIM4cgUzE/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=ulqIM4cgUzE"
-            },
-            {
               "title": "[현대오토에버] 3.4조 매출 속 ITO·SI 기반과 ADAS·HMG AI 팩토리 자본 집행 검증",
               "channel": "공시해부학: 숫자 뒤에 숨겨진 진실",
               "description": "[핵심 요약] - 현대오토에버 2026년 3분기 보고서 기준 누적 매출 약 3조 4000억 원(ITO 41.9%, SI 40.2%, 차량용 SW 17.9%) 및 누적 ...",
               "videoId": "o1rtykoKLHk",
               "thumbnail": "https://i.ytimg.com/vi/o1rtykoKLHk/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=o1rtykoKLHk"
+            },
+            {
+              "title": "현대차가 작정하고 밀어준다?…현대오토에버 ‘47만원’ 파격 전망 ‘뭐길래’",
+              "channel": "서울경제TV",
+              "description": "현대오토에버 #현대차 #현대차그룹 #목표주가 #47만원 #자율주행 #SDV #모빌리티 #AI소프트웨어 #자동차주.",
+              "videoId": "47V0F0vx5EU",
+              "thumbnail": "https://i.ytimg.com/vi/47V0F0vx5EU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=47V0F0vx5EU"
             }
           ],
           "relatedStocks": [
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0,
-              "price": 314000,
-              "currency": "KRW",
-              "why": "간접 영향: 자동차 IT 확대가 현대차에 긍정적"
-            },
             {
               "symbol": "012330.KS",
               "name": "현대모비스",
               "changePct": 0,
               "price": 447000,
               "currency": "KRW",
-              "why": "간접 영향: 모빌리티 부품 수요 증가와 연계"
+              "why": "직접 관련: 현대오토에버 평가 등급"
             },
             {
-              "symbol": "035720.KS",
-              "name": "카카오",
+              "symbol": "018880.KS",
+              "name": "한온시스템",
               "changePct": 0,
               "currency": "KRW",
-              "why": "간접 영향: 플랫폼 기반 차량 서비스와 연관",
-              "price": 30350
+              "why": "간접 영향: 자동차 부품 공급망",
+              "price": 3755
+            },
+            {
+              "symbol": "QCOM",
+              "name": "퀄컴",
+              "changePct": -2.19,
+              "price": 165,
+              "currency": "USD",
+              "why": "간접 영향: 자동차용 반도체 수요"
             }
           ]
         },
@@ -6063,20 +6717,28 @@
           ],
           "relatedStocks": [
             {
+              "symbol": "006360.KS",
+              "name": "GS건설",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 건설 수주 증가",
+              "price": 31100
+            },
+            {
+              "symbol": "CAT",
+              "name": "캐터필러",
+              "changePct": 1.81,
+              "currency": "USD",
+              "why": "간접 영향: 건설장비 수요 확대",
+              "price": 581
+            },
+            {
               "symbol": "000720.KS",
               "name": "현대건설",
               "changePct": 0,
               "currency": "KRW",
-              "why": "간접 영향: 재건축 사업이 건설사 매출에 기여",
+              "why": "간접 영향: 현대건설 건설·인프라 수요가 논현동 재건축 프로젝트와 연계된",
               "price": 84200
-            },
-            {
-              "symbol": "028260.KS",
-              "name": "삼성물산",
-              "changePct": 0,
-              "price": 316000,
-              "currency": "KRW",
-              "why": "간접 영향: 재건축 조합 설립이 삼성물산 수주에 영향"
             }
           ]
         },
@@ -6086,6 +6748,14 @@
           "pubDate": "Tue, 22 Dec 2026 06:31:00 +0900",
           "relatedVideos": [
             {
+              "title": "중국 8대 명주 중, 가성비 최고의 술은?",
+              "channel": "술익는집",
+              "description": "중국 8대 명주 중 구할 수 있는 제품은 전부 구해서 마셔봤습니다. 술 값에만 100만원을 넘게 썼는데요..ㅋㅋㅋ 가성비 가장 좋았던 ...",
+              "videoId": "1eW4dPh-Sqo",
+              "thumbnail": "https://i.ytimg.com/vi/1eW4dPh-Sqo/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=1eW4dPh-Sqo"
+            },
+            {
               "title": "‘중국집 고량주 3대장’ 연태고양주, 공부가주, 이과두주는 어떤 술일까? 어울리는 중국음식은?  | 주락이월드 / 14F",
               "channel": "14F 일사에프",
               "description": "인류 최초의 술은 중국에서 제조됐다?? 빼갈, 고량주, 백주 중에 정확한 표현은? 백주 제조할 때 쓰는 고태 발효의 정체는? 연태고양 ...",
@@ -6094,46 +6764,30 @@
               "url": "https://www.youtube.com/watch?v=8XknY0ki_Y0"
             },
             {
-              "title": "20년 걸려 복원한 가장 한국적인 고량주",
-              "channel": "술담화",
-              "description": "구독과 좋아요는 채널 운영에 큰 힘이 됩니다❤️ #전통주 #고량주 #술담화 #한국고량주.",
-              "videoId": "zsLS_dJkkTo",
-              "thumbnail": "https://i.ytimg.com/vi/zsLS_dJkkTo/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=zsLS_dJkkTo"
-            },
-            {
-              "title": "고량주 종류를 싹 정리해드립니다 / 고량주 추천, 칵테일 레시피까지",
-              "channel": "술익는집",
-              "description": "고량주는 도대체 어떤 술일까요? 빼갈, 빠이주랑 고량주는 다른 술일까요? 이번 영상에서는 맛있는 고량주인 사려와 함께 고량주 ...",
-              "videoId": "jg8OiiaeNNk",
-              "thumbnail": "https://i.ytimg.com/vi/jg8OiiaeNNk/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=jg8OiiaeNNk"
+              "title": "중식 대가가 반한 대만의 진짜 맛. 70도 생고량주부터 국보급 동파육까지, 이연복의 진먼·타이베이 미식 여행 | 세계테마기행 | #세테깅",
+              "channel": "EBS 세계테마기행",
+              "description": "골라듄몰 연말 선물, 3만 원 이상 구매 시 5000원 할인쿠폰 https://buly.kr/DwHPkOf [연말 5000원 할인쿠폰] ✓ 골라듄몰 회원 전용 ...",
+              "videoId": "2L2Lo8gTUV0",
+              "thumbnail": "https://i.ytimg.com/vi/2L2Lo8gTUV0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=2L2Lo8gTUV0"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "139480.KS",
-              "name": "이마트",
+              "symbol": "005830.KS",
+              "name": "DB손해보험",
               "changePct": 0,
               "currency": "KRW",
-              "why": "간접 영향: 고급 주류 수입 증가가 유통 매출에 반영",
-              "price": 69100
+              "why": "직접 관련: 고급 주류 수입 증가",
+              "price": 167800
             },
             {
-              "symbol": "007070.KS",
-              "name": "GS리테일",
+              "symbol": "005490.KS",
+              "name": "POSCO홀딩스",
               "changePct": 0,
+              "price": 273500,
               "currency": "KRW",
-              "why": "간접 영향: 편의점·마트에서 고급 주류 판매 확대",
-              "price": 20300
-            },
-            {
-              "symbol": "004170.KS",
-              "name": "신세계",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 백화점 고가 주류 매출 상승",
-              "price": 260000
+              "why": "간접 영향: 철강 포장재 수요"
             }
           ]
         },
@@ -6153,590 +6807,28 @@
           ],
           "relatedStocks": [
             {
-              "symbol": "139480.KS",
-              "name": "이마트",
+              "symbol": "105560.KS",
+              "name": "KB금융",
               "changePct": 0,
+              "price": 140200,
               "currency": "KRW",
-              "why": "간접 영향: 최저임금 논란이 소매 매출에 영향",
-              "price": 69100
+              "why": "직접 관련: 최저임금 논의와 은행 대출"
             },
-            {
-              "symbol": "004170.KS",
-              "name": "신세계",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 백화점 매출 변동에 민감",
-              "price": 260000
-            }
-          ]
-        },
-        {
-          "title": "고·저신용자 카드론 금리 올랐는데 중저신용자는 내렸다",
-          "link": "https://www.yna.co.kr/view/AKR20261221168100002",
-          "pubDate": "Tue, 22 Dec 2026 06:13:00 +0900",
-          "relatedVideos": [],
-          "relatedStocks": [
             {
               "symbol": "055550.KS",
               "name": "신한지주",
               "changePct": 0,
               "price": 83600,
               "currency": "KRW",
-              "why": "간접 영향: 신한지주의 카드 사업에 금리 변화 반영"
+              "why": "간접 영향: 노동시장 금융 서비스"
             },
             {
-              "symbol": "323410.KS",
-              "name": "카카오뱅크",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 인터넷은행이 금리 정책에 민감",
-              "price": 21450
-            }
-          ]
-        },
-        {
-          "title": "올해 제약바이오 기술수출 23조원…건수·규모 작년보다 줄어",
-          "link": "https://www.yna.co.kr/view/AKR20261221119600017",
-          "pubDate": "Tue, 22 Dec 2026 06:01:01 +0900",
-          "relatedVideos": [
-            {
-              "title": "K바이오 기술수출 8조…글로벌 제약사가 탐낸 기술",
-              "channel": "서울경제TV",
-              "description": "K바이오 #기술수출 #바이오주 #플랫폼기술 #ADC #이중항체 #CDMO #특허만료 #제약바이오 #투자전략.",
-              "videoId": "SglnSNT-ap0",
-              "thumbnail": "https://i.ytimg.com/vi/SglnSNT-ap0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=SglnSNT-ap0"
-            },
-            {
-              "title": "기술수출 성과 빛난 2025 제약·바이오 [말하는 기자들_산업_1229]",
-              "channel": "뉴스토마토",
-              "description": "한미약품의 경영권 분쟁은 2020년 창업주 별세 이후 오천사배거권의 상속세 부과로 시작됐습니다. 작년 1월, 모녀가 외부 세력을 ...",
-              "videoId": "Ei--2yGcKzc",
-              "thumbnail": "https://i.ytimg.com/vi/Ei--2yGcKzc/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=Ei--2yGcKzc"
-            },
-            {
-              "title": "대규모 기술 수출 계약 터진 제약·바이오 숨겨진 '히든종목' 외국인이 쓸어 담고 있습니다",
-              "channel": "서울경제TV",
-              "description": "안정남 전문가와 함께 하는 공간 포털사이트 '안정남 999' 검색 #제약바이오 #히든주 #SC제형 #기술수출 #바이오주식 #무상증자 ...",
-              "videoId": "0lYqnkei6Aw",
-              "thumbnail": "https://i.ytimg.com/vi/0lYqnkei6Aw/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=0lYqnkei6Aw"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "068270.KS",
-              "name": "셀트리온",
-              "changePct": 0,
-              "price": 207500,
-              "currency": "KRW",
-              "why": "바이오 수출 확대가 셀트리온 매출에 직접 기여"
-            },
-            {
-              "symbol": "207940.KS",
-              "name": "삼성바이오로직스",
-              "changePct": 0,
-              "price": 1365000,
-              "currency": "KRW",
-              "why": "바이오 CDMO 사업이 수출 증가와 직결"
-            },
-            {
-              "symbol": "128940.KS",
-              "name": "한미약품",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "바이오 신약 수출이 한미약품에 직접 영향",
-              "price": 450000
-            }
-          ]
-        },
-        {
-          "title": "[게시판] 코트라·의약품수출입협회, 해외시장 분석보고서 발간",
-          "link": "https://www.yna.co.kr/view/AKR20261221142800003",
-          "pubDate": "Tue, 22 Dec 2026 06:00:06 +0900",
-          "relatedVideos": [
-            {
-              "title": "[KPTA 한국의약품수출입협회] KPTA - KOTRA MOU sketch film",
-              "channel": "KPTA 한국의약품수출입협회",
-              "description": "Hello, This is Korea Pharmaceutical Traders Association♪ Today, we'll show a sketch film of KPTA - KOTRA MOU ceremony ...",
-              "videoId": "YC4gg2Z8tg0",
-              "thumbnail": "https://i.ytimg.com/vi/YC4gg2Z8tg0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=YC4gg2Z8tg0"
-            },
-            {
-              "title": "수출 1조 달러 이후, KOTRA 해외지역본부장이 직접 전달하는 2027 북미 시장 진출 전략 | 비결(비즈니스직결!) 해외시장정보",
-              "channel": "KOTRA TV",
-              "description": "수출 1조 달러를 넘어, 다변화로 여는 새로운 시장과 기회! 변화하는 글로벌 통상 환경 속, 2027년 세계시장을 먼저 읽는 시간! KOTRA ...",
-              "videoId": "_rd2CdTIVaQ",
-              "thumbnail": "https://i.ytimg.com/vi/_rd2CdTIVaQ/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=_rd2CdTIVaQ"
-            },
-            {
-              "title": "코트라 취리히 무역관장이 말해주는 프리미엄 테스트 마켓, 스위스 시장 | 비결(비즈니스 직결)! 해외시장정보 | [🌏코트라 무역관장과 세계시장일주] | 4편",
-              "channel": "KOTRA TV",
-              "description": "스위스 시장, 규모가 아니라 '가치'로 승부하세요! 이수영 관장과 함께 알아본 스위스 시장 진출 가이드! ✓ 프리미엄 제품의 테스트 ...",
-              "videoId": "sNwpM4RLNKA",
-              "thumbnail": "https://i.ytimg.com/vi/sNwpM4RLNKA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=sNwpM4RLNKA"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "207940.KS",
-              "name": "삼성바이오로직스",
-              "changePct": 0,
-              "price": 1365000,
-              "currency": "KRW",
-              "why": "바이오 수출 보고서가 삼성바이오로직스에 직접 연관"
-            },
-            {
-              "symbol": "128940.KS",
-              "name": "한미약품",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "제약 수출 확대가 한미약품에 직접 영향",
-              "price": 450000
-            },
-            {
-              "symbol": "051910.KS",
-              "name": "LG화학",
-              "changePct": 0,
-              "price": 265500,
-              "currency": "KRW",
-              "why": "화학·배터리 분야 수출이 LG화학에 간접 영향"
-            }
-          ]
-        },
-        {
-          "title": "11월 서울 아파트 거래 27% 급감…강남 상승세 둔화·동북권 강세",
-          "link": "https://www.yna.co.kr/view/AKR20261221165100004",
-          "pubDate": "Tue, 22 Dec 2026 06:00:02 +0900",
-          "relatedVideos": [
-            {
-              "title": "[이슈] 무서운 서울 아파트 전셋값… 4년 만에 '2배'/내년엔 더 오른다고?…갈 곳 없어진 서민들/2026년 12월 5일(토)/KBS",
-              "channel": "KBS News",
-              "description": "최근 서울 아파트값이 주춤하지만, 전세시장은 오름세가 여전히 가파릅니다. 이런 가운데 전셋값이 비교적 낮았던 2023년 계약들이 한 ...",
-              "videoId": "icJ6HsS3Nvo",
-              "thumbnail": "https://i.ytimg.com/vi/icJ6HsS3Nvo/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=icJ6HsS3Nvo"
-            },
-            {
-              "title": "[이슈] 타오르던 서울 아파트 돌연 '이상기류'/'세금 융단폭격' 공포…3주째 가격 '뚝'/2026년 12월 18일(금)/KBS",
-              "channel": "KBS News",
-              "description": "서울 아파트 가격이 3주 연속 하락했습니다. 전셋값 상승폭도 지난해 9월 이후 가장 작았는데, 시장의 관심은 내년에도 서울과 수도권 ...",
-              "videoId": "PuxHmnK3KEc",
-              "thumbnail": "https://i.ytimg.com/vi/PuxHmnK3KEc/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=PuxHmnK3KEc"
-            },
-            {
-              "title": "대치 은마, 고점보다 6억 넘게 빠져도 2위… 1위는? | 서울 아파트 실거래 하락 TOP7",
-              "channel": "아파트데이터연구소",
-              "description": "잠실 엘스 전용 59.96㎡, 같은 20층이 6월에는 30억 원, 11월에는 27억 원에 거래됐습니다. 고점보다 3억 원 낮은 이 거래가 7위입니다 ...",
-              "videoId": "1ePCSS_5CaE",
-              "thumbnail": "https://i.ytimg.com/vi/1ePCSS_5CaE/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=1ePCSS_5CaE"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "000720.KS",
-              "name": "현대건설",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "아파트 거래 감소가 현대건설 수주에 직접 영향",
-              "price": 84200
-            },
-            {
-              "symbol": "028260.KS",
-              "name": "삼성물산",
-              "changePct": 0,
-              "price": 316000,
-              "currency": "KRW",
-              "why": "건설·상사 사업에 부동산 경기 변동이 직접 연결"
-            }
-          ]
-        },
-        {
-          "title": "생산자물가 4개월 만에 하락…한은 \"물가 상승 압력 여전\"",
-          "link": "https://www.yna.co.kr/view/AKR20261221149700002",
-          "pubDate": "Tue, 22 Dec 2026 06:00:01 +0900",
-          "relatedVideos": [
-            {
-              "title": "생산자물가 4개월 만에 하락… 그런데 왜 내 장바구니·가스비는 그대로일까 #shorts",
-              "channel": "밥수저 경제학",
-              "description": "오늘 아침(2026년 12월 22일) 한국은행이 발표한 '2026년 11월 생산자물가지수(잠정)'에 따르면, 지난달 생산자물가는 전달 대비 ...",
-              "videoId": "US2H6Z9Dtk4",
-              "thumbnail": "https://i.ytimg.com/vi/US2H6Z9Dtk4/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=US2H6Z9Dtk4"
-            },
-            {
-              "title": "8월 생산자물가 4개월 만에 다시 하락 전환",
-              "channel": "머니원샷",
-              "description": "국제유가 하락 영향…휘발유가격 7%대 내림세 소폭 오르는듯했던 생산자물가가 4개월 만에 다시 하락세로 돌아섰습니다. 국제유가 ...",
-              "videoId": "qEyP3jnS0uc",
-              "thumbnail": "https://i.ytimg.com/vi/qEyP3jnS0uc/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=qEyP3jnS0uc"
-            },
-            {
-              "title": "3월 생산자물가지수 하락세",
-              "channel": "산업방송 채널i",
-              "description": "한국은행에 따르면 3월 생산자물가지수가 전월보다 0.4% 떨어지면서 6개월 연속 내림세가 지속됐고, 지난해 같은 기간보다 2.4% ...",
-              "videoId": "21q6TdepqU0",
-              "thumbnail": "https://i.ytimg.com/vi/21q6TdepqU0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=21q6TdepqU0"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "015760.KS",
-              "name": "한국전력",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "생산자물가 하락이 전력 수요에 간접 영향",
-              "price": 27150
-            },
-            {
-              "symbol": "010950.KS",
-              "name": "S-Oil",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "정유 원가 하락이 S-Oil에 직접 긍정적",
-              "price": 94500
-            },
-            {
-              "symbol": "005490.KS",
-              "name": "POSCO홀딩스",
-              "changePct": 0,
-              "price": 273500,
-              "currency": "KRW",
-              "why": "철강 원자재 가격 변동이 POSCO에 직접 영향"
-            }
-          ]
-        },
-        {
-          "title": "국제유가, 중동 공습·공급과잉 전망 속 등락…소폭 상승 마감",
-          "link": "https://www.yna.co.kr/view/AKR20261222008400072",
-          "pubDate": "Tue, 22 Dec 2026 05:51:15 +0900",
-          "relatedVideos": [
-            {
-              "title": "유가 4% 급락 산유국 갈등에 기름값 더 내릴까",
-              "channel": "서울경제TV",
-              "description": "국제유가 #유가급락 #OPEC플러스 #산유국갈등 #기름값전망 #WTI #브렌트유 #원유공급과잉 #중동정세 #정유주.",
-              "videoId": "NeRVtvqn5w8",
-              "thumbnail": "https://i.ytimg.com/vi/NeRVtvqn5w8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=NeRVtvqn5w8"
-            },
-            {
-              "title": "국제유가 하루 만에 5% 폭락! 미국·이란 충격 완화와 글로벌 원유 공급 과잉이 덮친 오일쇼크",
-              "channel": "서울경제TV",
-              "description": "ESS수주전 #삼성SDI #SK온 #모건스탠리반도체목표가 #미국AI데이터센터 #효성중공업 #국제유가급락 #한화오션필리조선소 #주식 ...",
-              "videoId": "h_c7irP2V9M",
-              "thumbnail": "https://i.ytimg.com/vi/h_c7irP2V9M/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=h_c7irP2V9M"
-            },
-            {
-              "title": "국제유가 6% 급락 후 안정세, 이유는?",
-              "channel": "뉴스드롭",
-              "description": "뉴스드롭이 1분 핵심 뉴스, 오늘은 공급 과잉 우려에 급락한 국제유가 소식을 전해요. 유가 흐름과 추가 하락 가능성까지 함께 살펴보고 ...",
-              "videoId": "bYUtSCbsoeg",
-              "thumbnail": "https://i.ytimg.com/vi/bYUtSCbsoeg/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=bYUtSCbsoeg"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "096770.KS",
-              "name": "SK이노베이션",
-              "changePct": 0,
-              "price": 93400,
-              "currency": "KRW",
-              "why": "국제유가 변동이 SK이노베이션 정유수익에 직접 영향"
-            },
-            {
-              "symbol": "010950.KS",
-              "name": "S-Oil",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "유가 상승이 S-Oil 매출에 직접 연결",
-              "price": 94500
-            },
-            {
-              "symbol": "015760.KS",
-              "name": "한국전력",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "전력 기업이 유가 변동에 간접 민감",
-              "price": 27150
-            }
-          ]
-        },
-        {
-          "title": "비트맥스 \"앱튼 주식 317억원어치 취득…지분율 75%\"",
-          "link": "https://www.yna.co.kr/view/AKR20261221161300008",
-          "pubDate": "Mon, 21 Dec 2026 20:31:41 +0900",
-          "relatedVideos": [
-            {
-              "title": "[12월22일 #장시작전] 빅테크 반등에 뉴욕증시 4거래일 연속 상승! 나스닥100 편입에도 앤트로픽이 급락한 이유와 연말 증시 전망 / 美 하원, 반도체 수출통제법 가결",
-              "channel": "815머니톡",
-              "description": "광고&협업&출연 문의 ad@815.co.kr ------------------------------------------------------------------- [815머니톡 공식카페] 매일 투자 자료가 ...",
-              "videoId": "5VYLk9a7NVo",
-              "thumbnail": "https://i.ytimg.com/vi/5VYLk9a7NVo/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=5VYLk9a7NVo"
-            },
-            {
-              "title": "앱튼 주가전망 시가총액 200억원 미만 25거래일 지속 관리종목 지정 가능성의 향방",
-              "channel": "FACTS SHORT",
-              "description": "앱튼 #앱튼주가전망 앱튼 주가전망 시가총액 200억원 미만 25거래일 지속 관리종목 지정 가능성의 향방.",
-              "videoId": "eAjeNyxWJLg",
-              "thumbnail": "https://i.ytimg.com/vi/eAjeNyxWJLg/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=eAjeNyxWJLg"
-            },
-            {
-              "title": "[앱튼 주가 전망] 시총 200억 미달 관리종목 지정, 15일 거래정지까지 겹친 앱튼 향방은?",
-              "channel": "수급포착소",
-              "description": "앱튼 주가 전망 및 최신 수급 분석 브리핑입니다. 앱튼의 기관·외인 수급 동향과 핵심 차트 타점을 빠르고 명확하게 정리해 드립니다.",
-              "videoId": "tfzEVK_4vHI",
-              "thumbnail": "https://i.ytimg.com/vi/tfzEVK_4vHI/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=tfzEVK_4vHI"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "035720.KS",
-              "name": "카카오",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 비트맥스와 플랫폼 연계 가능성",
-              "price": 30350
-            },
-            {
-              "symbol": "NVDA",
-              "name": "엔비디아",
-              "changePct": 0.16,
-              "price": 141,
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
               "currency": "USD",
-              "why": "간접 영향: AI·블록체인 투자와 연관"
-            },
-            {
-              "symbol": "AMD",
-              "name": "AMD",
-              "changePct": -1.54,
-              "price": 505,
-              "currency": "USD",
-              "why": "간접 영향: 반도체 기술이 디지털 자산에 영향"
-            }
-          ]
-        },
-        {
-          "title": "비트맥스, 460억원 제3자배정 유상증자",
-          "link": "https://www.yna.co.kr/view/AKR20261221160700008",
-          "pubDate": "Mon, 21 Dec 2026 20:31:27 +0900",
-          "relatedVideos": [
-            {
-              "title": "[재무분석: 비트맥스] 2026년 3분기: 본업 손실과 지급 재원 점검, 솔루션 공급·사업 이행의 실제 성과.",
-              "channel": "재무 리스크 스캔 리포트",
-              "description": "영업손실 87억원에서 당기 영업손실 26억원으로 축소됐습니다. 2026년 3분기 누적(9개월) 매출은 전년 동기 207억원에서 당기 147 ...",
-              "videoId": "g9PGNDD0bRY",
-              "thumbnail": "https://i.ytimg.com/vi/g9PGNDD0bRY/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=g9PGNDD0bRY"
-            },
-            {
-              "title": "[재무분석: 비트맥스] 2026년 1Q: 영업적자 -11억원 축소, 완전자본잠식 전환",
-              "channel": "재무 리스크 스캔 리포트",
-              "description": "비트맥스는 가상자산 자산화 전략과 AR·VR·XR 기반 플랫폼/솔루션, IT 서비스(SI) 사업을 영위하는 회사로서 현재 심각한 유동성 위기 ...",
-              "videoId": "hxak7-HxBy4",
-              "thumbnail": "https://i.ytimg.com/vi/hxak7-HxBy4/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=hxak7-HxBy4"
-            },
-            {
-              "title": "3자배정 유상증자 호재일까 악재일까 고민 해결",
-              "channel": "주소남_ 주식 소개해주는 남자",
-              "description": "주식을 하다보면 제3자배정 유상증자에 대한 내용을 종종 접하게 됩니다. 3자배정 유상증자는 주가에 호재로 작용할까요? 아니면 ...",
-              "videoId": "vWXi1602V5I",
-              "thumbnail": "https://i.ytimg.com/vi/vWXi1602V5I/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=vWXi1602V5I"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "323410.KS",
-              "name": "카카오뱅크",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 비트맥스 유상증자가 인터넷은행에 자금 흐름",
-              "price": 21450
-            },
-            {
-              "symbol": "NVDA",
-              "name": "엔비디아",
-              "changePct": 0.16,
-              "price": 141,
-              "currency": "USD",
-              "why": "간접 영향: 블록체인·AI 투자와 연계"
-            }
-          ]
-        },
-        {
-          "title": "앱튼, 117억원 유상증자…비트맥스㈜에 제3자배정",
-          "link": "https://www.yna.co.kr/view/AKR20261221160000008",
-          "pubDate": "Mon, 21 Dec 2026 20:30:49 +0900",
-          "relatedVideos": [
-            {
-              "title": "[앱튼 주가] 긴급속보 개미털고 연속상한가 350억 유상증자 대응필수",
-              "channel": "주식 하루",
-              "description": "앱튼 #앱튼주가 #앱튼주가전망 [앱튼 주가] 긴급속보 개미털고 연속상한가 350억 유상증자 대응필수.",
-              "videoId": "mDPpt4oH3Hg",
-              "thumbnail": "https://i.ytimg.com/vi/mDPpt4oH3Hg/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=mDPpt4oH3Hg"
-            },
-            {
-              "title": "[앱튼 주가전망] \"최대주주 일냈다\" 유상증자 긴급 철회! 상장폐지 핵심과 주요 내용 공개 앱튼 긴급 분석 영상! 필수시청!",
-              "channel": "주식사피엔스TV",
-              "description": "앱튼 종목분석 모든정보는 무료로 제공해 드리고 있습니다. 무료정보받기 \"010-8271-7745\" 당일단타(시초가매매)와 매집주도 무료로 ...",
-              "videoId": "GCAQe6oi-t8",
-              "thumbnail": "https://i.ytimg.com/vi/GCAQe6oi-t8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=GCAQe6oi-t8"
-            },
-            {
-              "title": "[앱튼 주가 전망] 임시주총 감자 가결에 주가 급등, 유상증자 납입일 변경은 무슨 신호일까?",
-              "channel": "주식경제연구소TV",
-              "description": "[앱튼] 주가 전망 및 최신 수급 분석 브리핑입니다. [앱튼]의 기관·외인 수급 동향과 핵심 차트 타점을 빠르고 명확하게 정리해 드립니다.",
-              "videoId": "tQ7JKFsANos",
-              "thumbnail": "https://i.ytimg.com/vi/tQ7JKFsANos/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=tQ7JKFsANos"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "035720.KS",
-              "name": "카카오",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "간접 영향: 앱튼과 플랫폼 기업 협업 가능성",
-              "price": 30350
-            },
-            {
-              "symbol": "NVDA",
-              "name": "엔비디아",
-              "changePct": 0.16,
-              "price": 141,
-              "currency": "USD",
-              "why": "간접 영향: AI·클라우드 인프라와 연관"
-            },
-            {
-              "symbol": "AMD",
-              "name": "AMD",
-              "changePct": -1.54,
-              "price": 505,
-              "currency": "USD",
-              "why": "간접 영향: 반도체 투자 확대와 연결"
-            }
-          ]
-        },
-        {
-          "title": "아리바이오, 중국 푸싱제약과 47억달러 글로벌 판권 계약",
-          "link": "https://www.yna.co.kr/view/AKR20261221156000017",
-          "pubDate": "Mon, 21 Dec 2026 18:30:21 +0900",
-          "relatedVideos": [
-            {
-              "title": "[단독] 아리바이오, 中푸싱과 ‘먹는 치매약’ 7조 본계약 성사",
-              "channel": "서울경제TV",
-              "description": "[앵커] 아리바이오가 중국 푸싱제약과 최대 7조원 규모의 먹는 알츠하이머병 치료제 판권 본계약을 체결했습니다. 임상 3상 결과를 ...",
-              "videoId": "jwl1MOAl6q4",
-              "thumbnail": "https://i.ytimg.com/vi/jwl1MOAl6q4/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=jwl1MOAl6q4"
-            },
-            {
-              "title": "[아리바이오랩 주가전망] 속보! 푸싱제약 치매치료제 글로벌 판권 본계약 체결! 최대 7조원 계약 이후 핵심 일정과 최고점 매도 타이밍!",
-              "channel": "주식일간지",
-              "description": "https://vvd.bz/bp4d ✓ 안될 시 010 - 6575 - 9358 \" 문자로 \" 천프로 \" 전송 ────────────────── 안녕하세요, ...",
-              "videoId": "H789eYIRhTU",
-              "thumbnail": "https://i.ytimg.com/vi/H789eYIRhTU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=H789eYIRhTU"
-            },
-            {
-              "title": "[YTN 사이언스 투데이]아리바이오 알츠하이머 치료제 7조 원 기술 수출",
-              "channel": "ARIBIO",
-              "description": "아리바이오는 중국 푸싱제약과 알츠하이머 치매 치료제 'AR1001'의 전 세계 독점 판권과 상업화를 위해 모두 47억 달러를 지급받는 ...",
-              "videoId": "ypu4AsOWYYo",
-              "thumbnail": "https://i.ytimg.com/vi/ypu4AsOWYYo/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=ypu4AsOWYYo"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "068270.KS",
-              "name": "셀트리온",
-              "changePct": 0,
-              "price": 207500,
-              "currency": "KRW",
-              "why": "아리바이오와 셀트리온은 바이오 수출에 직접 연관"
-            },
-            {
-              "symbol": "207940.KS",
-              "name": "삼성바이오로직스",
-              "changePct": 0,
-              "price": 1365000,
-              "currency": "KRW",
-              "why": "바이오 CDMO가 글로벌 판권 계약에 직접 기여"
-            },
-            {
-              "symbol": "326030.KS",
-              "name": "SK바이오팜",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "바이오 신약이 해외 시장 확대에 직접 영향",
-              "price": 85600
-            }
-          ]
-        },
-        {
-          "title": "창원상의 정영식 회장 취임…\"제조업 부활로 지역경제 재도약\"",
-          "link": "https://www.yna.co.kr/view/AKR20261221066300052",
-          "pubDate": "Mon, 21 Dec 2026 18:00:01 +0900",
-          "relatedVideos": [
-            {
-              "title": "[LIVE] 범한그룹 정영식 회장, 창원상의 취임…K방산·중소기업 상생 통해 경남 경제계 이끈다ㅣ2026년 12월 21일 MBC경남",
-              "channel": "엠뉴 | MBC경남 NEWS",
-              "description": "K방산 중견기업 범한그룹을 이끄는 정영식 회장이 제6대 창원상공회의소 회장으로 취임합니다. 지난 12월 15일 만장일치로 선출된 정 ...",
-              "videoId": "n8T0j-kau4k",
-              "thumbnail": "https://i.ytimg.com/vi/n8T0j-kau4k/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=n8T0j-kau4k"
-            },
-            {
-              "title": "정영식 창원상공회의소 회장 '창원 제조업 대전환 구심점 되겠다'(2026.12.21/뉴스데스크/MBC경남)",
-              "channel": "엠뉴 | MBC경남 NEWS",
-              "description": "[ MBC경남 NEWS 구독하기 ] 구독하기 : https://www.youtube.com/c/MBC경남News?sub_confirmation=1 [ MBC경남 NEWS 제보 ...",
-              "videoId": "UohVZJ_M8_8",
-              "thumbnail": "https://i.ytimg.com/vi/UohVZJ_M8_8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=UohVZJ_M8_8"
-            },
-            {
-              "title": "창원상의 신임 회장에 정영식 범한그룹 회장 / KNN",
-              "channel": "KNN NEWS",
-              "description": "knn뉴스 #창원상의 #정영식 #범한그룹 창원상공회의소 신임 회장에 정영식 범한그룹 회장이 선출됐습니다. 제보 카톡 : 'KNN' 친구 ...",
-              "videoId": "5HRUU3i0XUo",
-              "thumbnail": "https://i.ytimg.com/vi/5HRUU3i0XUo/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=5HRUU3i0XUo"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "005490.KS",
-              "name": "POSCO홀딩스",
-              "changePct": 0,
-              "price": 273500,
-              "currency": "KRW",
-              "why": "제조업 부활이 POSCO 철강 수요에 직접 연결"
-            },
-            {
-              "symbol": "009540.KS",
-              "name": "HD한국조선해양",
-              "changePct": 0,
-              "currency": "KRW",
-              "why": "조선업 확대가 HD한국조선해양에 직접 연관",
-              "price": 261500
+              "why": "간접 영향: 해외 인건비 정책 영향"
             }
           ]
         }
@@ -6745,6 +6837,672 @@
     "world": {
       "title": "오늘의 세계주요뉴스",
       "items": [
+        {
+          "title": "아리스토텔레스가 가르친 '세계 최초대학'서 대형 모자이크 발견",
+          "link": "https://www.yna.co.kr/view/AKR20261222028900009",
+          "pubDate": "Tue, 22 Dec 2026 08:49:48 +0900",
+          "relatedVideos": [
+            {
+              "title": "아리스토텔레스의 물리학, 고대 그리스의 과학은 왜 다 틀렸던 것일까?! 우리가 몰랐던 과학사 이야기!",
+              "channel": "안될과학 Unrealscience",
+              "description": "우리가 알고 있는 과학의 역사는 정말 사실 그대로일까요? 이번 영상에서는 고대 그리스에서 과학적 사고가 어떻게 시작됐는지부터 ...",
+              "videoId": "_WNy7BQ0gIw",
+              "thumbnail": "https://i.ytimg.com/vi/_WNy7BQ0gIw/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=_WNy7BQ0gIw"
+            },
+            {
+              "title": "알렉산더 대왕의 스승이자 모든 학문의 아버지, 아리스토텔레스의 인생여정 #아리스토텔레스  #플라톤 #쇼펜하우어 #니체 #명언 #인생조언 #철학 #좋은글 #좋은말 #손자병법",
+              "channel": "삶과 쉼터",
+              "description": "아리스토텔레스 #철학 #이데아 #소크라테스 #플라톤 삶과 쉼터에 오신 것을 환영합니다 아리스토텔레스 - \"아테네가 철학에게 두 ...",
+              "videoId": "o_vJTYRhzxQ",
+              "thumbnail": "https://i.ytimg.com/vi/o_vJTYRhzxQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=o_vJTYRhzxQ"
+            },
+            {
+              "title": "최근 아리스토텔레스가 틀렸다는 것이 증명되고 있는 이유 (우리가 불행해진 이유..) | 철학을 보다 EP.8",
+              "channel": "보다 BODA",
+              "description": "오늘은 김환님과 과학철학자 장대익 교수님, 동양 철학자 전호근 교수님, 서양 철학자 김석 교수님을 모시고 '삶과 행복'에 대해 이야기 ...",
+              "videoId": "BJXfSdL4-Ac",
+              "thumbnail": "https://i.ytimg.com/vi/BJXfSdL4-Ac/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=BJXfSdL4-Ac"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "직접 관련: 삼성전자는 대학 연구와 협업 가능성이 높음"
+            },
+            {
+              "symbol": "NVDA",
+              "name": "엔비디아",
+              "changePct": 0.16,
+              "price": 141,
+              "currency": "USD",
+              "why": "간접 영향: AI·반도체 수요 증가가 관련 기업에 긍정적"
+            },
+            {
+              "symbol": "AMD",
+              "name": "AMD",
+              "changePct": -1.54,
+              "price": 505,
+              "currency": "USD",
+              "why": "간접 영향: AI 칩 수요 확대가 반도체 기업에 혜택"
+            }
+          ]
+        },
+        {
+          "title": "美국방부, 트럼프 \"미군 철수\" 압박 속 한미 연합훈련 '홍보'",
+          "link": "https://www.yna.co.kr/view/AKR20261222031700009",
+          "pubDate": "Tue, 22 Dec 2026 08:48:13 +0900",
+          "relatedVideos": [
+            {
+              "title": "한국 압박하려다 전 세계 '결정타'?…\"주한미군 철수\" 트럼프 경고가 부를 '거대한 후폭풍' [에디터픽] / YTN",
+              "channel": "YTN",
+              "description": "주한미군 철수 가능성을 다시 꺼내 든 트럼프 대통령의 압박에 한미동맹과 국제 안보 질서가 시험대에 올랐습니다. 무역적자부터 대중 ...",
+              "videoId": "08GeXq33wMc",
+              "thumbnail": "https://i.ytimg.com/vi/08GeXq33wMc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=08GeXq33wMc"
+            },
+            {
+              "title": "＂한미연합훈련을 대폭 축소하라＂ 갑자기 마음 바뀐 트럼프의 황당 지시 | 이제 만나러 갑니다 767 회",
+              "channel": "play 채널A",
+              "description": "북한을 겨냥한 훈련이 마음에 들지 않았다? 한국 정부와도 사전 조율 없이 진행된 축소 지시 #이제만나러갑니다 #김정은 #트럼프 ...",
+              "videoId": "RO-PSunV1Wg",
+              "thumbnail": "https://i.ytimg.com/vi/RO-PSunV1Wg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=RO-PSunV1Wg"
+            },
+            {
+              "title": "\"주한미군 철수 시 전 세계, 뜻밖의 신호탄\"…끝내 미국 향할 '초대형 후폭풍' [이슈픽] / YTN",
+              "channel": "YTN",
+              "description": "주한미군 철수 가능성을 다시 꺼내 든 트럼프 대통령의 압박에 한미동맹과 국제 안보 질서가 시험대에 올랐습니다. 무역적자부터 대중 ...",
+              "videoId": "hy02qqU1HPE",
+              "thumbnail": "https://i.ytimg.com/vi/hy02qqU1HPE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=hy02qqU1HPE"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": 1.84,
+              "currency": "USD",
+              "why": "직접 관련: 미국 방산 기업으로 한미 연합훈련에 직접 연관",
+              "price": 205
+            },
+            {
+              "symbol": "LMT",
+              "name": "록히드마틴",
+              "changePct": 1.44,
+              "currency": "USD",
+              "why": "간접 영향: 방산 분야 전반에 미치는 영향",
+              "price": 610
+            },
+            {
+              "symbol": "012450.KS",
+              "name": "한화에어로스페이스",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 한화에어로스페이스는 방산 기업으로 연관",
+              "price": 699000
+            }
+          ]
+        },
+        {
+          "title": "美 성탄절 앞두고 교통대란…폭설·폭우에 토네이도까지",
+          "link": "https://www.yna.co.kr/view/AKR20261222031000009",
+          "pubDate": "Tue, 22 Dec 2026 08:45:45 +0900",
+          "relatedVideos": [
+            {
+              "title": "성탄절 여행객 역대 최다! 미국 전역 폭우 예보… 항공대란 비상",
+              "channel": "KBN NEWS",
+              "description": "미국뉴스 #성탄절여행 #항공대란 #미국여행 #항공편결항 #연말연시여행 #뉴욕뉴스 #뉴저지뉴스 #KBN뉴스.",
+              "videoId": "qEnBs-BGd4g",
+              "thumbnail": "https://i.ytimg.com/vi/qEnBs-BGd4g/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=qEnBs-BGd4g"
+            },
+            {
+              "title": "미동부 최대 한인방송 / 트럼프 레임덕… 공화당, 민주당과 손잡고 반기 /  이민자 유입보다 유출 많아… 72년 만에 처음 / 뉴욕시 대중교통 요금·통행료 인상 예고",
+              "channel": "KBN NEWS",
+              "description": "[뉴욕&뉴저지 대표 한인 방송] KBN 뉴스 2026. 12. 18 (금) ▷01:22 1. 트럼프 레임덕… 공화, 민주와 손잡고 반기 -연방의회, 트럼프 ...",
+              "videoId": "9EsaWYEPtLU",
+              "thumbnail": "https://i.ytimg.com/vi/9EsaWYEPtLU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=9EsaWYEPtLU"
+            },
+            {
+              "title": "美 성탄절 행사에 SUV 차량 돌진…40여 명 사상 | 뉴스A",
+              "channel": "채널A News",
+              "description": "美 성탄절 행사에 SUV 차량 돌진…40여 명 사상 미국의 성탄절 퍼레이드 인파 속에 차량이 돌진해 수 십 명의 사상자가 발생했습니다.",
+              "videoId": "PFgWFPsoRb0",
+              "thumbnail": "https://i.ytimg.com/vi/PFgWFPsoRb0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=PFgWFPsoRb0"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
+              "currency": "USD",
+              "why": "직접 관련: 미국 금리·환율 변동이 금융주에 직접 영향"
+            },
+            {
+              "symbol": "BAC",
+              "name": "뱅크오브아메리카",
+              "changePct": 0.73,
+              "currency": "USD",
+              "why": "간접 영향: 미국 은행 주가가 날씨·재해 뉴스에 연동",
+              "price": 47
+            },
+            {
+              "symbol": "TSLA",
+              "name": "테슬라",
+              "changePct": -0.46,
+              "price": 392,
+              "currency": "USD",
+              "why": "전기차 수요 증가로 항공기 운송 수요 영향"
+            }
+          ]
+        },
+        {
+          "title": "[건강포커스] \"영유아 뇌 반응서 중증 자폐 위험 조기 식별 단서 찾았다\"",
+          "link": "https://www.yna.co.kr/view/AKR20261221172400009",
+          "pubDate": "Tue, 22 Dec 2026 08:42:29 +0900",
+          "relatedVideos": [
+            {
+              "title": "자폐 스펙트럼 장애 언제 가장 빨리 알 수 있을까? #shorts",
+              "channel": "헬스조선명의",
+              "description": "자폐 스펙트럼 장애 언제 가장 빨리 알 수 있을까? 더욱 재밌고 유익한 건강 정보를 원하신다면? 아래 링크를 클릭하세요!",
+              "videoId": "F2ZUhrHrkpQ",
+              "thumbnail": "https://i.ytimg.com/vi/F2ZUhrHrkpQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=F2ZUhrHrkpQ"
+            },
+            {
+              "title": "자폐 증상 첫 발현ㅠㅠ #4인용식탁",
+              "channel": "빼밀리",
+              "description": "4인용 식탁 월요일 저녁 8시 10분 #오윤아 #아들 #자폐진단 #엄마 #아들 #발달장애 #자폐.",
+              "videoId": "GB7TXJHDN74",
+              "thumbnail": "https://i.ytimg.com/vi/GB7TXJHDN74/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=GB7TXJHDN74"
+            },
+            {
+              "title": "소변 검사로 자폐증을 조기에 예측할 수 있을까? #뇌과학",
+              "channel": "김영훈아카데미",
+              "description": "연구진은 기존 행동 평가보다 훨씬 일찍 자폐 스펙트럼 장애(ASD) 고위험군 아동을 식별할 수 있는 비침습적 소변 검사를 도입 ...",
+              "videoId": "G_s7duohDjw",
+              "thumbnail": "https://i.ytimg.com/vi/G_s7duohDjw/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=G_s7duohDjw"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "068270.KS",
+              "name": "셀트리온",
+              "changePct": 0,
+              "price": 207500,
+              "currency": "KRW",
+              "why": "직접 관련: 셀트리온은 바이오 분야에서 신약·진단 기술 보유"
+            },
+            {
+              "symbol": "207940.KS",
+              "name": "삼성바이오로직스",
+              "changePct": 0,
+              "price": 1365000,
+              "currency": "KRW",
+              "why": "간접 영향: 바이오·CDMO 기업으로 연구와 연계"
+            },
+            {
+              "symbol": "326030.KS",
+              "name": "SK바이오팜",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 바이오 신약 개발 기업으로 연관",
+              "price": 85600
+            }
+          ]
+        },
+        {
+          "title": "미 의회, '전쟁 베팅 금지법' 통과…트럼프 서명 남아",
+          "link": "https://www.yna.co.kr/view/AKR20261222030400009",
+          "pubDate": "Tue, 22 Dec 2026 08:41:27 +0900",
+          "relatedVideos": [
+            {
+              "title": "\"트럼프 독주 막아라\" ... 미 의회 이란전쟁에 제동",
+              "channel": "YTV on 연합뉴스TV",
+              "description": "\"트럼프 독주 막아라!\" 당론 깨고 반기 든 공화당... 미 하원 이란 전쟁 종식안 통과의 전말 공화당이 다수당인 미 하원에서 도널드 ...",
+              "videoId": "0WXoCG6xRQs",
+              "thumbnail": "https://i.ytimg.com/vi/0WXoCG6xRQs/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=0WXoCG6xRQs"
+            },
+            {
+              "title": "미 의회, 53년 육상 초음속 금지 해제법 통과…다음은 트럼프 서명 | HRN 속보 브리핑",
+              "channel": "헤르츠 래피드 뉴스",
+              "description": "미국 하원이 14일(현지시간) 상원이 처리한 '초음속항공현대화법(S.1759)'을 구두표결로 가결해 법안이 트럼프 대통령에게 넘어 ...",
+              "videoId": "fDLIu2F55r4",
+              "thumbnail": "https://i.ytimg.com/vi/fDLIu2F55r4/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=fDLIu2F55r4"
+            },
+            {
+              "title": "미 의회도 '이란 공격' 못 막고 좌초...상원서 '전쟁 권한 결의안' 부결｜지금 이 뉴스",
+              "channel": "JTBC News",
+              "description": "이란을 향해 일주일째 공습이 지속되고 있는 가운데, 트럼프 행정부의 전쟁 권한을 제한하려는 결의안이 미국 상원에서 부결됐습니다.",
+              "videoId": "NC1IOvGILno",
+              "thumbnail": "https://i.ytimg.com/vi/NC1IOvGILno/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=NC1IOvGILno"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": 1.84,
+              "currency": "USD",
+              "why": "직접 관련: 전쟁 베팅 금지법은 방산 기업에 직접적인 정책 영향",
+              "price": 205
+            },
+            {
+              "symbol": "LMT",
+              "name": "록히드마틴",
+              "changePct": 1.44,
+              "currency": "USD",
+              "why": "간접 영향: 방산 기업 전반에 정책 리스크",
+              "price": 610
+            },
+            {
+              "symbol": "012450.KS",
+              "name": "한화에어로스페이스",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 한화에어로스페이스도 방산 분야에 포함",
+              "price": 699000
+            }
+          ]
+        },
+        {
+          "title": "\"주일미군 일본 분담금, 5년간 1조엔대 후반 합의 근접\"",
+          "link": "https://www.yna.co.kr/view/AKR20261222028600073",
+          "pubDate": "Tue, 22 Dec 2026 08:40:44 +0900",
+          "relatedVideos": [
+            {
+              "title": "\"日, 주일미군 분담금 증액 요구 응할 듯\"...5년 간 적용 특별협정 협상 중 / YTN",
+              "channel": "YTN",
+              "description": "일본 정부가 주일미군 주둔비 분담금 증액을 요구해 온 미국의 요구에 응할 것으로 보인다고 일본 언론이 보도했습니다. 니혼게이자이 ...",
+              "videoId": "LPjA5Va0yms",
+              "thumbnail": "https://i.ytimg.com/vi/LPjA5Va0yms/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=LPjA5Va0yms"
+            },
+            {
+              "title": "트럼프 주일미군 분담금 3배 요구, 일본은 받아들일까 #shorts",
+              "channel": "JBN뉴스",
+              "description": "미국이 일본에 2027년부터 5년간 주일미군 분담금 3조엔, 약 25조원을 제시했습니다. 현행 연평균 약 2110억엔의 3배 수준으로, 일본 ...",
+              "videoId": "YrAGR9d6AEs",
+              "thumbnail": "https://i.ytimg.com/vi/YrAGR9d6AEs/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=YrAGR9d6AEs"
+            },
+            {
+              "title": "주일미군 분담금 3배 요구 | 스푼패밀리 뉴스 #shorts",
+              "channel": "스푼패밀리 뉴스",
+              "description": "전체 방송 보기 https://youtu.be/2a6-cbw9Sio 일본 언론에 따르면 미국은 2027년도 이후 5년간 주일미군 분담금으로 3조엔(약 25 ...",
+              "videoId": "lOZLa1ITeMU",
+              "thumbnail": "https://i.ytimg.com/vi/lOZLa1ITeMU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=lOZLa1ITeMU"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
+              "currency": "USD",
+              "why": "직접 관련: 미군 일본 분담금은 미국 금융시장에 직접 연관"
+            },
+            {
+              "symbol": "BAC",
+              "name": "뱅크오브아메리카",
+              "changePct": 0.73,
+              "currency": "USD",
+              "why": "간접 영향: 미국 은행 주가와 연계",
+              "price": 47
+            },
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": 1.84,
+              "currency": "USD",
+              "why": "미군 장비 수요 증가로 방산 수요 영향",
+              "price": 205
+            }
+          ]
+        },
+        {
+          "title": "\"내년에도 AI 분야서 1조 달러 자금조달…금리 밀어 올린다\"",
+          "link": "https://www.yna.co.kr/view/AKR20261222028100009",
+          "pubDate": "Tue, 22 Dec 2026 08:40:22 +0900",
+          "relatedVideos": [],
+          "relatedStocks": [
+            {
+              "symbol": "NVDA",
+              "name": "엔비디아",
+              "changePct": 0.16,
+              "price": 141,
+              "currency": "USD",
+              "why": "직접 관련: AI 분야 1조 달러 자금조달은 NVDA와 직접 연관"
+            },
+            {
+              "symbol": "AMD",
+              "name": "AMD",
+              "changePct": -1.54,
+              "price": 505,
+              "currency": "USD",
+              "why": "간접 영향: AI 반도체 수요 확대가 AMD에 긍정적"
+            },
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "간접 영향: 삼성전자의 AI 반도체 투자와 연관"
+            }
+          ]
+        },
+        {
+          "title": "이란 \"미국이 영공 침범해…미군 쿠웨이트 기지 공격\"(종합)",
+          "link": "https://www.yna.co.kr/view/AKR20261222020951009",
+          "pubDate": "Tue, 22 Dec 2026 08:38:47 +0900",
+          "relatedVideos": [
+            {
+              "title": "이란 \"미국이 영공 침범…미군 쿠웨이트 기지 공격\" 🚨 #Shorts",
+              "channel": "고판석의 취미생활",
+              "description": "[속보] 이란 \"미국이 영공 침범…미군 쿠웨이트 기지 공격\" 22일 오전 쿠웨이트 전역에 공습경보 사이렌이 울렸습니다. 쿠웨이트군은 ...",
+              "videoId": "JA2AgFl5Jbg",
+              "thumbnail": "https://i.ytimg.com/vi/JA2AgFl5Jbg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=JA2AgFl5Jbg"
+            },
+            {
+              "title": "이란 \"격추된 美드론, 이란 영공 침범...유엔에 회부할 것\" / YTN",
+              "channel": "YTN",
+              "description": "이란은 현지시간 20일 격추된 미국의 정찰 드론이 미국의 주장과 달리 이란 영공을 침범했다는 사실을 입증하기 위해 이 사안을 유엔 ...",
+              "videoId": "7Sdrt3rKnaE",
+              "thumbnail": "https://i.ytimg.com/vi/7Sdrt3rKnaE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=7Sdrt3rKnaE"
+            },
+            {
+              "title": "이란, 美드론 격추 “영공 침범…유엔 회부할 것” / KBS뉴스(News)",
+              "channel": "KBS News",
+              "description": "이란이 호르무즈 해협 근처 상공의 미군 정찰용 무인기를 격추했는데, 이 무인기가 이란 영공을 침범했다고 주장하고 나섰습니다.",
+              "videoId": "pf-1DzNkZQU",
+              "thumbnail": "https://i.ytimg.com/vi/pf-1DzNkZQU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=pf-1DzNkZQU"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
+              "currency": "USD",
+              "why": "직접 관련: 미국-이란 긴장은 금융시장에 직접적인 파급"
+            },
+            {
+              "symbol": "BAC",
+              "name": "뱅크오브아메리카",
+              "changePct": 0.73,
+              "currency": "USD",
+              "why": "간접 영향: 미국 은행 주가와 연계",
+              "price": 47
+            },
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": 1.84,
+              "currency": "USD",
+              "why": "미군 장비 수요 증가로 방산 수요 영향",
+              "price": 205
+            }
+          ]
+        },
+        {
+          "title": "중소 NGO 원조사업 진출 돕는다…'코이카 인큐베이팅' 단체 공모",
+          "link": "https://www.yna.co.kr/view/AKR20261222021100371",
+          "pubDate": "Tue, 22 Dec 2026 08:16:05 +0900",
+          "relatedVideos": [],
+          "relatedStocks": [
+            {
+              "symbol": "005940.KS",
+              "name": "NH투자증권",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 증권사의 해외 NGO 투자 지원",
+              "price": 24250
+            },
+            {
+              "symbol": "039490.KS",
+              "name": "키움증권",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 키움증권이 NGO 펀드 운용 가능",
+              "price": 249500
+            },
+            {
+              "symbol": "MSFT",
+              "name": "마이크로소프트",
+              "changePct": 1.46,
+              "price": 459,
+              "currency": "USD",
+              "why": "디지털 인프라 확장으로 NGO 지원 영향"
+            }
+          ]
+        },
+        {
+          "title": "트럼프, 수입 무연탄에 100% 관세…한국엔 '15% 상한' 유지(종합)",
+          "link": "https://www.yna.co.kr/view/AKR20261222014451071",
+          "pubDate": "Tue, 22 Dec 2026 08:12:41 +0900",
+          "relatedVideos": [
+            {
+              "title": "트럼프 무연탄 100% 관세…한국 15% 상한 #shorts",
+              "channel": "단박에- CBC뉴스",
+              "description": "트럼프 미국 대통령, 21일(현지시간) 무연탄 수입에 100% 관세 부과 포고문 발표 근거는 무역확장법 232조…전기로 제강 핵심 원료 ...",
+              "videoId": "JCi9_bvGPkk",
+              "thumbnail": "https://i.ytimg.com/vi/JCi9_bvGPkk/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=JCi9_bvGPkk"
+            },
+            {
+              "title": "[이브닝 스페셜] 트럼프, 미국으로 수입되는 반도체에 최대 100%의 관세 부과하겠다고 밝혀 | Today's News(25.08.07) | Evening Special",
+              "channel": "EBS 라디오 공식 채널",
+              "description": "President Trump has vowed to impose tariffs of up to 100% on semiconductor imports, raising concerns among major exporters ...",
+              "videoId": "2_GvzloKwmo",
+              "thumbnail": "https://i.ytimg.com/vi/2_GvzloKwmo/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=2_GvzloKwmo"
+            },
+            {
+              "title": "관세가 무효? 트럼프 관세 위헌 판결 시나리오 #교양이를부탁해",
+              "channel": "교양이를 부탁해",
+              "description": "[비즈니스 문의] 교양이를 부탁해, 출연•협찬•콘텐츠 문의: davidhan@sbs.co.kr 들을수록 똑똑해지는 지식뉴스, 교양이를 부탁해 ...",
+              "videoId": "SpYPFtCqGxQ",
+              "thumbnail": "https://i.ytimg.com/vi/SpYPFtCqGxQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=SpYPFtCqGxQ"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
+              "currency": "USD",
+              "why": "간접 영향: 미국 관세 정책이 글로벌 금융시장에 파급"
+            },
+            {
+              "symbol": "BAC",
+              "name": "뱅크오브아메리카",
+              "changePct": 0.73,
+              "currency": "USD",
+              "why": "간접 영향: 미국 은행 주가와 연계",
+              "price": 47
+            },
+            {
+              "symbol": "XOM",
+              "name": "엑슨모빌",
+              "changePct": 1.03,
+              "currency": "USD",
+              "why": "탄소 배출 규제 강화로 에너지 수요 영향",
+              "price": 156
+            }
+          ]
+        },
+        {
+          "title": "[속보] 이란 \"미국이 영공 침범…미군 쿠웨이트 기지 공격\"",
+          "link": "https://www.yna.co.kr/view/AKR20261222024800009",
+          "pubDate": "Tue, 22 Dec 2026 08:11:52 +0900",
+          "relatedVideos": [],
+          "relatedStocks": [
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": 0.56,
+              "price": 306,
+              "currency": "USD",
+              "why": "직접 관련: 이란-미국 군사 충돌은 미국 금융시장에 직접 영향"
+            },
+            {
+              "symbol": "BAC",
+              "name": "뱅크오브아메리카",
+              "changePct": 0.73,
+              "currency": "USD",
+              "why": "간접 영향: 미국 은행 주가와 연계",
+              "price": 47
+            },
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": 1.84,
+              "currency": "USD",
+              "why": "미군 장비 수요 증가로 방산 수요 영향",
+              "price": 205
+            }
+          ]
+        },
+        {
+          "title": "지구종말 대비하나…발전기·방공호 갖춘 샘 올트먼 요새형 별장",
+          "link": "https://www.yna.co.kr/view/AKR20261222021700075",
+          "pubDate": "Tue, 22 Dec 2026 08:09:56 +0900",
+          "relatedVideos": [
+            {
+              "title": "[ENG SUB]Preppers, people preparing for the end of the world_지구종말을 준비하는 사람들(KBS_396회_2025.03.29.방송)",
+              "channel": "KBS 세계는지금",
+              "description": "'프레퍼'(prepper)란 핵전쟁이나, 기후 재앙 등 최악의 지구 종말 시나리오를 대비하는 사람들을 말합니다. 생존식품을 저장하고 ...",
+              "videoId": "uoY0x2HnkcU",
+              "thumbnail": "https://i.ytimg.com/vi/uoY0x2HnkcU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=uoY0x2HnkcU"
+            },
+            {
+              "title": "[#프리한19] (90분) 현실이 되어가는 지구 종말 시나리오💥 분노한 지구가 인류에게 보내는 경고장📌 | #나중에또볼동영상",
+              "channel": "디글 :Diggle",
+              "description": "길게 보는 tvN 핵꿀잼 영상! 저장해두고 나중에 보고 또 보자! #나중에또볼동영상 #나또동 #프리한19 #장성규 #장도연 00:00 지구 ...",
+              "videoId": "G1_AsQHDhAg",
+              "thumbnail": "https://i.ytimg.com/vi/G1_AsQHDhAg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=G1_AsQHDhAg"
+            },
+            {
+              "title": "지구종말까지 78분! 보자마자 극강의 몰입력을 600%를 선사하는 디스토피아 SF 영화",
+              "channel": "무비셀라 CINEMA CLUB",
+              "description": "영화리뷰 #넷플릭스 #영화추천 해당 영상은 스토리텔링 영상입니다.",
+              "videoId": "aFv0yJimiNc",
+              "thumbnail": "https://i.ytimg.com/vi/aFv0yJimiNc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=aFv0yJimiNc"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": 1.84,
+              "currency": "USD",
+              "why": "직접 관련: 방공호와 방위산업은 RTX와 직접 연관",
+              "price": 205
+            },
+            {
+              "symbol": "LMT",
+              "name": "록히드마틴",
+              "changePct": 1.44,
+              "currency": "USD",
+              "why": "간접 영향: 방산 기업 전반에 연관",
+              "price": 610
+            },
+            {
+              "symbol": "012450.KS",
+              "name": "한화에어로스페이스",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 한화에어로스페이스도 방산 분야에 포함",
+              "price": 699000
+            }
+          ]
+        },
+        {
+          "title": "아마존, 원전 전력 20년 통째 계약…SMR도 검토",
+          "link": "https://www.yna.co.kr/view/AKR20261222024400009",
+          "pubDate": "Tue, 22 Dec 2026 08:08:55 +0900",
+          "relatedVideos": [
+            {
+              "title": "아마존, 원전 전력 20년치 선점…AI 전쟁 ‘전력’으로 번졌다",
+              "channel": "서울경제TV",
+              "description": "본 방송은 10월 02일 촬영하였습니다. 시청에 참고하시길 바랍니다. #아마존 #원전 #원전주 #AI데이터센터 #AI전력 #전력인프라 ...",
+              "videoId": "IGSlnTB31tw",
+              "thumbnail": "https://i.ytimg.com/vi/IGSlnTB31tw/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=IGSlnTB31tw"
+            },
+            {
+              "title": "아마존은 왜 원전 전기를 바로 못 가져갔나?",
+              "channel": "전력한정",
+              "description": "펜실베이니아 Susquehanna 원전 옆 Amazon 데이터센터 캠퍼스를 둘러싼 전력 공급 구조를 정리합니다. 핵심은 이것입니다.",
+              "videoId": "ltxO_bWoTk0",
+              "thumbnail": "https://i.ytimg.com/vi/ltxO_bWoTk0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=ltxO_bWoTk0"
+            },
+            {
+              "title": "UAE 원전 운영 계약…\"60년간 54조 원 매출\"/ SBS",
+              "channel": "SBS 뉴스",
+              "description": "우리나라가 해외에 처음으로 수출한 원전이 아랍에미리트에 건설되고 있는데 한국전력이 이 원전의 운영권까지 따내 앞으로 50조 원 ...",
+              "videoId": "MsQSwPCDRyc",
+              "thumbnail": "https://i.ytimg.com/vi/MsQSwPCDRyc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=MsQSwPCDRyc"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "AMZN",
+              "name": "아마존",
+              "changePct": 1.98,
+              "price": 270,
+              "currency": "USD",
+              "why": "직접 관련: 아마존이 원전 전력 계약을 체결했음"
+            },
+            {
+              "symbol": "TSLA",
+              "name": "테슬라",
+              "changePct": -0.46,
+              "price": 392,
+              "currency": "USD",
+              "why": "간접 영향: 전력 수요 증가가 전기차 배터리 기업에 긍정"
+            },
+            {
+              "symbol": "373220.KS",
+              "name": "LG에너지솔루션",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: LG에너지솔루션은 전력·배터리 수요와 연관",
+              "price": 352000
+            }
+          ]
+        },
         {
           "title": "쿠웨이트 \"드론·미사일공격에 방공망 가동\"…전역에 공습경보",
           "link": "https://www.yna.co.kr/view/AKR20261222020900009",
@@ -6781,7 +7539,7 @@
               "name": "RTX",
               "changePct": 1.84,
               "currency": "USD",
-              "why": "방산·미사일 관련 직접 영향",
+              "why": "직접 관련: 방공망 가동은 방산 기업에 직접 영향",
               "price": 205
             },
             {
@@ -6789,16 +7547,16 @@
               "name": "록히드마틴",
               "changePct": 1.44,
               "currency": "USD",
-              "why": "간접 영향: 방산·항공우주 수요 증가 가능성",
+              "why": "간접 영향: 방산 기업 전반에 연관",
               "price": 610
             },
             {
-              "symbol": "BA",
-              "name": "보잉",
-              "changePct": 3.1,
-              "currency": "USD",
-              "why": "간접 영향: 항공우주 방산 수요 확대",
-              "price": 161
+              "symbol": "012450.KS",
+              "name": "한화에어로스페이스",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 한화에어로스페이스도 방산 분야에 포함",
+              "price": 699000
             }
           ]
         },
@@ -6816,20 +7574,20 @@
               "url": "https://www.youtube.com/watch?v=4oUGUpcw7so"
             },
             {
+              "title": "미 언론 트럼프 노골적 미군 압박 비판 북미 브로맨스 약화",
+              "channel": "국정추적",
+              "description": "AP통신과 뉴욕타임스 등 미 언론은 한국이 방위비를 분담해 왔다고 반박하며 트럼프의 노골적 압박과 약화된 대북 협상력을 동시에 ...",
+              "videoId": "C5CBiq1iwQc",
+              "thumbnail": "https://i.ytimg.com/vi/C5CBiq1iwQc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=C5CBiq1iwQc"
+            },
+            {
               "title": "“다들 한국에서 오셨나요?” 트럼프가 되묻자 한국 기자가 꺼낸 질문 | 이슈픽",
               "channel": "이슈픽",
               "description": "마러라고에서 여러 기자가 동시에 손을 들고 목소리를 높였습니다. 트럼프가 기자들에게 되물었던 순간부터 잠수함 연료 공급에 관한 ...",
               "videoId": "evzbAqxGCwY",
               "thumbnail": "https://i.ytimg.com/vi/evzbAqxGCwY/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=evzbAqxGCwY"
-            },
-            {
-              "title": "\"공짜 안보\" 트럼프 압박에 대통령 한마디, 속 시원하다",
-              "channel": "정치썰토리",
-              "description": "트럼프 대통령이 \"공짜로 안보를 누린다\", \"우리는 멍청하지 않다\"며 한국을 압박했습니다. 그런데 주한미군 숫자부터 틀렸습니다.",
-              "videoId": "hxUirxB8Ys0",
-              "thumbnail": "https://i.ytimg.com/vi/hxUirxB8Ys0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=hxUirxB8Ys0"
             }
           ],
           "relatedStocks": [
@@ -6839,7 +7597,7 @@
               "changePct": 0.16,
               "price": 141,
               "currency": "USD",
-              "why": "직접 관련: 엔비디아 사태"
+              "why": "직접 관련: 엔비디아 사태가 트럼프와 직접 연관된 이슈"
             },
             {
               "symbol": "AMD",
@@ -6847,15 +7605,15 @@
               "changePct": -1.54,
               "price": 505,
               "currency": "USD",
-              "why": "간접 영향: 반도체 AI 수요 증가"
+              "why": "간접 영향: 반도체 기업 전반에 파급"
             },
             {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": 1.46,
-              "price": 459,
-              "currency": "USD",
-              "why": "간접 영향: AI 기술 수요 확대"
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "간접 영향: 삼성전자의 반도체 사업과 연관"
             }
           ]
         },
@@ -6863,32 +7621,7 @@
           "title": "유엔, 65년만에 임시 수장 체제…폴라드, 두달만 총장직(종합)",
           "link": "https://www.yna.co.kr/view/AKR20261222011451072",
           "pubDate": "Tue, 22 Dec 2026 07:16:56 +0900",
-          "relatedVideos": [
-            {
-              "title": "유엔 사무총장 선출 실패…65년 만에 임시 대행 체제 / 연합뉴스TV (YonhapnewsTV)",
-              "channel": "연합뉴스TV",
-              "description": "유엔 안전보장이사회가 상임이사국 간 이견으로 차기 사무총장 선출에 실패하며 임시 대행 체제 운영을 결정했습니다. AP통신에 ...",
-              "videoId": "6eci_grcl1Y",
-              "thumbnail": "https://i.ytimg.com/vi/6eci_grcl1Y/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=6eci_grcl1Y"
-            },
-            {
-              "title": "유엔, 차기 총장 못 뽑았다…65년 만에 대행 체제 / JTBC 뉴스룸",
-              "channel": "JTBC News",
-              "description": "차기 사무총장을 뽑지 못한 유엔이 65년 만에 대행 체제를 결정했습니다. 유엔 안보리는 지난 7월부터 지금까지 열 한 차례 투표로 ...",
-              "videoId": "0gSSfYFn4k0",
-              "thumbnail": "https://i.ytimg.com/vi/0gSSfYFn4k0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=0gSSfYFn4k0"
-            },
-            {
-              "title": "[속보] 유엔, 65년 만에 사무총장 '대행 체제'…11번 투표 실패, 구테흐스 31일 떠나는데 후임 없다",
-              "channel": "이슈뉴스247",
-              "description": "유엔 안전보장이사회가 상임이사국 간 이견으로 11차례 투표에도 차기 사무총장을 뽑지 못했습니다. 안토니우 구테흐스 사무총장의 ...",
-              "videoId": "elRBJA8em-0",
-              "thumbnail": "https://i.ytimg.com/vi/elRBJA8em-0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=elRBJA8em-0"
-            }
-          ],
+          "relatedVideos": [],
           "relatedStocks": [
             {
               "symbol": "JPM",
@@ -6896,23 +7629,23 @@
               "changePct": 0.56,
               "price": 306,
               "currency": "USD",
-              "why": "직접 관련: 유엔 금융 지원"
-            },
-            {
-              "symbol": "GS",
-              "name": "골드만삭스",
-              "changePct": -0.27,
-              "currency": "USD",
-              "why": "간접 영향: 금융기관 수혜 가능성",
-              "price": 821
+              "why": "간접 영향: 미국 금융시장과 연계"
             },
             {
               "symbol": "BAC",
               "name": "뱅크오브아메리카",
               "changePct": 0.73,
               "currency": "USD",
-              "why": "간접 영향: 금융시장 안정 기대",
+              "why": "간접 영향: 미국 은행 주가와 연관",
               "price": 47
+            },
+            {
+              "symbol": "MSFT",
+              "name": "마이크로소프트",
+              "changePct": 1.46,
+              "price": 459,
+              "currency": "USD",
+              "why": "국제 협력 강화로 디지털 인프라 수요 영향"
             }
           ]
         },
@@ -6922,20 +7655,20 @@
           "pubDate": "Tue, 22 Dec 2026 07:13:28 +0900",
           "relatedVideos": [
             {
+              "title": "미 의회, AI 칩 수출 규제 법안 통과",
+              "channel": "이슈텐",
+              "description": "미국 의회가 첨단 AI 칩 수출 규제 법안을 통과시켰다. 상원에 이어 하원도 현지시간 21일 찬성 331표, 반대 0표로 가결했다. 법안에는 ...",
+              "videoId": "1pITlcAhTxE",
+              "thumbnail": "https://i.ytimg.com/vi/1pITlcAhTxE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=1pITlcAhTxE"
+            },
+            {
               "title": "美하원, 대중 AI칩 수출통제 331대 0 가결 #shorts",
               "channel": "단박에- CBC뉴스",
               "description": "미국 하원, 21일(현지시간) 대중 첨단 AI 반도체 수출통제 강화 법안을 찬성 331표·반대 0표로 가결…트럼프 대통령 서명만 남아 'AI ...",
               "videoId": "ETxW26LqJnI",
               "thumbnail": "https://i.ytimg.com/vi/ETxW26LqJnI/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=ETxW26LqJnI"
-            },
-            {
-              "title": "美 상원, AI 칩 수출통제 패키지 만장일치 통과…엔비디아 조사 후속 조치",
-              "channel": "연합뉴스경제TV",
-              "description": "shorts #쇼츠 #미국 #상원 #AI #수출통제 #패키지 #엔비디아 미국 상원이 엔비디아 AI 칩의 중국 유출 사건을 계기로 수출통제 현대 ...",
-              "videoId": "PzBlUpKSpJU",
-              "thumbnail": "https://i.ytimg.com/vi/PzBlUpKSpJU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=PzBlUpKSpJU"
             },
             {
               "title": "美 하원, AI 칩 수출통제 강화법 만장일치 통과…트럼프 서명만 남아",
@@ -6953,7 +7686,7 @@
               "changePct": 0.16,
               "price": 141,
               "currency": "USD",
-              "why": "직접 관련: AI칩 수출통제"
+              "why": "직접 관련: AI칩 수출통제법이 NVDA에 직접 영향"
             },
             {
               "symbol": "AMD",
@@ -6961,15 +7694,15 @@
               "changePct": -1.54,
               "price": 505,
               "currency": "USD",
-              "why": "간접 영향: 반도체 수출 규제 영향"
+              "why": "간접 영향: AI 반도체 기업 전반에 파급"
             },
             {
-              "symbol": "TSM",
-              "name": "TSMC",
-              "changePct": 0.84,
-              "currency": "USD",
-              "why": "간접 영향: 반도체 공급망 불확실성",
-              "price": 358
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "간접 영향: 삼성전자의 AI 반도체 사업과 연관"
             }
           ]
         },
@@ -6987,12 +7720,12 @@
               "url": "https://www.youtube.com/watch?v=OmXbvkX70gk"
             },
             {
-              "title": "[긴급] [속보] 앤트로픽(ANT) 나스닥 100 편입 첫날 9% 급락! 지금 들어가도 될까?4가지 핵심 원인 총정리",
-              "channel": "내안의신TV",
-              "description": "2026년 12월 21일, 앤트로픽(ANT)이 나스닥 100(NASDAQ-100) 편입 첫날 9%대 급락세를 기록했습니다. 단일 악재가 아닌 수급, ...",
-              "videoId": "cG-tPRbfpDM",
-              "thumbnail": "https://i.ytimg.com/vi/cG-tPRbfpDM/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=cG-tPRbfpDM"
+              "title": "[모닝 인사이트] 앤트로픽, 나스닥100 편입 첫날 장중 11% 급락! AI·반도체 투자심리 다시 흔들리나? #앤트로픽 #엔비디아 #반도체",
+              "channel": "토마토티비",
+              "description": "신기수 전문가: 반도체인사이트, 주식월드컵 (월~금) 거인의 시선(목) 신기수 투자클럽 문의 : 02-2128-3355 신기수 투자클럽 ...",
+              "videoId": "BtiziDZV7P4",
+              "thumbnail": "https://i.ytimg.com/vi/BtiziDZV7P4/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=BtiziDZV7P4"
             },
             {
               "title": "[12월22일 #장시작전] 빅테크 반등에 뉴욕증시 4거래일 연속 상승! 나스닥100 편입에도 앤트로픽이 급락한 이유와 연말 증시 전망 / 美 하원, 반도체 수출통제법 가결",
@@ -7005,28 +7738,28 @@
           ],
           "relatedStocks": [
             {
-              "symbol": "NVDA",
-              "name": "엔비디아",
-              "changePct": 0.16,
-              "price": 141,
-              "currency": "USD",
-              "why": "직접 관련: 앤트로픽 AI 기업"
-            },
-            {
               "symbol": "AMD",
               "name": "AMD",
               "changePct": -1.54,
               "price": 505,
               "currency": "USD",
-              "why": "간접 영향: AI 칩 수요 증가"
+              "why": "직접 관련: 앤트로픽 주가 급락은 반도체 기업에 직접 영향"
             },
             {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": 1.46,
-              "price": 459,
+              "symbol": "NVDA",
+              "name": "엔비디아",
+              "changePct": 0.16,
+              "price": 141,
               "currency": "USD",
-              "why": "간접 영향: AI 서비스 수요 확대"
+              "why": "간접 영향: AI 반도체 전반에 파급"
+            },
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "간접 영향: 삼성전자의 AI 반도체와 연관"
             }
           ]
         },
@@ -7034,31 +7767,56 @@
           "title": "뉴욕증시, 기술주 강세에 나흘 연속 상승…'산타 랠리' 기대(종합)",
           "link": "https://www.yna.co.kr/view/AKR20261222009351072",
           "pubDate": "Tue, 22 Dec 2026 07:02:36 +0900",
-          "relatedVideos": [],
+          "relatedVideos": [
+            {
+              "title": "뉴욕증시, 기술주 강세에 나흘 연속 상승 (2026.12.22/뉴스투데이/MBC)",
+              "channel": "MBCNEWS",
+              "description": "뉴욕증시가 4거래일 연속 상승했습니다. 다우지수와 S&P500지수가 각각 0.4%와 0.6% 상승했고, 나스닥지수도 0.5% 오르며 거래를 ...",
+              "videoId": "e1Ovq9K-HSs",
+              "thumbnail": "https://i.ytimg.com/vi/e1Ovq9K-HSs/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=e1Ovq9K-HSs"
+            },
+            {
+              "title": "[3분증시] 뉴욕증시, 기술주 강세에 나흘 연속 상승…반도체주는 하락 / 연합뉴스TV (YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "출연 : 권용욱 연합인포맥스 국제경제부 기자] 세계 증시와 우리 증시를 짚어보는 시간 '3분 증시'입니다. 연합인포맥스 권용욱 기자 ...",
+              "videoId": "0dSI53Wb19U",
+              "thumbnail": "https://i.ytimg.com/vi/0dSI53Wb19U/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=0dSI53Wb19U"
+            },
+            {
+              "title": "대중국 수출 통제 강화에 흔들리는 반도체…증시는 올랐지만 반도체는 '약세'ㅣ261222",
+              "channel": "박찬홍 ㅣ 수익찬스",
+              "description": "... 오늘 방송 내용 ------------------------------------------------------- ㆍ뉴욕증시, 기술주 강세에 나흘 연속 상승…반도체주는 하락 ㆍ美 하원, ...",
+              "videoId": "ffARJX6A8OA",
+              "thumbnail": "https://i.ytimg.com/vi/ffARJX6A8OA/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=ffARJX6A8OA"
+            }
+          ],
           "relatedStocks": [
             {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": 1.26,
-              "price": 342,
+              "symbol": "NVDA",
+              "name": "엔비디아",
+              "changePct": 0.16,
+              "price": 141,
               "currency": "USD",
-              "why": "직접 관련: 기술주 강세"
+              "why": "직접 관련: 뉴욕증시 기술주 강세는 NVDA에 직접 연관"
             },
             {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": 1.46,
-              "price": 459,
+              "symbol": "AMD",
+              "name": "AMD",
+              "changePct": -1.54,
+              "price": 505,
               "currency": "USD",
-              "why": "간접 영향: 빅테크 성장 기대"
+              "why": "간접 영향: 반도체 섹터 전반에 긍정"
             },
             {
-              "symbol": "GOOGL",
-              "name": "알파벳",
-              "changePct": 2.72,
-              "price": 290,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅데이터 수요"
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": 0,
+              "price": 185600,
+              "currency": "KRW",
+              "why": "간접 영향: 삼성전자의 반도체 사업과 연관"
             }
           ]
         },
@@ -7068,14 +7826,6 @@
           "pubDate": "Tue, 22 Dec 2026 07:00:03 +0900",
           "relatedVideos": [
             {
-              "title": "튀르키예 락트립 2026 EP.23 몸살 기운 속 Efe Cemal 7a(5.12a) 레드포인트 성공🔥 게이크바이으르 작별 → 안탈리아 이동😅 벤콩부부 세계여행",
-              "channel": "벤콩부부 세계여행",
-              "description": "안녕하세요! 벤콩부부 세계여행 & 부부암벽단 벤자민, 제이콩입니다~ ‍♂️ 오늘은 게이크바이으르 캠프를 떠나 안탈리아 시내로 ...",
-              "videoId": "xZ7RF0MFukw",
-              "thumbnail": "https://i.ytimg.com/vi/xZ7RF0MFukw/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=xZ7RF0MFukw"
-            },
-            {
               "title": "안탈리아 vs 코니아, 실패 없는 터키 여행 코스 추천 #튀르키예 여행,#오브룩 싱크홀, #터키 여행, #안탈리아, #카파도키아",
               "channel": "쉬엄쉬엄길을따라",
               "description": "터키 안탈리아 여행을 계획 중인가요? 버스 이동 중 만나는 오브룩 싱크홀부터 안탈리아 항구의 낭만까지, 튀르키예 여행 코스를 소개 ...",
@@ -7084,238 +7834,20 @@
               "url": "https://www.youtube.com/watch?v=RvH6Qz53mlY"
             },
             {
-              "title": "[ENG] 안탈리아 입성 ! 렌트카 반납 격정 드라마 찍은 날! 이제 다시 뚜벅이 여행~ - 터키 안탈리아 ㅣ튀르키예 한 달 살기 [ 해외 여행 브이로그 ]",
-              "channel": "우끼뚜끼 ♪ wggi_dggi",
-              "description": "4K로 촬영한 영상이니 고화질로 설정하시면 시청하기 더 좋아요 ] 우끼뚜끼 부부입니다. 터키 한 달 살기 시작합니다. 세계 여행을 ...",
-              "videoId": "NTcyQZGZjms",
-              "thumbnail": "https://i.ytimg.com/vi/NTcyQZGZjms/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=NTcyQZGZjms"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "NKE",
-              "name": "나이키",
-              "changePct": 2.02,
-              "currency": "USD",
-              "why": "직접 관련: 아디스아바바·스포츠 브랜드",
-              "price": 32
+              "title": "아름다운 터키 안탈리아(Antalya)의 해안을 둘러보고 다시 돌아가는 길입니다. [2013/09/07]",
+              "channel": "HandolTV",
+              "description": "제 목 : 아름다운 터키 안탈리아(Antalya)의 해안을 둘러보고 다시 돌아가는 길입니다. ▣ 촬영일자 : 2013-09-07(토) 오전 9:23 ▣ 런 타 ...",
+              "videoId": "w0K9O6FJRkg",
+              "thumbnail": "https://i.ytimg.com/vi/w0K9O6FJRkg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=w0K9O6FJRkg"
             },
             {
-              "symbol": "TSLA",
-              "name": "테슬라",
-              "changePct": -0.46,
-              "price": 392,
-              "currency": "USD",
-              "why": "간접 영향: 전기차·스포츠용품 수요"
-            },
-            {
-              "symbol": "AMZN",
-              "name": "아마존",
-              "changePct": 1.98,
-              "price": 270,
-              "currency": "USD",
-              "why": "간접 영향: 유통·스포츠용품 판매"
-            }
-          ]
-        },
-        {
-          "title": "트럼프, 무연탄 수입에 100% 관세…한국엔 15% 상한 유지",
-          "link": "https://www.yna.co.kr/view/AKR20261222014400071",
-          "pubDate": "Tue, 22 Dec 2026 06:57:33 +0900",
-          "relatedVideos": [
-            {
-              "title": "트럼프 무연탄 100% 관세…한국 15% 상한 #shorts",
-              "channel": "단박에- CBC뉴스",
-              "description": "트럼프 미국 대통령, 21일(현지시간) 무연탄 수입에 100% 관세 부과 포고문 발표 근거는 무역확장법 232조…전기로 제강 핵심 원료 ...",
-              "videoId": "JCi9_bvGPkk",
-              "thumbnail": "https://i.ytimg.com/vi/JCi9_bvGPkk/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=JCi9_bvGPkk"
-            },
-            {
-              "title": "관세가 무효? 트럼프 관세 위헌 판결 시나리오 #교양이를부탁해",
-              "channel": "교양이를 부탁해",
-              "description": "[비즈니스 문의] 교양이를 부탁해, 출연•협찬•콘텐츠 문의: davidhan@sbs.co.kr 들을수록 똑똑해지는 지식뉴스, 교양이를 부탁해 ...",
-              "videoId": "SpYPFtCqGxQ",
-              "thumbnail": "https://i.ytimg.com/vi/SpYPFtCqGxQ/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=SpYPFtCqGxQ"
-            },
-            {
-              "title": "계속되는 트럼프의 관세 전쟁 #뉴픽",
-              "channel": "뉴픽_newpick",
-              "description": "관세 #트럼프 #미국 #관세전쟁 트렌드를 읽고 싶다면? 요즘 세대가 주목한 채널A 뉴스를 다 모았다! Copyright C 채널A. All rights ...",
-              "videoId": "krzfAmz5OLY",
-              "thumbnail": "https://i.ytimg.com/vi/krzfAmz5OLY/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=krzfAmz5OLY"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": 0
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": 0
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0
-            }
-          ]
-        },
-        {
-          "title": "머스크, 美아동에 스페이스X 2주씩 쐈다…트럼프 \"위대한 인물\"",
-          "link": "https://www.yna.co.kr/view/AKR20261222012400071",
-          "pubDate": "Tue, 22 Dec 2026 06:53:26 +0900",
-          "relatedVideos": [],
-          "relatedStocks": [
-            {
-              "symbol": "TSLA",
-              "name": "테슬라",
-              "changePct": -0.46,
-              "price": 392,
-              "currency": "USD",
-              "why": "직접 관련: 스페이스X·전기차"
-            },
-            {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": 1.26,
-              "price": 342,
-              "currency": "USD",
-              "why": "간접 영향: 우주·전기차 기술 수요"
-            },
-            {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": 1.46,
-              "price": 459,
-              "currency": "USD",
-              "why": "간접 영향: AI·우주 기술 수요"
-            }
-          ]
-        },
-        {
-          "title": "美, 연 1천200만원 '밴스표 보육 보조금' 지급…이민자 제외",
-          "link": "https://www.yna.co.kr/view/AKR20261222010500071",
-          "pubDate": "Tue, 22 Dec 2026 06:46:25 +0900",
-          "relatedVideos": [
-            {
-              "title": "어린이집 원장·학부모 짜고 억대 보조금 불법 수령 / YTN",
-              "channel": "YTN",
-              "description": "어린이집 등록 원아 수를 부풀려 국고보조금을 받아 챙긴 어린이집 원장과 이에 협조해 사례금을 받은 학부모 등 27명이 무더기로 ...",
-              "videoId": "JOW0ZMfM0ZY",
-              "thumbnail": "https://i.ytimg.com/vi/JOW0ZMfM0ZY/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=JOW0ZMfM0ZY"
-            },
-            {
-              "title": "지자체 관리 소홀? 목포 어린이집 보조금 부당 수령 (2022.07.26/뉴스데스크/광주MBC)",
-              "channel": "MBCNEWS",
-              "description": "지자체 관리 소홀? 목포 어린이집 보조금 부당 수령 (2022.07.26/뉴스데스크/광주MBC) #어린이집 #보조금 #부당수령 #광주mbc ...",
-              "videoId": "6JqDHQ8Ei3s",
-              "thumbnail": "https://i.ytimg.com/vi/6JqDHQ8Ei3s/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=6JqDHQ8Ei3s"
-            },
-            {
-              "title": "美정부 보조금 1조원 꿀꺽...가발 쓰고 53만 명 유령 등록 / 2026.12.09",
-              "channel": "KBS America",
-              "description": "KBSAmerica #KBS아메리카 #미국뉴스 1.글렌데일서 열차 사고...어린이 포함 2명 숨져 2.뉴욕서 총격 참변·AI 시위대 체포 3.노스 롱 ...",
-              "videoId": "u5ln72TofGA",
-              "thumbnail": "https://i.ytimg.com/vi/u5ln72TofGA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=u5ln72TofGA"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "WMT",
-              "name": "월마트",
-              "changePct": -0.1,
-              "price": 122,
-              "currency": "USD",
-              "why": "직접 관련: 보육 보조금·소비재"
-            },
-            {
-              "symbol": "COST",
-              "name": "코스트코",
-              "changePct": -1,
-              "currency": "USD",
-              "why": "간접 영향: 대형 유통·보육용품",
-              "price": 1031
-            },
-            {
-              "symbol": "NKE",
-              "name": "나이키",
-              "changePct": 2.02,
-              "currency": "USD",
-              "why": "간접 영향: 아동·스포츠용품 수요",
-              "price": 32
-            }
-          ]
-        },
-        {
-          "title": "알파벳 끌고 메타 밀고…빅테크 주도 산타랠리 기대",
-          "link": "https://www.yna.co.kr/view/AKR20261222011000009",
-          "pubDate": "Tue, 22 Dec 2026 06:34:01 +0900",
-          "relatedVideos": [],
-          "relatedStocks": [
-            {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": 1.26,
-              "price": 342,
-              "currency": "USD",
-              "why": "직접 관련: 빅테크 주도 산타랠리"
-            },
-            {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": 1.46,
-              "price": 459,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅테크 성장 기대"
-            },
-            {
-              "symbol": "GOOGL",
-              "name": "알파벳",
-              "changePct": 2.72,
-              "price": 290,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅데이터 수요"
-            }
-          ]
-        },
-        {
-          "title": "유엔, 65년 만에 임시 수장 체제…안보리, 폴라드 만장일치 추천",
-          "link": "https://www.yna.co.kr/view/AKR20261222011400072",
-          "pubDate": "Tue, 22 Dec 2026 06:31:11 +0900",
-          "relatedVideos": [
-            {
-              "title": "유엔 사무총장 선출 실패…65년 만에 임시 대행 체제 / 연합뉴스TV (YonhapnewsTV)",
-              "channel": "연합뉴스TV",
-              "description": "유엔 안전보장이사회가 상임이사국 간 이견으로 차기 사무총장 선출에 실패하며 임시 대행 체제 운영을 결정했습니다. AP통신에 ...",
-              "videoId": "6eci_grcl1Y",
-              "thumbnail": "https://i.ytimg.com/vi/6eci_grcl1Y/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=6eci_grcl1Y"
-            },
-            {
-              "title": "유엔, 차기 총장 못 뽑았다…65년 만에 대행 체제 / JTBC 뉴스룸",
-              "channel": "JTBC News",
-              "description": "차기 사무총장을 뽑지 못한 유엔이 65년 만에 대행 체제를 결정했습니다. 유엔 안보리는 지난 7월부터 지금까지 열 한 차례 투표로 ...",
-              "videoId": "0gSSfYFn4k0",
-              "thumbnail": "https://i.ytimg.com/vi/0gSSfYFn4k0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=0gSSfYFn4k0"
-            },
-            {
-              "title": "[속보] 유엔, 65년 만에 사무총장 '대행 체제'…11번 투표 실패, 구테흐스 31일 떠나는데 후임 없다",
-              "channel": "이슈뉴스247",
-              "description": "유엔 안전보장이사회가 상임이사국 간 이견으로 11차례 투표에도 차기 사무총장을 뽑지 못했습니다. 안토니우 구테흐스 사무총장의 ...",
-              "videoId": "elRBJA8em-0",
-              "thumbnail": "https://i.ytimg.com/vi/elRBJA8em-0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=elRBJA8em-0"
+              "title": "터키 안탈리아(Antalya)의 아름다운 바다로 유람선이 출발을 합니다. [2013/09/07]",
+              "channel": "HandolTV",
+              "description": "제 목 : 터키 안탈리아(Antalya)의 아름다운 바다로 유람선이 출발을 합니다. ▣ 촬영일자 : 2013-09-07(토) 오전 8:28 ▣ 런 타 임 : 29초 ...",
+              "videoId": "dK88WPMhuSA",
+              "thumbnail": "https://i.ytimg.com/vi/dK88WPMhuSA/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=dK88WPMhuSA"
             }
           ],
           "relatedStocks": [
@@ -7325,39 +7857,15 @@
               "changePct": 0.56,
               "price": 306,
               "currency": "USD",
-              "why": "직접 관련: 유엔 금융 지원"
-            },
-            {
-              "symbol": "GS",
-              "name": "골드만삭스",
-              "changePct": -0.27,
-              "currency": "USD",
-              "why": "간접 영향: 금융기관 수혜 가능성",
-              "price": 821
+              "why": "간접 영향: 글로벌 금융시장과 연계"
             },
             {
               "symbol": "BAC",
               "name": "뱅크오브아메리카",
               "changePct": 0.73,
               "currency": "USD",
-              "why": "간접 영향: 금융시장 안정 기대",
+              "why": "간접 영향: 미국 은행 주가와 연관",
               "price": 47
-            }
-          ]
-        },
-        {
-          "title": "뉴욕증시, 기술주 강세에 나흘 연속 상승…S&P 0.7%↑",
-          "link": "https://www.yna.co.kr/view/AKR20261222009300072",
-          "pubDate": "Tue, 22 Dec 2026 06:11:33 +0900",
-          "relatedVideos": [],
-          "relatedStocks": [
-            {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": 1.26,
-              "price": 342,
-              "currency": "USD",
-              "why": "직접 관련: 기술주 강세"
             },
             {
               "symbol": "MSFT",
@@ -7365,390 +7873,7 @@
               "changePct": 1.46,
               "price": 459,
               "currency": "USD",
-              "why": "간접 영향: 빅테크 성장 기대"
-            },
-            {
-              "symbol": "GOOGL",
-              "name": "알파벳",
-              "changePct": 2.72,
-              "price": 290,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅데이터 수요"
-            }
-          ]
-        },
-        {
-          "title": "국제유가, 중동 공습·공급과잉 전망 속 등락…소폭 상승 마감",
-          "link": "https://www.yna.co.kr/view/AKR20261222008400072",
-          "pubDate": "Tue, 22 Dec 2026 05:51:15 +0900",
-          "relatedVideos": [
-            {
-              "title": "유가 4% 급락 산유국 갈등에 기름값 더 내릴까",
-              "channel": "서울경제TV",
-              "description": "국제유가 #유가급락 #OPEC플러스 #산유국갈등 #기름값전망 #WTI #브렌트유 #원유공급과잉 #중동정세 #정유주.",
-              "videoId": "NeRVtvqn5w8",
-              "thumbnail": "https://i.ytimg.com/vi/NeRVtvqn5w8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=NeRVtvqn5w8"
-            },
-            {
-              "title": "국제유가 하루 만에 5% 폭락! 미국·이란 충격 완화와 글로벌 원유 공급 과잉이 덮친 오일쇼크",
-              "channel": "서울경제TV",
-              "description": "ESS수주전 #삼성SDI #SK온 #모건스탠리반도체목표가 #미국AI데이터센터 #효성중공업 #국제유가급락 #한화오션필리조선소 #주식 ...",
-              "videoId": "h_c7irP2V9M",
-              "thumbnail": "https://i.ytimg.com/vi/h_c7irP2V9M/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=h_c7irP2V9M"
-            },
-            {
-              "title": "국제유가 6% 급락 후 안정세, 이유는?",
-              "channel": "뉴스드롭",
-              "description": "뉴스드롭이 1분 핵심 뉴스, 오늘은 공급 과잉 우려에 급락한 국제유가 소식을 전해요. 유가 흐름과 추가 하락 가능성까지 함께 살펴보고 ...",
-              "videoId": "bYUtSCbsoeg",
-              "thumbnail": "https://i.ytimg.com/vi/bYUtSCbsoeg/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=bYUtSCbsoeg"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "XOM",
-              "name": "엑슨모빌",
-              "changePct": 1.03,
-              "currency": "USD",
-              "why": "직접 관련: 국제유가 변동",
-              "price": 156
-            },
-            {
-              "symbol": "CVX",
-              "name": "셰브론",
-              "changePct": 1.85,
-              "currency": "USD",
-              "why": "간접 영향: 정유·유가 변동",
-              "price": 204
-            }
-          ]
-        },
-        {
-          "title": "[샷!] \"이제 루돌프는 풀어줘!\"…산타에게 '전기 썰매' 권한 이유",
-          "link": "https://www.yna.co.kr/view/AKR20261221143600505",
-          "pubDate": "Tue, 22 Dec 2026 05:50:01 +0900",
-          "relatedVideos": [
-            {
-              "title": "루돌프 (5개국어 논스톱 메들리 · 한국어·영어·일본어·중국어·프랑스어) | 꼬꼬도리 작사",
-              "channel": "꼬꼬도리",
-              "description": "「루돌프」를 다섯 나라 말로 이어 부르는 논스톱 크리스마스 캐럴 메들리입니다. 같은 가사와 멜로디를 한국어 → 영어 → 일본어 ...",
-              "videoId": "_RdiQHOzZpA",
-              "thumbnail": "https://i.ytimg.com/vi/_RdiQHOzZpA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=_RdiQHOzZpA"
-            },
-            {
-              "title": "배송 시간을 아끼려던 산타, 루돌프는 결국...",
-              "channel": "고용노동부",
-              "description": "산타클로스도 과적은 금물! 지게차 작업 안전수칙 3가지 1. 정격하중 넘게 싣지 않기 2. 앞이 보이게 낮게 쌓기 3. 지게차 주변 접근 금지 ...",
-              "videoId": "JDtaaCw0itE",
-              "thumbnail": "https://i.ytimg.com/vi/JDtaaCw0itE/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=JDtaaCw0itE"
-            },
-            {
-              "title": "루돌프 사슴코는 매우 반짝이는 코~ 🎶 신나는 어린이 캐롤 듣기만 해도 신나는 크리스마스 캐롤 #kidssongs #kids #shorts #christmas",
-              "channel": "노리탱",
-              "description": "\"깔깔깔~\" 친구들이 놀려도 괜찮아! 루돌프의 반짝이는 빨간 코가 어두운 밤길을 밝혀줄 거야. ✨ 산타 할아버지와 함께 썰매를 끌고 전 ...",
-              "videoId": "R6eJs-HI4hk",
-              "thumbnail": "https://i.ytimg.com/vi/R6eJs-HI4hk/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=R6eJs-HI4hk"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "TSLA",
-              "name": "테슬라",
-              "changePct": -0.46,
-              "price": 392,
-              "currency": "USD",
-              "why": "직접 관련: 전기 썰매·전기차"
-            },
-            {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": 1.26,
-              "price": 342,
-              "currency": "USD",
-              "why": "간접 영향: 전기차·스마트기기 수요"
-            },
-            {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": 1.46,
-              "price": 459,
-              "currency": "USD",
-              "why": "간접 영향: AI·전기차 기술 수요"
-            }
-          ]
-        },
-        {
-          "title": "흔들리는 밴스·빈틈 노리는 루비오…갈수록 경쟁 구도 부각",
-          "link": "https://www.yna.co.kr/view/AKR20261222006900071",
-          "pubDate": "Tue, 22 Dec 2026 05:48:45 +0900",
-          "relatedVideos": [
-            {
-              "title": "조현 외교부 장관, 루비오 미국 국무장관 만나 대미 투자 설명",
-              "channel": "KTV 국민방송",
-              "description": "뉴스 #이슈 #한미외교 #관세압박 #대미투자 #조현 #루비오 #한미관계 #외교뉴스 #통상협상 #정치쇼츠 #뉴스쇼츠 #정부정책 #정부 ...",
-              "videoId": "wtV3UsTMoXE",
-              "thumbnail": "https://i.ytimg.com/vi/wtV3UsTMoXE/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=wtV3UsTMoXE"
-            },
-            {
-              "title": "“전쟁 때문에 우리가 졌다!” 밴스 직격탄에 트럼프 돌변.. 루비오 급부상 #shorts",
-              "channel": "보수의 문법",
-              "description": "본편: https://youtu.be/LuAv76CpguY 제이디 밴스 미국 부통령이 중간선거 참패 원인으로 이란 전쟁을 직격하자 트럼프 대통령이 이란 ...",
-              "videoId": "GPeqUKMHRGc",
-              "thumbnail": "https://i.ytimg.com/vi/GPeqUKMHRGc/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=GPeqUKMHRGc"
-            },
-            {
-              "title": "제목: 트럼프 다음은 밴스? 루비오가 한 말 #shorts",
-              "channel": "Feathers Macro Studio",
-              "description": "제목: 트럼프 다음은 밴스? 루비오가 한 말 #shorts 페더의 매크로 노트 · 미국 중간선거 특집 2부 이번 쇼츠: 수정헌법 22조와 ...",
-              "videoId": "EMm1HEZPuTk",
-              "thumbnail": "https://i.ytimg.com/vi/EMm1HEZPuTk/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=EMm1HEZPuTk"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "NKE",
-              "name": "나이키",
-              "changePct": 2.02,
-              "currency": "USD",
-              "why": "직접 관련: 루비오·스포츠 브랜드",
-              "price": 32
-            },
-            {
-              "symbol": "TSLA",
-              "name": "테슬라",
-              "changePct": -0.46,
-              "price": 392,
-              "currency": "USD",
-              "why": "간접 영향: 전기차·스포츠용품 수요"
-            },
-            {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": 1.26,
-              "price": 342,
-              "currency": "USD",
-              "why": "간접 영향: 스마트기기·스포츠용품"
-            }
-          ]
-        },
-        {
-          "title": "AI코딩도구 도입했더니…글로벌기업 기술직 신규채용 29% 감소",
-          "link": "https://www.yna.co.kr/view/AKR20261222006800072",
-          "pubDate": "Tue, 22 Dec 2026 05:34:56 +0900",
-          "relatedVideos": [
-            {
-              "title": "AI 코딩 도구 도입했더니 버그가 늘었다 — 5원칙 가이드라인",
-              "channel": "개발자 플레이북",
-              "description": "AI 코딩 도구를 팀에 도입했더니... 코드 품질이 오히려 떨어졌습니다. 가이드라인 없이 도입하면 버그율이 20~30% 증가합니다.",
-              "videoId": "849N-B1dXNQ",
-              "thumbnail": "https://i.ytimg.com/vi/849N-B1dXNQ/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=849N-B1dXNQ"
-            },
-            {
-              "title": "AI 모델 vs AI 코딩 도구, 이 영상으로 끝 | 클로드 코드 왜 쓸까",
-              "channel": "짐코딩",
-              "description": "AI 모델과 AI 코딩 도구의 차이, 이 영상 하나로 완벽하게 정리해드립니다. 이 영상에서 다루는 내용 - AI 모델(Claude, GPT, Gemini) ...",
-              "videoId": "sUigywn57ME",
-              "thumbnail": "https://i.ytimg.com/vi/sUigywn57ME/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=sUigywn57ME"
-            },
-            {
-              "title": "2026 연말 결산, 개발자 3만 명이 고른 AI 코딩 도구 TOP 5",
-              "channel": "코드의 AI",
-              "description": "스택 오버플로우 2026 개발자 설문에서 개발자들이 지난 1년 동안 가장 많이 쓴 AI 코딩 도구 TOP 5를 정리했습니다. [순위 기준] ...",
-              "videoId": "PhhR6rSRMQU",
-              "thumbnail": "https://i.ytimg.com/vi/PhhR6rSRMQU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=PhhR6rSRMQU"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": 1.46,
-              "price": 459,
-              "currency": "USD",
-              "why": "직접 관련: AI코딩도구 채택"
-            },
-            {
-              "symbol": "NVDA",
-              "name": "엔비디아",
-              "changePct": 0.16,
-              "price": 141,
-              "currency": "USD",
-              "why": "간접 영향: AI 칩 수요 증가"
-            },
-            {
-              "symbol": "AMD",
-              "name": "AMD",
-              "changePct": -1.54,
-              "price": 505,
-              "currency": "USD",
-              "why": "간접 영향: 반도체 AI 수요"
-            }
-          ]
-        },
-        {
-          "title": "젠슨 황 \"더 나은 리더 되도록 쉼 없이 일할 것…'올인'하겠다\"",
-          "link": "https://www.yna.co.kr/view/AKR20261222006500075",
-          "pubDate": "Tue, 22 Dec 2026 05:27:40 +0900",
-          "relatedVideos": [
-            {
-              "title": "젠슨 황 돌아왔다 \"더 나은 CEO 될 것\" (20261124)",
-              "channel": "이데일리TV",
-              "description": "엔비디아 #NVIDIA #젠슨황 #엔비디아주가 #AI반도체 #반도체 #젠슨황복귀 #일론머스크 #샘올트먼 #미국증시 #나스닥 ...",
-              "videoId": "3Ayr_NTmB-4",
-              "thumbnail": "https://i.ytimg.com/vi/3Ayr_NTmB-4/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=3Ayr_NTmB-4"
-            },
-            {
-              "title": "엔비디아 젠슨 황 \"로봇 구성은 최대한 표준이어야\" | 영어 리스닝",
-              "channel": "더리더",
-              "description": "구독하시면 시장을 움직이는 사람의 실제 목소리로 영어 듣기를 연습할 수 있습니다. 매주 월·수·금 저녁 9시에 올립니다. 젠슨 황이 ...",
-              "videoId": "p83qy2COn9A",
-              "thumbnail": "https://i.ytimg.com/vi/p83qy2COn9A/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=p83qy2COn9A"
-            },
-            {
-              "title": "[손석희의 12시] 젠슨 황 없는 엔비디아.. 차기 CEO는 누구?",
-              "channel": "손석희의 12시",
-              "description": "손석희 #손석희의12시 #mbc #mbc라디오 #국제뉴스 #국제이슈 #뉴스 #국제시사 #경제 #경제뉴스 #박진영 #어피티 #젠슨황 ...",
-              "videoId": "UFGrBTc__Ac",
-              "thumbnail": "https://i.ytimg.com/vi/UFGrBTc__Ac/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=UFGrBTc__Ac"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": 1.26,
-              "price": 342,
-              "currency": "USD",
-              "why": "직접 관련: 젠슨 황·애플 CEO"
-            },
-            {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": 1.46,
-              "price": 459,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅테크 성장 기대"
-            },
-            {
-              "symbol": "GOOGL",
-              "name": "알파벳",
-              "changePct": 2.72,
-              "price": 290,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅데이터 수요"
-            }
-          ]
-        },
-        {
-          "title": "'과학연구 안식처' 남극서도 미중 경쟁…中기지 확장에 美 경계",
-          "link": "https://www.yna.co.kr/view/AKR20261222006400072",
-          "pubDate": "Tue, 22 Dec 2026 05:19:57 +0900",
-          "relatedVideos": [
-            {
-              "title": "[합본] 주인없는 땅 남극, 남극을 향한 위대한 경쟁 [남극 1~4부 몰아보기]",
-              "channel": "최준영 박사의 지구본 연구소",
-              "description": "세상의 모든 일이 궁금한 호기심대마왕 최준영 박사와 함께 떠나보는 지구본 여행 지구본 연구소 구독자들의 지적 호기심을 채워 줄 ...",
-              "videoId": "xkVQtkThNso",
-              "thumbnail": "https://i.ytimg.com/vi/xkVQtkThNso/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=xkVQtkThNso"
-            },
-            {
-              "title": "세계의 끝, 남극과 북극..어디서도 들을 수 없는 미지의 땅 개척 스토리! [반복재생] / YTN 사이언스",
-              "channel": "YTN 사이언스",
-              "description": "우리나라 연구자로 처음 남극 땅을 밟은 극지 연구 권위자 김예동 박사가 40여 년간 남극과 북극을 오가며 미지의 세계를 개척해 ...",
-              "videoId": "tCAkRmnXsjo",
-              "thumbnail": "https://i.ytimg.com/vi/tCAkRmnXsjo/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=tCAkRmnXsjo"
-            },
-            {
-              "title": "세계의 끝, 남극과 북극..어디서도 들을 수 없는 미지의 땅 개척 스토리! [반복재생] / YTN 사이언스",
-              "channel": "YTN 사이언스",
-              "description": "우리나라 연구자로 처음 남극 땅을 밟은 극지 연구 권위자 김예동 박사가 40여 년간 남극과 북극을 오가며 미지의 세계를 개척해 ...",
-              "videoId": "xPWbv1njSlw",
-              "thumbnail": "https://i.ytimg.com/vi/xPWbv1njSlw/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=xPWbv1njSlw"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "LMT",
-              "name": "록히드마틴",
-              "changePct": 1.44,
-              "currency": "USD",
-              "why": "직접 관련: 미중 경쟁·방산",
-              "price": 610
-            },
-            {
-              "symbol": "RTX",
-              "name": "RTX",
-              "changePct": 1.84,
-              "currency": "USD",
-              "why": "간접 영향: 방산·항공우주 수요",
-              "price": 205
-            },
-            {
-              "symbol": "BA",
-              "name": "보잉",
-              "changePct": 3.1,
-              "currency": "USD",
-              "why": "간접 영향: 항공우주 방산 수요",
-              "price": 161
-            }
-          ]
-        },
-        {
-          "title": "[사이테크+] \"아이들은 왜 손해 감수하며 모험할까…어른보다 강한 탐색성향\"",
-          "link": "https://www.yna.co.kr/view/AKR20261221124800009",
-          "pubDate": "Tue, 22 Dec 2026 05:00:01 +0900",
-          "relatedVideos": [
-            {
-              "title": "왜 나는 항상 참고 손해만 볼까? '일찍 철든 아이'들의 슬픈 심리학",
-              "channel": "인사이트 컷(insight cut)",
-              "description": "어린 시절, 또래보다 의젓하다는 이유로 칭찬받으셨나요? 그 칭찬 뒤에 숨겨진, 당신이 감당해야 했던 무거운 짐에 대해 이야기합니다.",
-              "videoId": "-Zmn_SOGTYs",
-              "thumbnail": "https://i.ytimg.com/vi/-Zmn_SOGTYs/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=-Zmn_SOGTYs"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "NKE",
-              "name": "나이키",
-              "changePct": 2.02,
-              "currency": "USD",
-              "why": "직접 관련: 아이들·스포츠",
-              "price": 32
-            },
-            {
-              "symbol": "TSLA",
-              "name": "테슬라",
-              "changePct": -0.46,
-              "price": 392,
-              "currency": "USD",
-              "why": "간접 영향: 전기차·스포츠용품 수요"
-            },
-            {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": 1.26,
-              "price": 342,
-              "currency": "USD",
-              "why": "간접 영향: 스마트기기·스포츠용품"
+              "why": "디지털 인프라 확장으로 지역 경제 지원 영향"
             }
           ]
         }
@@ -7762,7 +7887,7 @@
     "usEtfs": 24,
     "economyRss": 120,
     "worldRss": 120,
-    "youtubeHeadlines": 35,
+    "youtubeHeadlines": 36,
     "marketContextItems": 9,
     "dipKr": 20,
     "dipUs": 20,
@@ -7773,14 +7898,14 @@
     {
       "key": "kospi",
       "label": "코스피",
-      "value": 5290.34,
-      "changePct": 0,
+      "value": 5305.93,
+      "changePct": 0.29,
       "decimals": 2
     },
     {
       "key": "kosdaq",
       "label": "코스닥",
-      "value": 759.19,
+      "value": 759.2,
       "changePct": 0,
       "decimals": 2
     },
@@ -7801,8 +7926,8 @@
     {
       "key": "usdkrw",
       "label": "원/달러",
-      "value": 1332.33,
-      "changePct": -0.48,
+      "value": 1332.19,
+      "changePct": -0.49,
       "decimals": 2,
       "suffix": "원"
     },
@@ -7824,29 +7949,29 @@
     {
       "key": "wti",
       "label": "WTI 유가",
-      "value": 81.72,
-      "changePct": 0.58,
+      "value": 81.82,
+      "changePct": 0.7,
       "decimals": 2,
       "prefix": "$"
     },
     {
       "key": "gold",
       "label": "금",
-      "value": 3636.7,
-      "changePct": -1.12,
+      "value": 3638.1,
+      "changePct": -1.08,
       "decimals": 1,
       "prefix": "$"
     }
   ],
   "note": "가격·등락률은 네이버 증권(국내주식·ETF) / Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.",
   "briefing": {
-    "headline": "코스피 5,290.34 보합 — 오늘 볼 것 3가지",
+    "headline": "코스피 0.29% 상승, VIX 17로 변동성 완화",
     "lines": [
-      "간밤 미국장은 S&P 500 7,349.16(▲0.66%), 나스닥 25,017.28(▲0.52%)로 마감했어요. 변동성 지표 VIX는 17.00(▼2.24%)예요.",
-      "국내 지수는 코스피 5,290.34(0.00%), 코스닥 759.19(0.00%)예요. 원/달러 1,332.33원(▼0.48%), 미국 10년물 5.01%(▲0.62%), WTI 유가 $81.72(▲0.58%), 금 $3,636.7(▼1.12%).",
-      "오늘 경제 뉴스는 “강원 등 4개 특별자치시도 \"국세·지방세 7대 3으로\"…공동 건의” 등이 중심이에요. 국내 주목 1위는 삼성전자(주목 점수 60)이에요. 가능성은 신호일 뿐 상승을 보장하지 않아요."
+      "간밤 미국장 상승, VIX 17로 변동성 완화",
+      "원/달러 1332.19원, WTI 81.82달러가 오늘 주목 변수",
+      "삼성전자 신제품 공개, 유안타증권 코스닥 주목, 대한조선 호황 기대"
     ],
-    "source": "rule"
+    "source": "groq"
   },
   "todayKeywords": {
     "source": "rule",
@@ -7882,49 +8007,119 @@
         ],
         "headlines": [
           {
-            "title": "속 끓는 트럼프…우군들, 엔비디아 사태發 탄핵정국 경고음",
-            "link": "https://www.yna.co.kr/view/AKR20261222018200071"
+            "title": "DS증권 \"미국발 LNG선 발주 본격화…내년부터 선가 상승 전망\"",
+            "link": "https://www.yna.co.kr/view/AKR20261222026700008"
           },
           {
-            "title": "美의회, 대중 첨단 AI칩 수출통제법 가결…트럼프 서명만 남아",
-            "link": "https://www.yna.co.kr/view/AKR20261222015600071"
+            "title": "美국방부, 트럼프 \"미군 철수\" 압박 속 한미 연합훈련 '홍보'",
+            "link": "https://www.yna.co.kr/view/AKR20261222031700009"
           },
           {
-            "title": "트럼프, 무연탄 수입에 100% 관세…한국엔 15% 상한 유지",
-            "link": "https://www.yna.co.kr/view/AKR20261222014400071"
+            "title": "미 의회, '전쟁 베팅 금지법' 통과…트럼프 서명 남아",
+            "link": "https://www.yna.co.kr/view/AKR20261222030400009"
           }
         ],
         "relatedVideos": [
           {
-            "title": "휘발윳값 고공행진에 속끓는 트럼프, 미 정유업계 경영진 호출 / 미국 기지 공격에 \"강력 보복\" 경고…국제유가 급등 / SBS 뉴스속보",
-            "channel": "SBS 뉴스",
-            "description": "SBS뉴스 #8뉴스 #실시간 으로 만나 보세요 라이브 뉴스 채널 SBS 모바일24 Copyright C SBS. All rights reserved. 무단 전재, 재배포 ...",
-            "videoId": "4oUGUpcw7so",
-            "thumbnail": "https://i.ytimg.com/vi/4oUGUpcw7so/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=4oUGUpcw7so"
+            "title": "오늘의 산업분석(10/27)-1 삼성·현대·대우 LNG 프로젝트 가동 지연, 수요는 견조",
+            "channel": "보통사람의 리포트 브리핑",
+            "description": "DS투자증권 「지연되는 LNG프로젝트의 가동 시점. 수요는 여전히 견조하다」(2026-10-27) 리포트를 바탕으로 재구성·해설한 영상 ...",
+            "videoId": "-ny-Xc2Uv78",
+            "thumbnail": "https://i.ytimg.com/vi/-ny-Xc2Uv78/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=-ny-Xc2Uv78"
           },
           {
-            "title": "“다들 한국에서 오셨나요?” 트럼프가 되묻자 한국 기자가 꺼낸 질문 | 이슈픽",
-            "channel": "이슈픽",
-            "description": "마러라고에서 여러 기자가 동시에 손을 들고 목소리를 높였습니다. 트럼프가 기자들에게 되물었던 순간부터 잠수함 연료 공급에 관한 ...",
-            "videoId": "evzbAqxGCwY",
-            "thumbnail": "https://i.ytimg.com/vi/evzbAqxGCwY/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=evzbAqxGCwY"
+            "title": "[탑픽리포트] LNG 시대의 교집합: 보냉재 시장의 구조적 성장과 수혜주 분석, DS투자증권 #LNG #보냉재 #한국카본 #동성화인텍 #VLEC #조선업호황 #FLNG #미국LNG",
+            "channel": "주식으로 세상 이해하기",
+            "description": "[산업 리포트 요약] LNG 시대의 교집합: 보냉재 시장의 구조적 성장과 수혜주 분석 1. 서론: LNG 패러다임 변화와 보냉재 산업의 ...",
+            "videoId": "b8EI0Jj_7KU",
+            "thumbnail": "https://i.ytimg.com/vi/b8EI0Jj_7KU/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=b8EI0Jj_7KU"
           },
           {
-            "title": "\"공짜 안보\" 트럼프 압박에 대통령 한마디, 속 시원하다",
-            "channel": "정치썰토리",
-            "description": "트럼프 대통령이 \"공짜로 안보를 누린다\", \"우리는 멍청하지 않다\"며 한국을 압박했습니다. 그런데 주한미군 숫자부터 틀렸습니다.",
-            "videoId": "hxUirxB8Ys0",
-            "thumbnail": "https://i.ytimg.com/vi/hxUirxB8Ys0/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=hxUirxB8Ys0"
+            "title": "[컴퍼니 백브리핑] 카타르발 LNG선 발주, 왜 쏟아지나 f. 글로벌모니터 김수헌 대표",
+            "channel": "언더스탠딩 : 세상의 모든 지식",
+            "description": "백브리핑의 모든 영상은 [삼프로TV 백브리핑] 채널에 업로드됩니다. 1) 아래 링크를 누르고 2) 구독을 누르면 3) 백브리핑을 편리하게 ...",
+            "videoId": "zVrlIkFj8xQ",
+            "thumbnail": "https://i.ytimg.com/vi/zVrlIkFj8xQ/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=zVrlIkFj8xQ"
+          }
+        ]
+      },
+      {
+        "keyword": "코스피·증시",
+        "why": "지수 자체가 오르내린 날은 큰 회사들부터 함께 움직여요.",
+        "heat": 63,
+        "relatedStocks": [
+          {
+            "symbol": "042700.KS",
+            "name": "한미반도체",
+            "changePct": 0,
+            "price": 179800,
+            "currency": "KRW"
+          },
+          {
+            "symbol": "005930.KS",
+            "name": "삼성전자",
+            "changePct": 0,
+            "price": 185600,
+            "currency": "KRW",
+            "why": "코스피·증시와 연결되는 종목이에요"
+          },
+          {
+            "symbol": "000660.KS",
+            "name": "SK하이닉스",
+            "changePct": 0,
+            "price": 1247000,
+            "currency": "KRW",
+            "why": "코스피·증시와 연결되는 종목이에요"
+          }
+        ],
+        "headlines": [
+          {
+            "title": "유안타증권 \"산타랠리, 코스피보다 코스닥 주목\"",
+            "link": "https://www.yna.co.kr/view/AKR20261222031400008"
+          },
+          {
+            "title": "[마켓뷰] 美 대중 반도체 수출규제 강화…국내증시 영향은",
+            "link": "https://www.yna.co.kr/view/AKR20261222024300008"
+          },
+          {
+            "title": "뉴욕증시, 기술주 강세에 나흘 연속 상승…'산타 랠리' 기대(종합)",
+            "link": "https://www.yna.co.kr/view/AKR20261222009351072"
+          }
+        ],
+        "relatedVideos": [
+          {
+            "title": "[경제쏙] 우리 증시 '산타랠리' 올까? 지난 20년 코스닥·코스피 봤더니‥ (2026.12.21/뉴스외전/MBC)",
+            "channel": "MBCNEWS",
+            "description": "출연: 고 란 경제뉴스 큐레이터 Q 급증한 대미 수출‥美 불만 해소 방안은? Q 미국, 무역·안보 연계 압박‥대응책은? Q 한은 지방이전 ...",
+            "videoId": "XdeTGOLlhfI",
+            "thumbnail": "https://i.ytimg.com/vi/XdeTGOLlhfI/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=XdeTGOLlhfI"
+          },
+          {
+            "title": "다사다난 2026 증시, 산타랠리에 대하여...",
+            "channel": "우리 주식은 안 물어요",
+            "description": "투자에 대한 판단은 본인에게 있습니다. '안물라'는 참고만 해주세요※ [인터넷 TV 신규 가입 52+휴대폰 구매 50+정수기 렌탈 30 총 ...",
+            "videoId": "TFp0sJUTEUI",
+            "thumbnail": "https://i.ytimg.com/vi/TFp0sJUTEUI/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=TFp0sJUTEUI"
+          },
+          {
+            "title": "'산타랠리' 앞두고 코스피 반등했지만…아직 방심하면 안되는 이유ㅣ종목쇼ㅣ261221 #보안주 #LG전자급등 #삼전닉스상승",
+            "channel": "한국경제TV",
+            "description": "보안주 #LG전자급등 #삼전닉스상승 '산타랠리' 앞두고 코스피 반등했지만…아직 방심하면 안되는 이유ㅣ종목쇼ㅣ261221 ...",
+            "videoId": "1xCR64gOscg",
+            "thumbnail": "https://i.ytimg.com/vi/1xCR64gOscg/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=1xCR64gOscg"
           }
         ]
       },
       {
         "keyword": "AI",
         "why": "인공지능 투자가 늘면 반도체와 인터넷 회사가 함께 주목받아요.",
-        "heat": 70,
+        "heat": 55,
         "relatedStocks": [
           {
             "symbol": "000660.KS",
@@ -7951,15 +8146,23 @@
         ],
         "headlines": [
           {
-            "title": "美의회, 대중 첨단 AI칩 수출통제법 가결…트럼프 서명만 남아",
-            "link": "https://www.yna.co.kr/view/AKR20261222015600071"
+            "title": "\"내년에도 AI 분야서 1조 달러 자금조달…금리 밀어 올린다\"",
+            "link": "https://www.yna.co.kr/view/AKR20261222028100009"
           },
           {
-            "title": "AI코딩도구 도입했더니…글로벌기업 기술직 신규채용 29% 감소",
-            "link": "https://www.yna.co.kr/view/AKR20261222006800072"
+            "title": "美의회, 대중 첨단 AI칩 수출통제법 가결…트럼프 서명만 남아",
+            "link": "https://www.yna.co.kr/view/AKR20261222015600071"
           }
         ],
         "relatedVideos": [
+          {
+            "title": "미 의회, AI 칩 수출 규제 법안 통과",
+            "channel": "이슈텐",
+            "description": "미국 의회가 첨단 AI 칩 수출 규제 법안을 통과시켰다. 상원에 이어 하원도 현지시간 21일 찬성 331표, 반대 0표로 가결했다. 법안에는 ...",
+            "videoId": "1pITlcAhTxE",
+            "thumbnail": "https://i.ytimg.com/vi/1pITlcAhTxE/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=1pITlcAhTxE"
+          },
           {
             "title": "美하원, 대중 AI칩 수출통제 331대 0 가결 #shorts",
             "channel": "단박에- CBC뉴스",
@@ -7967,14 +8170,6 @@
             "videoId": "ETxW26LqJnI",
             "thumbnail": "https://i.ytimg.com/vi/ETxW26LqJnI/hqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=ETxW26LqJnI"
-          },
-          {
-            "title": "美 상원, AI 칩 수출통제 패키지 만장일치 통과…엔비디아 조사 후속 조치",
-            "channel": "연합뉴스경제TV",
-            "description": "shorts #쇼츠 #미국 #상원 #AI #수출통제 #패키지 #엔비디아 미국 상원이 엔비디아 AI 칩의 중국 유출 사건을 계기로 수출통제 현대 ...",
-            "videoId": "PzBlUpKSpJU",
-            "thumbnail": "https://i.ytimg.com/vi/PzBlUpKSpJU/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=PzBlUpKSpJU"
           },
           {
             "title": "美 하원, AI 칩 수출통제 강화법 만장일치 통과…트럼프 서명만 남아",
@@ -7987,182 +8182,8 @@
         ]
       },
       {
-        "keyword": "바이오",
-        "why": "신약 임상 결과 하나에 주가가 크게 오르내리는 업종이에요.",
-        "heat": 70,
-        "relatedStocks": [
-          {
-            "symbol": "068270.KS",
-            "name": "셀트리온",
-            "changePct": 0,
-            "price": 207500,
-            "currency": "KRW"
-          },
-          {
-            "symbol": "207940.KS",
-            "name": "삼성바이오로직스",
-            "changePct": 0,
-            "price": 1365000,
-            "currency": "KRW"
-          },
-          {
-            "symbol": "LLY",
-            "name": "일라이릴리",
-            "changePct": -0.04,
-            "currency": "USD",
-            "why": "바이오와 연결되는 종목이에요",
-            "price": 1314
-          }
-        ],
-        "headlines": [
-          {
-            "title": "올해 제약바이오 기술수출 23조원…건수·규모 작년보다 줄어",
-            "link": "https://www.yna.co.kr/view/AKR20261221119600017"
-          },
-          {
-            "title": "아리바이오, 중국 푸싱제약과 47억달러 글로벌 판권 계약",
-            "link": "https://www.yna.co.kr/view/AKR20261221156000017"
-          }
-        ],
-        "relatedVideos": [
-          {
-            "title": "K바이오 기술수출 8조…글로벌 제약사가 탐낸 기술",
-            "channel": "서울경제TV",
-            "description": "K바이오 #기술수출 #바이오주 #플랫폼기술 #ADC #이중항체 #CDMO #특허만료 #제약바이오 #투자전략.",
-            "videoId": "SglnSNT-ap0",
-            "thumbnail": "https://i.ytimg.com/vi/SglnSNT-ap0/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=SglnSNT-ap0"
-          },
-          {
-            "title": "기술수출 성과 빛난 2025 제약·바이오 [말하는 기자들_산업_1229]",
-            "channel": "뉴스토마토",
-            "description": "한미약품의 경영권 분쟁은 2020년 창업주 별세 이후 오천사배거권의 상속세 부과로 시작됐습니다. 작년 1월, 모녀가 외부 세력을 ...",
-            "videoId": "Ei--2yGcKzc",
-            "thumbnail": "https://i.ytimg.com/vi/Ei--2yGcKzc/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=Ei--2yGcKzc"
-          },
-          {
-            "title": "대규모 기술 수출 계약 터진 제약·바이오 숨겨진 '히든종목' 외국인이 쓸어 담고 있습니다",
-            "channel": "서울경제TV",
-            "description": "안정남 전문가와 함께 하는 공간 포털사이트 '안정남 999' 검색 #제약바이오 #히든주 #SC제형 #기술수출 #바이오주식 #무상증자 ...",
-            "videoId": "0lYqnkei6Aw",
-            "thumbnail": "https://i.ytimg.com/vi/0lYqnkei6Aw/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=0lYqnkei6Aw"
-          }
-        ]
-      },
-      {
-        "keyword": "에너지·유가",
-        "why": "유가와 전기 요금은 정유·전력 회사뿐 아니라 물가 전체에 영향을 줘요.",
-        "heat": 70,
-        "relatedStocks": [
-          {
-            "symbol": "096770.KS",
-            "name": "SK이노베이션",
-            "changePct": 0,
-            "price": 93400,
-            "currency": "KRW",
-            "why": "에너지·유가와 연결되는 종목이에요"
-          },
-          {
-            "symbol": "015760.KS",
-            "name": "한국전력",
-            "changePct": 0,
-            "currency": "KRW",
-            "why": "에너지·유가와 연결되는 종목이에요",
-            "price": 27150
-          },
-          {
-            "symbol": "XOM",
-            "name": "엑슨모빌",
-            "changePct": 1.03,
-            "currency": "USD",
-            "why": "에너지·유가와 연결되는 종목이에요",
-            "price": 156
-          }
-        ],
-        "headlines": [
-          {
-            "title": "국제유가, 중동 공습·공급과잉 전망 속 등락…소폭 상승 마감",
-            "link": "https://www.yna.co.kr/view/AKR20261222008400072"
-          },
-          {
-            "title": "국제유가, 중동 공습·공급과잉 전망 속 등락…소폭 상승 마감",
-            "link": "https://www.yna.co.kr/view/AKR20261222008400072"
-          }
-        ],
-        "relatedVideos": [
-          {
-            "title": "유가 4% 급락 산유국 갈등에 기름값 더 내릴까",
-            "channel": "서울경제TV",
-            "description": "국제유가 #유가급락 #OPEC플러스 #산유국갈등 #기름값전망 #WTI #브렌트유 #원유공급과잉 #중동정세 #정유주.",
-            "videoId": "NeRVtvqn5w8",
-            "thumbnail": "https://i.ytimg.com/vi/NeRVtvqn5w8/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=NeRVtvqn5w8"
-          },
-          {
-            "title": "국제유가 하루 만에 5% 폭락! 미국·이란 충격 완화와 글로벌 원유 공급 과잉이 덮친 오일쇼크",
-            "channel": "서울경제TV",
-            "description": "ESS수주전 #삼성SDI #SK온 #모건스탠리반도체목표가 #미국AI데이터센터 #효성중공업 #국제유가급락 #한화오션필리조선소 #주식 ...",
-            "videoId": "h_c7irP2V9M",
-            "thumbnail": "https://i.ytimg.com/vi/h_c7irP2V9M/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=h_c7irP2V9M"
-          },
-          {
-            "title": "국제유가 6% 급락 후 안정세, 이유는?",
-            "channel": "뉴스드롭",
-            "description": "뉴스드롭이 1분 핵심 뉴스, 오늘은 공급 과잉 우려에 급락한 국제유가 소식을 전해요. 유가 흐름과 추가 하락 가능성까지 함께 살펴보고 ...",
-            "videoId": "bYUtSCbsoeg",
-            "thumbnail": "https://i.ytimg.com/vi/bYUtSCbsoeg/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=bYUtSCbsoeg"
-          }
-        ]
-      },
-      {
-        "keyword": "코스피·증시",
-        "why": "지수 자체가 오르내린 날은 큰 회사들부터 함께 움직여요.",
-        "heat": 70,
-        "relatedStocks": [
-          {
-            "symbol": "005930.KS",
-            "name": "삼성전자",
-            "changePct": 0,
-            "price": 185600,
-            "currency": "KRW",
-            "why": "코스피·증시와 연결되는 종목이에요"
-          },
-          {
-            "symbol": "000660.KS",
-            "name": "SK하이닉스",
-            "changePct": 0,
-            "price": 1247000,
-            "currency": "KRW",
-            "why": "코스피·증시와 연결되는 종목이에요"
-          },
-          {
-            "symbol": "105560.KS",
-            "name": "KB금융",
-            "changePct": 0,
-            "price": 140200,
-            "currency": "KRW",
-            "why": "코스피·증시와 연결되는 종목이에요"
-          }
-        ],
-        "headlines": [
-          {
-            "title": "뉴욕증시, 기술주 강세에 나흘 연속 상승…'산타 랠리' 기대(종합)",
-            "link": "https://www.yna.co.kr/view/AKR20261222009351072"
-          },
-          {
-            "title": "뉴욕증시, 기술주 강세에 나흘 연속 상승…S&P 0.7%↑",
-            "link": "https://www.yna.co.kr/view/AKR20261222009300072"
-          }
-        ],
-        "relatedVideos": []
-      },
-      {
-        "keyword": "금리",
-        "why": "금리는 돈 빌리는 값이에요. 오르고 내리면 은행과 성장주 주가가 민감하게 움직여요.",
+        "keyword": "금융·은행",
+        "why": "금리와 대출 규제가 은행 실적에 직접 닿아요.",
         "heat": 55,
         "relatedStocks": [
           {
@@ -8189,8 +8210,134 @@
         ],
         "headlines": [
           {
-            "title": "고·저신용자 카드론 금리 올랐는데 중저신용자는 내렸다",
-            "link": "https://www.yna.co.kr/view/AKR20261221168100002"
+            "title": "불법사금융 적발부터 세금 추징까지…정부 4개 기관 공조",
+            "link": "https://www.yna.co.kr/view/AKR20261222010100002"
+          },
+          {
+            "title": "부산해양금융발전협의회, 해양금융 중심지 전략 논의",
+            "link": "https://www.yna.co.kr/view/AKR20261222025600051"
+          }
+        ],
+        "relatedVideos": [
+          {
+            "title": "악덕 사채업자 253명 조사, 1,597억 세금 추징",
+            "channel": "국세청",
+            "description": "경기가 어려운데다 신용이 낮은 취약 계층은 돈이 필요해도 쉽게 구할 데가 없죠. 그러다보니 일단 급한 불을 끄기 위해 불법 사금융 ...",
+            "videoId": "LcUXNmdAi0g",
+            "thumbnail": "https://i.ytimg.com/vi/LcUXNmdAi0g/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=LcUXNmdAi0g"
+          },
+          {
+            "title": "불법사금융·불법추심 피해로 힘들어하시는 분들의 궁금증! 딱 정리해드립니다!",
+            "channel": "금융감독원(Financial Supervisory Service)",
+            "description": "시도 때도 없는 불법 추심으로 힘드시다면 금융감독원 불법사금융지킴이에서 불법 추심자의 전화번호나 카카오톡·라인 계정 이용 ...",
+            "videoId": "ocbYm6P0F5k",
+            "thumbnail": "https://i.ytimg.com/vi/ocbYm6P0F5k/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=ocbYm6P0F5k"
+          },
+          {
+            "title": "고리대부업자 등 189명 조사, 1,206억 원 세금 추징",
+            "channel": "국세청",
+            "description": "국세청은 고리대부업자 등 서민에게 피해를 주는 민생관련 탈세혐의자 180여 명을 조사해 1200억 원의 세금을 추징했습니다.",
+            "videoId": "KCUtgvlyL0o",
+            "thumbnail": "https://i.ytimg.com/vi/KCUtgvlyL0o/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=KCUtgvlyL0o"
+          }
+        ]
+      },
+      {
+        "keyword": "반도체",
+        "why": "AI와 전자제품의 핵심 부품이라, 반도체 뉴스는 삼성전자·SK하이닉스 같은 큰 회사 주가에 바로 영향을 줘요.",
+        "heat": 48,
+        "relatedStocks": [
+          {
+            "symbol": "005930.KS",
+            "name": "삼성전자",
+            "changePct": 0,
+            "price": 185600,
+            "currency": "KRW"
+          },
+          {
+            "symbol": "000660.KS",
+            "name": "SK하이닉스",
+            "changePct": 0,
+            "price": 1247000,
+            "currency": "KRW"
+          },
+          {
+            "symbol": "042700.KS",
+            "name": "한미반도체",
+            "changePct": 0,
+            "price": 179800,
+            "currency": "KRW"
+          }
+        ],
+        "headlines": [
+          {
+            "title": "[마켓뷰] 美 대중 반도체 수출규제 강화…국내증시 영향은",
+            "link": "https://www.yna.co.kr/view/AKR20261222024300008"
+          }
+        ],
+        "relatedVideos": [
+          {
+            "title": "[영자신문] 미 하원, 반도체 수출 규제 강화안 만장일치로 가결",
+            "channel": "임인재 고급영어",
+            "description": "Passes new exp AIs 의외가 통과시킨다 새로운 수출 제한 조치들을 AI 반도체들에 대한 새로운 수출제한 조치들을 통과시킨다 ...",
+            "videoId": "mUM05R_lUkg",
+            "thumbnail": "https://i.ytimg.com/vi/mUM05R_lUkg/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=mUM05R_lUkg"
+          },
+          {
+            "title": "[마켓뉴스NOW] 美 반도체 수출통제법 만장일치 통과 | Market Now 2 (20261221)",
+            "channel": "이데일리TV",
+            "description": "반도체 #반도체수출통제법 #반도체수출규제 #미국상원 #미국반도체 #미중갈등 #미중반도체갈등 #반도체패권 #삼성전자 #삼성전 ...",
+            "videoId": "44qxo--EMf0",
+            "thumbnail": "https://i.ytimg.com/vi/44qxo--EMf0/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=44qxo--EMf0"
+          },
+          {
+            "title": "대중국 수출 통제 강화에 흔들리는 반도체…증시는 올랐지만 반도체는 '약세' #반도체전망 #삼성전자 #sk하이닉스",
+            "channel": "한국경제TV",
+            "description": "반도체주는 하락 ㆍ美 하원, 대중 AI 반도체 수출 규제 강화 법안 가결 ㆍ\"삼성전자, 내년 HBM 점유율 40%…SK하이닉스 추월 전망\" ...",
+            "videoId": "fScZglWEJK0",
+            "thumbnail": "https://i.ytimg.com/vi/fScZglWEJK0/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=fScZglWEJK0"
+          }
+        ]
+      },
+      {
+        "keyword": "금리",
+        "why": "금리는 돈 빌리는 값이에요. 오르고 내리면 은행과 성장주 주가가 민감하게 움직여요.",
+        "heat": 48,
+        "relatedStocks": [
+          {
+            "symbol": "035420.KS",
+            "name": "NAVER",
+            "changePct": 0,
+            "price": 156600,
+            "currency": "KRW"
+          },
+          {
+            "symbol": "105560.KS",
+            "name": "KB금융",
+            "changePct": 0,
+            "price": 140200,
+            "currency": "KRW",
+            "why": "금리와 연결되는 종목이에요"
+          },
+          {
+            "symbol": "055550.KS",
+            "name": "신한지주",
+            "changePct": 0,
+            "price": 83600,
+            "currency": "KRW",
+            "why": "금리와 연결되는 종목이에요"
+          }
+        ],
+        "headlines": [
+          {
+            "title": "\"내년에도 AI 분야서 1조 달러 자금조달…금리 밀어 올린다\"",
+            "link": "https://www.yna.co.kr/view/AKR20261222028100009"
           }
         ],
         "relatedVideos": []
@@ -8198,7 +8345,7 @@
       {
         "keyword": "자동차",
         "why": "자동차는 수출 비중이 커서 해외 정책과 환율 뉴스에 민감해요.",
-        "heat": 55,
+        "heat": 48,
         "relatedStocks": [
           {
             "symbol": "005380.KS",
@@ -8226,8 +8373,8 @@
         ],
         "headlines": [
           {
-            "title": "트럼프, 무연탄 수입에 100% 관세…한국엔 15% 상한 유지",
-            "link": "https://www.yna.co.kr/view/AKR20261222014400071"
+            "title": "트럼프, 수입 무연탄에 100% 관세…한국엔 '15% 상한' 유지(종합)",
+            "link": "https://www.yna.co.kr/view/AKR20261222014451071"
           }
         ],
         "relatedVideos": [
@@ -8240,20 +8387,20 @@
             "url": "https://www.youtube.com/watch?v=JCi9_bvGPkk"
           },
           {
+            "title": "[이브닝 스페셜] 트럼프, 미국으로 수입되는 반도체에 최대 100%의 관세 부과하겠다고 밝혀 | Today's News(25.08.07) | Evening Special",
+            "channel": "EBS 라디오 공식 채널",
+            "description": "President Trump has vowed to impose tariffs of up to 100% on semiconductor imports, raising concerns among major exporters ...",
+            "videoId": "2_GvzloKwmo",
+            "thumbnail": "https://i.ytimg.com/vi/2_GvzloKwmo/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=2_GvzloKwmo"
+          },
+          {
             "title": "관세가 무효? 트럼프 관세 위헌 판결 시나리오 #교양이를부탁해",
             "channel": "교양이를 부탁해",
             "description": "[비즈니스 문의] 교양이를 부탁해, 출연•협찬•콘텐츠 문의: davidhan@sbs.co.kr 들을수록 똑똑해지는 지식뉴스, 교양이를 부탁해 ...",
             "videoId": "SpYPFtCqGxQ",
             "thumbnail": "https://i.ytimg.com/vi/SpYPFtCqGxQ/hqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=SpYPFtCqGxQ"
-          },
-          {
-            "title": "계속되는 트럼프의 관세 전쟁 #뉴픽",
-            "channel": "뉴픽_newpick",
-            "description": "관세 #트럼프 #미국 #관세전쟁 트렌드를 읽고 싶다면? 요즘 세대가 주목한 채널A 뉴스를 다 모았다! Copyright C 채널A. All rights ...",
-            "videoId": "krzfAmz5OLY",
-            "thumbnail": "https://i.ytimg.com/vi/krzfAmz5OLY/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=krzfAmz5OLY"
           }
         ]
       }
@@ -8278,11 +8425,6 @@
   "popularKeywords": {
     "google": [
       {
-        "keyword": "민생지원금",
-        "traffic": "10만+",
-        "link": "https://www.google.com/search?q=%EB%AF%BC%EC%83%9D%EC%A7%80%EC%9B%90%EA%B8%88"
-      },
-      {
         "keyword": "장동주",
         "traffic": "2만+",
         "link": "https://www.google.com/search?q=%EC%9E%A5%EB%8F%99%EC%A3%BC"
@@ -8303,14 +8445,14 @@
         "link": "https://www.google.com/search?q=%EA%B9%80%EC%86%8C%EC%9C%A0"
       },
       {
-        "keyword": "첼시 대 애스턴 빌라",
-        "traffic": "2만+",
-        "link": "https://www.google.com/search?q=%EC%B2%BC%EC%8B%9C%20%EB%8C%80%20%EC%95%A0%EC%8A%A4%ED%84%B4%20%EB%B9%8C%EB%9D%BC"
+        "keyword": "억만장자",
+        "traffic": "5천+",
+        "link": "https://www.google.com/search?q=%EC%96%B5%EB%A7%8C%EC%9E%A5%EC%9E%90"
       },
       {
-        "keyword": "공효진",
-        "traffic": "5천+",
-        "link": "https://www.google.com/search?q=%EA%B3%B5%ED%9A%A8%EC%A7%84"
+        "keyword": "sk하이닉스",
+        "traffic": "1만+",
+        "link": "https://www.google.com/search?q=sk%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4"
       },
       {
         "keyword": "트레이드",
@@ -8318,9 +8460,14 @@
         "link": "https://www.google.com/search?q=%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%93%9C"
       },
       {
-        "keyword": "이진우",
-        "traffic": "5만+",
-        "link": "https://www.google.com/search?q=%EC%9D%B4%EC%A7%84%EC%9A%B0"
+        "keyword": "공효진",
+        "traffic": "5천+",
+        "link": "https://www.google.com/search?q=%EA%B3%B5%ED%9A%A8%EC%A7%84"
+      },
+      {
+        "keyword": "첼시 대 애스턴 빌라",
+        "traffic": "2만+",
+        "link": "https://www.google.com/search?q=%EC%B2%BC%EC%8B%9C%20%EB%8C%80%20%EC%95%A0%EC%8A%A4%ED%84%B4%20%EB%B9%8C%EB%9D%BC"
       },
       {
         "keyword": "병사",
@@ -8328,29 +8475,14 @@
         "link": "https://www.google.com/search?q=%EB%B3%91%EC%82%AC"
       },
       {
-        "keyword": "sk하이닉스",
-        "traffic": "5천+",
-        "link": "https://www.google.com/search?q=sk%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4"
-      },
-      {
-        "keyword": "억만장자",
-        "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%EC%96%B5%EB%A7%8C%EC%9E%A5%EC%9E%90"
-      },
-      {
         "keyword": "의과대학",
-        "traffic": "2천+",
+        "traffic": "5천+",
         "link": "https://www.google.com/search?q=%EC%9D%98%EA%B3%BC%EB%8C%80%ED%95%99"
       },
       {
         "keyword": "베트남",
         "traffic": "5천+",
         "link": "https://www.google.com/search?q=%EB%B2%A0%ED%8A%B8%EB%82%A8"
-      },
-      {
-        "keyword": "핵연료",
-        "traffic": "5천+",
-        "link": "https://www.google.com/search?q=%ED%95%B5%EC%97%B0%EB%A3%8C"
       },
       {
         "keyword": "kt wiz",
@@ -8363,19 +8495,34 @@
         "link": "https://www.google.com/search?q=%EC%BB%B4%ED%93%A8%ED%84%B0"
       },
       {
+        "keyword": "대한민국 국회 법제사법위원회",
+        "traffic": "2천+",
+        "link": "https://www.google.com/search?q=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EA%B5%AD%ED%9A%8C%20%EB%B2%95%EC%A0%9C%EC%82%AC%EB%B2%95%EC%9C%84%EC%9B%90%ED%9A%8C"
+      },
+      {
+        "keyword": "전청조",
+        "traffic": "2천+",
+        "link": "https://www.google.com/search?q=%EC%A0%84%EC%B2%AD%EC%A1%B0"
+      },
+      {
         "keyword": "오현규",
-        "traffic": "5천+",
+        "traffic": "1만+",
         "link": "https://www.google.com/search?q=%EC%98%A4%ED%98%84%EA%B7%9C"
       },
       {
-        "keyword": "재산",
+        "keyword": "유재석",
         "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%EC%9E%AC%EC%82%B0"
+        "link": "https://www.google.com/search?q=%EC%9C%A0%EC%9E%AC%EC%84%9D"
       },
       {
-        "keyword": "한국여자프로골프협회",
+        "keyword": "아틀레틱 대 레알 베티스",
         "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%ED%95%9C%EA%B5%AD%EC%97%AC%EC%9E%90%ED%94%84%EB%A1%9C%EA%B3%A8%ED%94%84%ED%98%91%ED%9A%8C"
+        "link": "https://www.google.com/search?q=%EC%95%84%ED%8B%80%EB%A0%88%ED%8B%B1%20%EB%8C%80%20%EB%A0%88%EC%95%8C%20%EB%B2%A0%ED%8B%B0%EC%8A%A4"
+      },
+      {
+        "keyword": "버거킹",
+        "traffic": "2천+",
+        "link": "https://www.google.com/search?q=%EB%B2%84%EA%B1%B0%ED%82%B9"
       }
     ],
     "youtube": [
@@ -8515,13 +8662,13 @@
         "link": "https://www.youtube.com/watch?v=BkZT9dLFx60"
       },
       {
-        "title": "영원을 너와 함께",
-        "keyword": "영원을 너와 함께",
+        "title": "최유리, 진영 - 생각을 멈추다 보면 (Live from 최유리 콘서트 2026 : 머무름 ENCORE)",
+        "keyword": "최유리, 진영 - 생각을 멈추다 보면 (Live from 최유리 콘서트 2026 : 머무름 ENCORE)",
         "rank": 16,
-        "change": "-9",
-        "videoId": "M3ubvEQqq-o",
-        "thumbnail": "https://i.ytimg.com/vi/M3ubvEQqq-o/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=M3ubvEQqq-o"
+        "change": "NEW",
+        "videoId": "Ins4TkjnjHo",
+        "thumbnail": "https://i.ytimg.com/vi/Ins4TkjnjHo/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=Ins4TkjnjHo"
       },
       {
         "title": "잭스 강점기",
@@ -8533,13 +8680,13 @@
         "link": "https://www.youtube.com/watch?v=pBjq9w0ue60"
       },
       {
-        "title": "최유리, 진영 - 생각을 멈추다 보면 (Live from 최유리 콘서트 2026 : 머무름 ENCORE)",
-        "keyword": "최유리, 진영 - 생각을 멈추다 보면 (Live from 최유리 콘서트 2026 : 머무름 ENCORE)",
+        "title": "영원을 너와 함께",
+        "keyword": "영원을 너와 함께",
         "rank": 18,
-        "change": "NEW",
-        "videoId": "Ins4TkjnjHo",
-        "thumbnail": "https://i.ytimg.com/vi/Ins4TkjnjHo/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=Ins4TkjnjHo"
+        "change": "-11",
+        "videoId": "M3ubvEQqq-o",
+        "thumbnail": "https://i.ytimg.com/vi/M3ubvEQqq-o/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=M3ubvEQqq-o"
       },
       {
         "title": "산악회가 로스트아크에 돌아왔습니다",
@@ -8564,7 +8711,7 @@
       "google": "trends-page",
       "youtube": "kworb-kr"
     },
-    "generatedAt": "2026-12-21T23:10:57.970Z"
+    "generatedAt": "2026-12-21T23:55:07.808Z"
   },
   "investorFlow": {
     "date": "2026-12-21",
@@ -20156,6 +20303,12 @@
             "price": 290
           },
           {
+            "symbol": "AMZN",
+            "name": "아마존",
+            "score": 72,
+            "price": 270
+          },
+          {
             "symbol": "NFLX",
             "name": "넷플릭스",
             "score": 70,
@@ -20172,12 +20325,6 @@
             "name": "메타",
             "score": 68,
             "price": 722
-          },
-          {
-            "symbol": "AMZN",
-            "name": "아마존",
-            "score": 67,
-            "price": 270
           },
           {
             "symbol": "V",
