@@ -2,8 +2,8 @@ name: Daily refresh — economic keywords
 
 on:
   schedule:
-    # 23:00 UTC = 08:00 KST, every day
-    - cron: '37 22 * * *'
+    # 21:00 UTC = 06:00 KST, every day
+    - cron: '0 21 * * *'
   workflow_dispatch: {}
 
 permissions:
