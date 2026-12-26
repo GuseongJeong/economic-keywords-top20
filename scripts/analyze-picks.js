@@ -572,11 +572,18 @@ async function analyzeBriefing(data, opts = {}) {
   const world = (data.sections?.world?.items || []).filter((h) => !isMetaHeadline(h.title)).slice(0, 8).map((h) => `- ${h.title}`).join('\n');
   // 주목 1위 이름은 넣지 않습니다: 브리핑은 픽 교체 전에 쓰이므로
   // 이름이 최종 픽과 어긋날 수 있어요 (2026-12-16 KB금융 vs 삼성전자).
+  // 주말(토·일)에는 국내 시장이 열리지 않으므로 "오늘 코스피 흐름"
+  // 같은 표현이 틀립니다. 다음 거래일 기준으로 쓰게 합니다.
+  const kstDay = new Date(Date.now() + 9 * 3600 * 1000).getUTCDay();
+  const isWeekend = kstDay === 0 || kstDay === 6;
+  const weekendRule = isWeekend
+    ? '\n- 오늘은 주말이라 국내 시장이 열리지 않습니다. "오늘 코스피 흐름", "오늘 장" 같은 표현을 쓰지 말고, 시장 영향은 "다음 거래일 흐름"으로 쓰세요. 국내 지수 숫자는 직전 거래일 종가입니다.'
+    : '';
   const prompt = `당신은 한국 경제 뉴스를 아침에 3줄로 정리하는 편집자입니다. 아래 시장 지표와 헤드라인만 근거로 '오늘의 3줄 브리핑'을 써주세요.
 규칙:
 - 숫자는 아래에 주어진 것만 쓰세요. 없는 숫자를 지어내지 마세요.
 - 관찰·가능성 언어로만 쓰세요. 매수/매도 권유, 상승 보장, 단정 표현은 금지입니다.
-- 1줄: 간밤 미국장과 변동성(VIX 등) 흐름. 2줄: 환율·금리·유가와 국내 지수 중 오늘 가장 중요한 변수. 3줄: 오늘 확인할 뉴스·일정과 주목 종목 흐름.
+- 1줄: 간밤 미국장과 변동성(VIX 등) 흐름. 2줄: 환율·금리·유가와 국내 지수 중 오늘 가장 중요한 변수. 3줄: 오늘 확인할 뉴스·일정과 주목 종목 흐름.${weekendRule}
 - 각 줄은 70자 이내 한국어 한 문장, headline은 30자 이내로 오늘 장의 핵심을 담으세요.
 시장 지표:
 ${ctx || '(지표 확인 불가)'}
@@ -586,7 +593,12 @@ ${eco}
 ${world}
 JSON만 출력하세요. 형식: {"headline":"한 줄 제목","lines":["1줄","2줄","3줄"]}`;
   const { text, model, provider } = await (opts.callAI || callAI)(prompt, providers, timeoutMs);
-  const briefing = validBriefing(extractJson(text));
+  let briefing = validBriefing(extractJson(text));
+  // 주말에 "오늘 코스피/오늘 장" 표현이 나오면 규칙 브리핑으로 대체
+  if (briefing && isWeekend && /오늘\s*(코스피|코스닥|장|국내\s*시장)/.test([briefing.headline, ...briefing.lines].join(' '))) {
+    console.log('analyze-picks: weekend briefing used today-market wording, keeping rule briefing');
+    briefing = null;
+  }
   if (!briefing) {
     console.log(`analyze-picks: briefing via ${model} rejected (shape/language), keeping rule briefing, excerpt:`, text.slice(0, 200));
     return 0;
