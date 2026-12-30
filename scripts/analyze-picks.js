@@ -572,12 +572,16 @@ async function analyzeBriefing(data, opts = {}) {
   const world = (data.sections?.world?.items || []).filter((h) => !isMetaHeadline(h.title)).slice(0, 8).map((h) => `- ${h.title}`).join('\n');
   // 주목 1위 이름은 넣지 않습니다: 브리핑은 픽 교체 전에 쓰이므로
   // 이름이 최종 픽과 어긋날 수 있어요 (2026-12-16 KB금융 vs 삼성전자).
-  // 주말(토·일)에는 국내 시장이 열리지 않으므로 "오늘 코스피 흐름"
+  // 주말(토·일)과 휴장일에는 국내 시장이 열리지 않으므로 "오늘 코스피 흐름"
   // 같은 표현이 틀립니다. 다음 거래일 기준으로 쓰게 합니다.
-  const kstDay = new Date(Date.now() + 9 * 3600 * 1000).getUTCDay();
-  const isWeekend = kstDay === 0 || kstDay === 6;
+  const kstNow = new Date(Date.now() + 9 * 3600 * 1000);
+  const kstDay = kstNow.getUTCDay();
+  const kstDate = kstNow.toISOString().slice(0, 10);
+  // 국내 증시 휴장일 (연말·신정). 새 휴장일이 오면 여기에 추가합니다.
+  const MARKET_HOLIDAYS = new Set(['2026-12-31', '2027-01-01']);
+  const isWeekend = kstDay === 0 || kstDay === 6 || MARKET_HOLIDAYS.has(kstDate);
   const weekendRule = isWeekend
-    ? '\n- 오늘은 주말이라 국내 시장이 열리지 않습니다. "오늘 코스피 흐름", "오늘 장" 같은 표현을 쓰지 말고, 시장 영향은 "다음 거래일 흐름"으로 쓰세요. 국내 지수 숫자는 직전 거래일 종가입니다.'
+    ? '\n- 오늘은 휴장일이라 국내 시장이 열리지 않습니다. "오늘 코스피 흐름", "오늘 장" 같은 표현을 쓰지 말고, 시장 영향은 "다음 거래일 흐름"으로 쓰세요. 국내 지수 숫자는 직전 거래일 종가입니다.'
     : '';
   const prompt = `당신은 한국 경제 뉴스를 아침에 3줄로 정리하는 편집자입니다. 아래 시장 지표와 헤드라인만 근거로 '오늘의 3줄 브리핑'을 써주세요.
 규칙:
