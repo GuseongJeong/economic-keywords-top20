@@ -24,14 +24,17 @@
 //   US stocks are expected for world news; prices for US picks come
 //   from Yahoo Finance. The rule-based keyword map remains only as the
 //   safety net when Gemini returns nothing for a headline.
-// Env: GEMINI_API_KEY, GROQ_API_KEY and/or MISTRAL_API_KEY (at least
-// one), GEMINI_MODEL / GROQ_MODEL / MISTRAL_MODEL optional overrides.
+// Env: GEMINI_API_KEY and/or GROQ_API_KEY (at least one),
+// GEMINI_MODEL / GROQ_MODEL optional overrides.
 // Gemini is tried first; when its free quota is exhausted (429) or
-// models are overloaded (503) Groq takes over, and Mistral is the
-// third fallback (added 2026-12-16 after Groq cut its free tier to
-// 100 req/day on 2026-12-14). Same prompts and validation for all.
-// picksSource becomes 'gemini', 'groq' or 'mistral' depending on which
-// provider actually wrote the picks. No key for a provider = skipped.
+// models are overloaded (503) Groq takes over. Same prompts and
+// validation for both. picksSource becomes 'gemini' or 'groq'
+// depending on which provider actually wrote the picks. No key for
+// a provider = skipped.
+// Mistral was the third fallback from 2026-12-16, but its API
+// returned HTTP 402 (subscription required) on every call and never
+// answered once (confirmed in run #57, 2027-01-02), so it was
+// removed from the chain instead of burning attempts each run.
 // No dependencies, Node 18+ (global fetch).
 const fs = require('fs');
 const { RELATED_UNIVERSE, RELATED_BY_SYMBOL } = require('./related-universe');
@@ -57,18 +60,27 @@ const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL, ...DEFAULT
   .filter((m, i, a) => m && a.indexOf(m) === i);
 const ENDPOINT = (model) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Retry-After header (seconds or HTTP date) -> ms, capped; null if absent.
+function retryAfterMs(r) {
+  const v = r.headers?.get?.('retry-after');
+  if (!v) return null;
+  const sec = Number(v);
+  const ms = Number.isFinite(sec) ? sec * 1000 : Date.parse(v) - Date.now();
+  return Number.isFinite(ms) && ms > 0 ? Math.min(ms, 120000) : null;
+}
 
 // Try each model in order (skipping `exclude`). Every failed attempt is
 // logged with its model + HTTP status / reason, and the final error
 // summarizes ALL attempts — never just the last one, which used to hide
 // why the working models failed behind a dead model's 404. The API key
 // is never logged.
-async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
+async function callGemini(prompt, apiKey, timeoutMs = 30000, exclude = []) {
   const body = {
     contents: [{ parts: [{ text: prompt }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 16384, responseMimeType: 'application/json' },
   };
   const failures = [];
+  const modelFailures = [];
   for (const model of MODELS) {
     if (exclude.includes(model)) continue;
     let t;
@@ -88,6 +100,7 @@ async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
       if (!r.ok) {
         const detail = (await r.text().catch(() => '')).slice(0, 200);
         failures.push(`${model}: HTTP ${r.status} ${detail}`.trim());
+        modelFailures.push({ model, kind: `http${r.status}`, retryAfterMs: retryAfterMs(r) });
         console.log(`analyze-picks: ${model} failed: HTTP ${r.status}`, detail);
         if (r.status === 429) await sleep(4000); // rate limited: brief pause, try next model
         continue;
@@ -98,6 +111,7 @@ async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
       if (!text) {
         const why = cand?.finishReason || j?.promptFeedback?.blockReason || 'no candidate';
         failures.push(`${model}: empty response (${why})`);
+        modelFailures.push({ model, kind: 'empty' });
         console.log(`analyze-picks: ${model} returned empty response (${why})`);
         continue;
       }
@@ -109,21 +123,31 @@ async function callGemini(prompt, apiKey, timeoutMs = 15000, exclude = []) {
       if (e.fatal) throw e;
       const why = e.name === 'AbortError' ? `timeout after ${timeoutMs}ms` : String(e.message || e).slice(0, 200);
       failures.push(`${model}: ${why}`);
+      modelFailures.push({ model, kind: e.name === 'AbortError' ? 'timeout' : 'other' });
       console.log(`analyze-picks: ${model} failed: ${why}`);
     } finally { clearTimeout(t); }
   }
-  throw new Error(`all Gemini models failed [${failures.join(' | ')}]`);
+  const err = new Error(`all Gemini models failed [${failures.join(' | ')}]`);
+  err.modelFailures = modelFailures;
+  err.noAttempt = modelFailures.length === 0; // every model excluded/cooling
+  throw err;
 }
 
 // Groq fallback provider (free tier, no card; OpenAI-compatible API).
-// Model IDs verified 2026-12-12 against Groq docs/deprecations:
-// llama-3.3-70b-versatile and llama-3.1-8b-instant were SHUT DOWN
-// 2026-08-16 — do not re-add them. Current production chain:
-// gpt-oss-120b (strongest; free 1K req/day, 200K tokens/day, 8K
-// tokens/min) → qwen3.6-27b (named Llama-70B replacement) →
-// gpt-oss-20b (fastest). Each model has its own free quota bucket, so
-// falling through the chain also escapes a per-model 429.
-const GROQ_DEFAULT_MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.6-27b', 'openai/gpt-oss-20b'];
+// Model IDs verified 2027-01-02 against Groq's official Supported
+// Models page (console.groq.com/docs/models): production models are
+// openai/gpt-oss-120b and openai/gpt-oss-20b; qwen/qwen3.8-27b is a
+// preview model. The old chain named qwen/qwen3.6-27b, which does
+// not exist (HTTP 404 model_not_found in run #57) — do not re-add
+// it, nor the shut-down llama-3.3-70b-versatile / llama-3.1-8b-instant.
+// Order (run #57 evidence): gpt-oss-20b first — it is the only Groq
+// model proven to answer this workload; gpt-oss-120b rejected the
+// related-stocks prompt as too large for its 8K tokens/min free
+// bucket (HTTP 413, requested ~8.9K), so it goes last where smaller
+// prompts (briefing) can still use it. Each model has its own free
+// quota bucket (8K TPM, 100 req/day), so falling through the chain
+// also escapes a per-model 429.
+const GROQ_DEFAULT_MODELS = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-120b'];
 const GROQ_MODELS = (process.env.GROQ_MODEL ? [process.env.GROQ_MODEL, ...GROQ_DEFAULT_MODELS] : GROQ_DEFAULT_MODELS)
   .filter((m, i, a) => m && a.indexOf(m) === i);
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
@@ -131,8 +155,9 @@ const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 // Same contract as callGemini: returns {text, model: 'groq/<id>',
 // provider: 'groq'} or throws (fatal=true on auth errors). The API key
 // is never logged.
-async function callGroq(prompt, apiKey, timeoutMs = 15000, exclude = []) {
+async function callGroq(prompt, apiKey, timeoutMs = 30000, exclude = []) {
   const failures = [];
+  const modelFailures = [];
   for (const model of GROQ_MODELS) {
     if (exclude.includes(`groq/${model}`)) continue;
     // JSON mode + low reasoning effort where supported; if a model
@@ -140,13 +165,14 @@ async function callGroq(prompt, apiKey, timeoutMs = 15000, exclude = []) {
     const bodies = [
       {
         model, messages: [{ role: 'user', content: prompt }],
-        temperature: 0.3, max_completion_tokens: 8192,
+        temperature: 0.3, max_completion_tokens: 4096,
         response_format: { type: 'json_object' },
         ...(model.includes('gpt-oss') ? { reasoning_effort: 'low' } : {}),
       },
-      { model, messages: [{ role: 'user', content: prompt }], temperature: 0.3, max_completion_tokens: 8192 },
+      { model, messages: [{ role: 'user', content: prompt }], temperature: 0.3, max_completion_tokens: 4096 },
     ];
     let done = false;
+    let rateRetried = false;
     for (let b = 0; b < bodies.length && !done; b++) {
       let t;
       try {
@@ -169,7 +195,17 @@ async function callGroq(prompt, apiKey, timeoutMs = 15000, exclude = []) {
         }
         if (!r.ok) {
           const detail = (await r.text().catch(() => '')).slice(0, 200);
+          // 429 with a short Retry-After: wait it out and retry this
+          // model once (TPM buckets refill within the minute).
+          const wait = r.status === 429 ? retryAfterMs(r) : null;
+          if (wait != null && wait <= 20000 && !rateRetried) {
+            rateRetried = true;
+            console.log(`analyze-picks: groq/${model} HTTP 429, waiting ${wait}ms and retrying once`);
+            await sleep(wait + 500);
+            b--; continue;
+          }
           failures.push(`groq/${model}: HTTP ${r.status} ${detail}`.trim());
+          modelFailures.push({ model: `groq/${model}`, kind: `http${r.status}`, retryAfterMs: wait });
           console.log(`analyze-picks: groq/${model} failed: HTTP ${r.status}`, detail);
           if (r.status === 429) await sleep(4000); // rate limited: brief pause, try next model
           done = true; continue;
@@ -180,6 +216,7 @@ async function callGroq(prompt, apiKey, timeoutMs = 15000, exclude = []) {
         if (!text) {
           const why = choice?.finish_reason || 'no choice';
           failures.push(`groq/${model}: empty response (${why})`);
+          modelFailures.push({ model: `groq/${model}`, kind: 'empty' });
           console.log(`analyze-picks: groq/${model} returned empty response (${why})`);
           done = true; continue;
         }
@@ -191,128 +228,78 @@ async function callGroq(prompt, apiKey, timeoutMs = 15000, exclude = []) {
         if (e.fatal) throw e;
         const why = e.name === 'AbortError' ? `timeout after ${timeoutMs}ms` : String(e.message || e).slice(0, 200);
         failures.push(`groq/${model}: ${why}`);
+        modelFailures.push({ model: `groq/${model}`, kind: e.name === 'AbortError' ? 'timeout' : 'other' });
         console.log(`analyze-picks: groq/${model} failed: ${why}`);
         done = true;
       } finally { clearTimeout(t); }
     }
   }
-  throw new Error(`all Groq models failed [${failures.join(' | ')}]`);
-}
-
-// Mistral third fallback (free Experiment tier; OpenAI-compatible).
-// Model IDs verified 2026-12-16: mistral-small-latest (Small 4) is the
-// current everyday model; mistral-medium-latest still answers (marked
-// deprecated, retires 2027-04-30); ministral-14b-latest is the cheap
-// mid-size model. open-mistral-nemo was retired 2026-07-31 — do not
-// re-add it. JSON mode: response_format {type:'json_object'}.
-const MISTRAL_DEFAULT_MODELS = ['mistral-small-latest', 'mistral-medium-latest', 'ministral-14b-latest'];
-const MISTRAL_MODELS = (process.env.MISTRAL_MODEL ? [process.env.MISTRAL_MODEL, ...MISTRAL_DEFAULT_MODELS] : MISTRAL_DEFAULT_MODELS)
-  .filter((m, i, a) => m && a.indexOf(m) === i);
-const MISTRAL_ENDPOINT = 'https://api.mistral.ai/v1/chat/completions';
-
-// Same contract as callGroq: returns {text, model: 'mistral/<id>',
-// provider: 'mistral'} or throws (fatal=true on auth errors). The API
-// key is never logged.
-async function callMistral(prompt, apiKey, timeoutMs = 15000, exclude = []) {
-  const failures = [];
-  for (const model of MISTRAL_MODELS) {
-    if (exclude.includes(`mistral/${model}`)) continue;
-    // JSON mode first; if a model rejects it (HTTP 400), retry once
-    // with a minimal body (prompts already demand JSON-only output).
-    const bodies = [
-      {
-        model, messages: [{ role: 'user', content: prompt }],
-        temperature: 0.3, max_tokens: 8192,
-        response_format: { type: 'json_object' },
-      },
-      { model, messages: [{ role: 'user', content: prompt }], temperature: 0.3, max_tokens: 8192 },
-    ];
-    let done = false;
-    for (let b = 0; b < bodies.length && !done; b++) {
-      let t;
-      try {
-        const c = new AbortController();
-        t = setTimeout(() => c.abort(), timeoutMs); // 본문 읽기까지 타임아웃 유지 (헤더 후 해제하면 본문 정체 시 무한 대기)
-        const r = await fetch(MISTRAL_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-          body: JSON.stringify(bodies[b]), signal: c.signal,
-        });
-        if (r.status === 401 || r.status === 403) {
-          const detail = (await r.text().catch(() => '')).slice(0, 200);
-          const e = new Error(`Mistral auth error HTTP ${r.status} on mistral/${model}: ${detail}`);
-          e.fatal = true; throw e;
-        }
-        if (r.status === 400 && b === 0) {
-          const detail = (await r.text().catch(() => '')).slice(0, 200);
-          console.log(`analyze-picks: mistral/${model} HTTP 400 (${detail}), retrying with minimal body`);
-          continue;
-        }
-        if (!r.ok) {
-          const detail = (await r.text().catch(() => '')).slice(0, 200);
-          failures.push(`mistral/${model}: HTTP ${r.status} ${detail}`.trim());
-          console.log(`analyze-picks: mistral/${model} failed: HTTP ${r.status}`, detail);
-          if (r.status === 429) await sleep(4000); // rate limited: brief pause, try next model
-          done = true; continue;
-        }
-        const j = await r.json();
-        const choice = j?.choices?.[0];
-        // content is normally a string; some models return chunk arrays.
-        const raw = choice?.message?.content;
-        const text = Array.isArray(raw) ? raw.map((c) => c?.text || '').join('') : (raw || '');
-        if (!text) {
-          const why = choice?.finish_reason || 'no choice';
-          failures.push(`mistral/${model}: empty response (${why})`);
-          console.log(`analyze-picks: mistral/${model} returned empty response (${why})`);
-          done = true; continue;
-        }
-        if (choice.finish_reason && choice.finish_reason !== 'stop') {
-          console.log(`analyze-picks: mistral/${model} finish_reason=${choice.finish_reason} (response may be truncated)`);
-        }
-        return { text, model: `mistral/${model}`, provider: 'mistral', finishReason: choice.finish_reason };
-      } catch (e) {
-        if (e.fatal) throw e;
-        const why = e.name === 'AbortError' ? `timeout after ${timeoutMs}ms` : String(e.message || e).slice(0, 200);
-        failures.push(`mistral/${model}: ${why}`);
-        console.log(`analyze-picks: mistral/${model} failed: ${why}`);
-        done = true;
-      } finally { clearTimeout(t); }
-    }
-  }
-  throw new Error(`all Mistral models failed [${failures.join(' | ')}]`);
+  const err = new Error(`all Groq models failed [${failures.join(' | ')}]`);
+  err.modelFailures = modelFailures;
+  err.noAttempt = modelFailures.length === 0;
+  throw err;
 }
 
 // Provider state for one analysis run. Gemini first, Groq fallback.
-// Once a provider fails on every model (quota exhausted, overloaded,
-// bad key), it is marked down for the rest of the run so later sections
-// go straight to the other provider instead of re-burning attempts and
-// rate-limit sleeps (run #10 lost related stocks exactly this way).
-function makeProviders(geminiKey, groqKey, mistralKey) {
+// Failures are tracked PER MODEL, not per provider: a model that
+// 404s is dead for the run, a timed-out or rate-limited model cools
+// down and may be retried by a later stage, and the provider as a
+// whole is marked down only on a fatal auth/request error. The old
+// all-or-nothing "down this run" flag meant one bad related-stocks
+// stage silently skipped briefing/keywords/picks without even
+// trying (run #57, 2027-01-02).
+function makeProviders(geminiKey, groqKey) {
+  const fresh = (key) => ({ key: key || null, down: false, deadModels: new Set(), cooldownUntil: new Map() });
   return {
-    gemini: { key: geminiKey || null, down: false },
-    groq: { key: groqKey || null, down: false },
-    mistral: { key: mistralKey || null, down: false },
+    gemini: fresh(geminiKey),
+    groq: fresh(groqKey),
     used: new Set(),       // providers that returned text
     picksUsed: new Set(),  // providers whose picks were applied
+    deadlineAt: null,      // overall AI budget end (set by analyzePicks)
   };
 }
-async function callAI(prompt, providers, timeoutMs = 15000, exclude = []) {
+// How long a failed model rests before a later stage may retry it.
+// 404 = model does not exist for this key: dead for the run.
+// 413 = prompt too large for that model's per-minute bucket: the
+// model may still serve a smaller prompt, so only a brief rest.
+// 429 = wait out Retry-After (TPM refill), default 65s.
+function applyModelFailures(p, modelFailures) {
+  for (const f of modelFailures || []) {
+    if (f.kind === 'http404') p.deadModels.add(f.model);
+    else if (f.kind === 'http429') p.cooldownUntil.set(f.model, Date.now() + (f.retryAfterMs || 65000));
+    else if (f.kind === 'timeout') p.cooldownUntil.set(f.model, Date.now() + 180000);
+    else if (f.kind === 'http413') p.cooldownUntil.set(f.model, Date.now() + 30000);
+    else p.cooldownUntil.set(f.model, Date.now() + 60000);
+  }
+}
+async function callAI(prompt, providers, timeoutMs = 30000, exclude = []) {
   const errors = [];
   let fatalCount = 0; let configured = 0;
-  for (const [name, fn] of [['gemini', callGemini], ['groq', callGroq], ['mistral', callMistral]]) {
+  for (const [name, fn] of [['gemini', callGemini], ['groq', callGroq]]) {
     const p = providers[name];
     if (!p.key) continue;
     configured++;
-    if (p.down) { errors.push(`${name}: skipped (down this run)`); continue; }
+    if (p.down) { errors.push(`${name}: skipped (fatal error earlier this run)`); continue; }
+    const now = Date.now();
+    const resting = [...p.cooldownUntil.entries()].filter(([, until]) => until > now).map(([m]) => m);
+    const skip = [...exclude, ...p.deadModels, ...resting];
+    // Overall budget: never start a provider attempt that cannot
+    // finish inside the run's AI deadline.
+    let attemptTimeout = timeoutMs;
+    if (providers.deadlineAt) {
+      const remaining = providers.deadlineAt - now;
+      if (remaining < 3000) { errors.push(`${name}: skipped (AI time budget exhausted)`); continue; }
+      attemptTimeout = Math.min(timeoutMs, remaining);
+    }
     try {
-      const r = await fn(prompt, p.key, timeoutMs, exclude);
+      const r = await fn(prompt, p.key, attemptTimeout, skip);
       providers.used.add(name);
       return r;
     } catch (e) {
-      p.down = true;
-      if (e.fatal) fatalCount++;
-      errors.push(`${name}: ${String(e.message || e).slice(0, 300)}`);
-      console.log(`analyze-picks: ${name} unavailable for the rest of this run (${String(e.message || e).slice(0, 160)})`);
+      applyModelFailures(p, e.modelFailures);
+      if (e.fatal) { p.down = true; fatalCount++; }
+      errors.push(`${name}: ${e.noAttempt ? 'all models resting/dead this stage' : String(e.message || e).slice(0, 300)}`);
+      console.log(`analyze-picks: ${name} ${e.noAttempt ? 'skipped this stage (all models resting/dead)' : `failed this stage (${String(e.message || e).slice(0, 160)})`}; later stages may retry its other models`);
     }
   }
   const err = new Error(`all AI providers failed [${errors.join(' | ')}]`);
@@ -367,9 +354,13 @@ function lookup(map, byCode, byName, symbol, name) {
 }
 
 async function analyzePicks(data, apiKey, opts = {}) {
-  const timeoutMs = opts.timeoutMs || 15000;
-  const providers = opts.providers || makeProviders(apiKey, opts.groqApiKey, opts.mistralApiKey);
+  const timeoutMs = opts.timeoutMs || 30000;
+  const providers = opts.providers || makeProviders(apiKey, opts.groqApiKey);
   const batchAll = !!opts.batchAll; // api/data.js: one call for all sections (serverless time limit)
+  // Overall AI budget: daily run gets 6 minutes (fetch-data.js allows
+  // the child 7; the workflow job cap is 10), the serverless batched
+  // path keeps its ~30s envelope. Per-model timeouts shrink to fit.
+  if (!providers.deadlineAt) providers.deadlineAt = Date.now() + (opts.budgetMs || (batchAll ? 25000 : 360000));
   const aiCall = opts.callAI || callAI; // 테스트에서 한도 소진 상황 주입용
   const sections = ['krStocks', 'usStocks', 'krEtfs', 'usEtfs'];
   const headlines = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])]
@@ -480,7 +471,7 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
   } catch (e) { console.log('analyze-picks: news summaries skipped:', String(e).slice(0, 200)); }
 
   } catch (e) { console.log('analyze-picks: picks failed, keeping rule picks:', String(e).slice(0, 300)); }
-  if (aiCount > 0) data.picksSource = providers.picksUsed.has('gemini') ? 'gemini' : providers.picksUsed.has('groq') ? 'groq' : 'mistral';
+  if (aiCount > 0) data.picksSource = providers.picksUsed.has('gemini') ? 'gemini' : 'groq';
   return aiCount;
   };
 
@@ -519,11 +510,11 @@ JSON만 출력하세요. 형식: {"krStocks":{"picks":[...]},"usStocks":{"picks"
 // candidate universe (validated in today-keywords.js), observation
 // language only. Returns 1 when applied, 0 when the rule fallback stays.
 async function analyzeKeywords(data, opts = {}) {
-  const timeoutMs = opts.timeoutMs || 15000;
+  const timeoutMs = opts.timeoutMs || 30000;
   const providers = opts.providers || makeProviders(null, null);
   const heads = [...(data.sections?.economy?.items || []), ...(data.sections?.world?.items || [])];
   if (heads.length < 5) return 0;
-  const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
+  const candText = RELATED_UNIVERSE.map((c) => `${c.name}(${c.symbol})[${c.market === 'US' ? '미국,' : ''}${c.themes.join(',')}]`).join('\n');
   const prompt = `당신은 주식 초보자에게 오늘의 경제를 쉽게 설명하는 편집자입니다. 아래 연합뉴스 제목 40개에서 오늘 가장 중요한 경제 키워드 후보를 7~9개 뽑아주세요. 비슷한 주제(예: 원유 가격과 유가 하락 전망)는 하나로 합치고, 연결 종목이 같은 키워드를 따로 만들지 마세요. 최종 카드 5~7개가 되도록 서로 다른 주제로 고르세요.
 규칙:
 - 키워드는 짧은 명사구로 쓰세요. 예: 반도체, 금리 인하, 원전 수출, 관세. 인사·행사 같은 경제와 무관한 제목은 무시하세요.
@@ -562,7 +553,7 @@ function validBriefing(parsed) {
 }
 
 async function analyzeBriefing(data, opts = {}) {
-  const timeoutMs = opts.timeoutMs || 15000;
+  const timeoutMs = opts.timeoutMs || 30000;
   const providers = opts.providers || makeProviders(null, null);
   const ctx = (data.marketContext || [])
     .map((i) => `- ${i.label}: ${i.prefix || ''}${i.value}${i.suffix || ''} (전일대비 ${i.changePct == null ? '확인 불가' : i.changePct + '%'})`)
@@ -678,9 +669,9 @@ function applyRelated(data, aiItems, key, offset = 0) {
 }
 
 async function analyzeRelated(data, apiKey, opts = {}) {
-  const timeoutMs = opts.timeoutMs || 15000;
-  const providers = opts.providers || makeProviders(apiKey, opts.groqApiKey, opts.mistralApiKey);
-  const candText = RELATED_UNIVERSE.map((c) => `- ${c.name} (${c.symbol}) [${c.market === 'US' ? '미국, ' : ''}${c.themes.join(', ')}]`).join('\n');
+  const timeoutMs = opts.timeoutMs || 30000;
+  const providers = opts.providers || makeProviders(apiKey, opts.groqApiKey);
+  const candText = RELATED_UNIVERSE.map((c) => `${c.name}(${c.symbol})[${c.market === 'US' ? '미국,' : ''}${c.themes.join(',')}]`).join('\n');
   // Every headline must get exactly 3 picks (2026-12-12 user request;
   // the earlier 1-3 prompt made the model return just 1 for almost
   // every headline): strongest direct link first, then further
@@ -801,13 +792,12 @@ async function main() {
   const outPath = process.argv[2] || 'public/data.json';
   const apiKey = process.env.GEMINI_API_KEY;
   const groqApiKey = process.env.GROQ_API_KEY;
-  const mistralApiKey = process.env.MISTRAL_API_KEY;
-  if (!apiKey && !groqApiKey && !mistralApiKey) { console.log('analyze-picks: no GEMINI_API_KEY, GROQ_API_KEY or MISTRAL_API_KEY, keeping rule-based picks'); return; }
+  if (!apiKey && !groqApiKey) { console.log('analyze-picks: no GEMINI_API_KEY or GROQ_API_KEY, keeping rule-based picks'); return; }
   let data;
   try { data = JSON.parse(fs.readFileSync(outPath, 'utf8')); }
   catch (e) { console.error('analyze-picks: cannot read', outPath, String(e)); return; } // exit 0: keep existing file
   try {
-    const n = await analyzePicks(data, apiKey, { groqApiKey, mistralApiKey });
+    const n = await analyzePicks(data, apiKey, { groqApiKey });
     if (n > 0) { fs.writeFileSync(outPath, JSON.stringify(data, null, 2)); console.log(`analyze-picks: wrote ${outPath} with ${n} AI items (picks + related stocks)`); }
     else console.log('analyze-picks: AI returned no usable picks, keeping rule-based picks');
   } catch (e) {
@@ -816,4 +806,4 @@ async function main() {
   }
 }
 if (require.main === module) main();
-module.exports = { analyzePicks, analyzeRelated, analyzeBriefing, analyzeKeywords, validBriefing, applyRelated, extractJson, MODELS, GROQ_MODELS, MISTRAL_MODELS, makeProviders, callAI, callMistral };
+module.exports = { analyzePicks, analyzeRelated, analyzeBriefing, analyzeKeywords, validBriefing, applyRelated, extractJson, MODELS, GROQ_MODELS, makeProviders, callAI };
