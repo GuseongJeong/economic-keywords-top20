@@ -235,11 +235,13 @@ function ruleKeywords(data) {
     for (const h of t.matched) for (const s of (h.relatedStocks || [])) {
       const cand = lookupStock(s.symbol, s.name);
       if (!cand) continue;
-      // 기본 삼총사(삼성전자·SK하이닉스·현대차)는 테마와 맞을 때만:
-      // 규칙 관련주가 기본값으로 반복되는 걸 키워드 카드까지 끌고 오지 않아요.
-      const isDefault = ['005930.KS', '000660.KS', '005380.KS'].includes(cand.symbol);
+      // 근거 문장 없이 기사에서 집계된 종목은 키워드 테마와 맞을 때만:
+      // NAVER처럼 여러 기사에 반복되는 기본 관련주가 미국 정책·금융·
+      // 에너지 카드 맨 앞까지 끌려오는 걸 막아요. AI처럼 테마가 맞는
+      // 카드에서는 그대로 남고, 빈자리는 아래 테마 종목으로 채웁니다.
       const themeHit = cand.themes.some((th) => themeWords0.includes(th) || t.terms.includes(th));
-      if (isDefault && !themeHit && !s.why) continue;
+      const isThemeStock = (THEME_STOCKS[t.keyword] || []).includes(cand.symbol);
+      if (!themeHit && !isThemeStock && !s.why) continue;
       const cur = freq.get(cand.symbol) || { cand, n: 0, why: s.why };
       cur.n++; if (!cur.why && s.why) cur.why = s.why;
       freq.set(cand.symbol, cur);
