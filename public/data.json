@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-02T03:29:22.039Z",
-  "generatedAtKST": "2027-01-02 12:29:35 KST",
-  "picksSource": "rule",
+  "generatedAt": "2027-01-02T06:22:38.699Z",
+  "generatedAtKST": "2027-01-02 15:22:53 KST",
+  "picksSource": "gemini",
   "sources": {
     "stocks": "네이버 증권 (국내주식·ETF) / Yahoo Finance (해외주식·ETF)",
     "news": "연합뉴스 RSS (yna.co.kr/rss/economy.xml, international.xml)",
@@ -438,6 +438,7 @@
         {
           "symbol": "207940.KS",
           "name": "삼성바이오로직스",
+          "englishName": "삼성바이오로직스",
           "price": 1588000,
           "changePct": 8.25,
           "volume": 116231,
@@ -454,14 +455,20 @@
             "doubleBuy": true,
             "doubleSell": false
           },
-          "score": 89,
+          "score": 85,
           "tags": [
-            "상승 모멘텀",
-            "거래량 급증"
+            "뉴스 재료",
+            "상승 모멘텀"
           ],
-          "reason": "삼성바이오로직스은(는) 전일 대비 +8.25%이며, 거래량은 평균 대비 1.87배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "단기 급등 후 차익 매물이 나올 수 있어 변동성이 큽니다. 분할 접근과 손절 기준을 미리 정하세요.",
-          "relatedNews": []
+          "reason": "새해 JP모건 출격 등 K바이오 글로벌 확장 기대감이 반영되었습니다.",
+          "risk": "바이오 섹터 특유의 높은 변동성과 수급 이탈 가능성에 유의해야 합니다.",
+          "relatedNews": [
+            {
+              "title": "[바이오사이언스] K바이오, 새해 JP모건 출격…글로벌 확장 승부수",
+              "link": "https://www.yna.co.kr/view/AKR20261231085600017"
+            }
+          ],
+          "ai": true
         },
         {
           "symbol": "068270.KS",
@@ -1265,6 +1272,7 @@
         {
           "symbol": "TSLA",
           "name": "테슬라",
+          "englishName": "Tesla, Inc.",
           "price": 390,
           "changePct": 0.63,
           "volume": 24078697,
@@ -1272,19 +1280,14 @@
           "marketCap": 1541536071361,
           "tradingValue": 9390451043,
           "currency": "USD",
-          "score": 64,
+          "score": 65,
           "tags": [
-            "뉴스 재료"
+            "상승 모멘텀"
           ],
-          "reason": "테슬라은(는) 전일 대비 +0.63%이며, 거래량은 평균 대비 0.98배입니다. 관련 뉴스: 테슬라, 모델Y·모델3 가격 최대 170만원 기습 인상",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": [
-            {
-              "title": "테슬라, 모델Y·모델3 가격 최대 170만원 기습 인상",
-              "link": "https://www.yna.co.kr/view/AKR20270101065500003",
-              "pubDate": "Fri, 1 Jan 2027 19:48:43 +0900"
-            }
-          ]
+          "reason": "전일 소폭 상승 마감하며 상대적으로 안정적인 흐름을 보였습니다.",
+          "risk": "중동 사태 등 거시경제 불안 요인이 지속될 경우 추가적인 상승이 제한될 수 있습니다.",
+          "relatedNews": [],
+          "ai": true
         },
         {
           "symbol": "NFLX",
@@ -1884,6 +1887,37 @@
       ],
       "picks": [
         {
+          "symbol": "114800.KS",
+          "name": "KODEX 인버스",
+          "englishName": "KODEX 인버스",
+          "price": 1253,
+          "changePct": 1.87,
+          "volume": 351062252,
+          "avgVolume": 920958989,
+          "marketCap": 900781700000,
+          "tradingValue": 441074000000,
+          "currency": "KRW",
+          "score": 85,
+          "tags": [
+            "세계 동향",
+            "뉴스 재료",
+            "상승 모멘텀"
+          ],
+          "reason": "미국의 이란 공격 재개 등 중동 지정학적 리스크로 인한 증시 하락 가능성",
+          "risk": "지정학적 긴장이 완화되거나 증시가 급반등할 경우 큰 폭의 손실을 볼 수 있습니다.",
+          "relatedNews": [
+            {
+              "title": "[美 이란공격 재개] '모든 폭탄의 어머니' 초대형 비핵폭탄 투하(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20270102032551071"
+            },
+            {
+              "title": "[美 이란공격 재개] 미군 \"장대한 분노 작전 재개\"…초대형폭탄 투하 확인",
+              "link": "https://www.yna.co.kr/view/AKR20270102048100009"
+            }
+          ],
+          "ai": true
+        },
+        {
           "symbol": "305540.KS",
           "name": "TIGER 2차전지TOP10",
           "price": 17275,
@@ -1935,24 +1969,6 @@
             "상승 모멘텀"
           ],
           "reason": "KODEX 코스닥150은(는) 전일 대비 +2.65%이며, 거래량은 평균 대비 1.25배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
-          "symbol": "114800.KS",
-          "name": "KODEX 인버스",
-          "price": 1253,
-          "changePct": 1.87,
-          "volume": 351062252,
-          "avgVolume": 920958989,
-          "marketCap": 900781700000,
-          "tradingValue": 441074000000,
-          "currency": "KRW",
-          "score": 66,
-          "tags": [
-            "관심 종목"
-          ],
-          "reason": "KODEX 인버스은(는) 전일 대비 +1.87%이며, 거래량은 평균 대비 0.38배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
           "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
           "relatedNews": []
         },
@@ -2532,26 +2548,9 @@
       ],
       "picks": [
         {
-          "symbol": "IBIT",
-          "name": "iShares Bitcoin Trust",
-          "price": 28,
-          "changePct": 2.05,
-          "volume": 59510718,
-          "avgVolume": 56205411,
-          "marketCap": 34665640800,
-          "tradingValue": 1657968603,
-          "currency": "USD",
-          "score": 68,
-          "tags": [
-            "상승 모멘텀"
-          ],
-          "reason": "iShares Bitcoin Trust은(는) 전일 대비 +2.05%이며, 거래량은 평균 대비 1.06배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
-        },
-        {
           "symbol": "GLD",
           "name": "SPDR Gold",
+          "englishName": "SPDR Gold Shares",
           "price": 327,
           "changePct": 1.44,
           "volume": 6111745,
@@ -2559,13 +2558,54 @@
           "marketCap": 118788192000,
           "tradingValue": 1997807206,
           "currency": "USD",
-          "score": 64,
+          "score": 85,
           "tags": [
-            "관심 종목"
+            "세계 동향",
+            "상승 모멘텀"
           ],
-          "reason": "SPDR Gold은(는) 전일 대비 +1.44%이며, 거래량은 평균 대비 0.93배입니다. 관련 뉴스는 헤드라인에서 직접 확인된 것이 없어, 테마·수급 흐름 위주로 봐야 합니다.",
-          "risk": "뉴스 재료가 소멸하거나 시장 전체가 흔들리면 함께 떨어질 수 있습니다. 비중 조절이 필요합니다.",
-          "relatedNews": []
+          "reason": "미국의 이란 공격 재개 및 중동 전면 확전 우려로 안전자산 선호가 커져 ",
+          "risk": "지정학적 갈등의 급격한 완화나 차익실현 매물 출회 시 가격이 빠르게 조정을 받을 수 있습니다.",
+          "relatedNews": [
+            {
+              "title": "[美 이란공격 재개] '모든 폭탄의 어머니' 초대형 비핵폭탄 투하(종합)",
+              "link": "https://www.yna.co.kr/view/AKR20270102032551071"
+            },
+            {
+              "title": "[美 이란공격 재개] 이란, 중동 곳곳에 대대적 보복…8개월여만 전면 확전",
+              "link": "https://www.yna.co.kr/view/AKR20270102046300079"
+            }
+          ],
+          "ai": true
+        },
+        {
+          "symbol": "IBIT",
+          "name": "iShares Bitcoin Trust",
+          "englishName": "iShares Bitcoin Trust ETF",
+          "price": 28,
+          "changePct": 2.05,
+          "volume": 59510718,
+          "avgVolume": 56205411,
+          "marketCap": 34665640800,
+          "tradingValue": 1657968603,
+          "currency": "USD",
+          "score": 75,
+          "tags": [
+            "거래량 급증",
+            "테마주"
+          ],
+          "reason": "평균 거래량을 상회하는 활발한 거래 속에서 전일 상승세를 기록하며 주목받",
+          "risk": "뉴스 헤드라인에서 언급된 코인 한파 및 거래소 침체 분위기가 지속될 경우 하락 반전할 위험이 있습니다.",
+          "relatedNews": [
+            {
+              "title": "[코인프리즘] 코인 한파 속 거래 판도 변화…비트코인·이더리움 희비",
+              "link": "https://www.yna.co.kr/view/AKR20270101054400002"
+            },
+            {
+              "title": "[코인인사이트] 거래도 상담도 멈췄다…'개점휴업' 코인 거래소",
+              "link": "https://www.yna.co.kr/view/AKR20270101059600002"
+            }
+          ],
+          "ai": true
         },
         {
           "symbol": "TLT",
@@ -5611,6 +5651,55 @@
       "title": "오늘의 경제키워드",
       "items": [
         {
+          "title": "[코인프리즘] 코인 한파 속 거래 판도 변화…비트코인·이더리움 희비",
+          "link": "https://www.yna.co.kr/view/AKR20270101054400002",
+          "pubDate": "Sat, 2 Jan 2027 13:00:01 +0900",
+          "relatedVideos": [
+            {
+              "title": "비트코인 또 손절했어요..",
+              "channel": "퇴근후차트",
+              "description": "비트코인 #비트코인단타 #코인단타 #코인장투 #비트코인하는법 #비트코인선물거래 #비트코인선물 #코인선물거래 #코인선물.",
+              "videoId": "0N1ScsJ8j8E",
+              "thumbnail": "https://i.ytimg.com/vi/0N1ScsJ8j8E/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=0N1ScsJ8j8E"
+            },
+            {
+              "title": "비트코인 기다리던 51K 뚫기 쉽지않다?! (feat. 30억 트레이더가 본 위아래 유동성)",
+              "channel": "코인깡패",
+              "description": "코깡의 트레이더 아지트 (공부방) - https://cryptomagz.co.kr/boards/QxBtX1WuHlKRylbKLopF/ggrUqAKsck3IstYL3EJ9?rc=cg ...",
+              "videoId": "NYejT0qF8r0",
+              "thumbnail": "https://i.ytimg.com/vi/NYejT0qF8r0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=NYejT0qF8r0"
+            },
+            {
+              "title": "비트코인 조만간 반전이 일어납니다",
+              "channel": "코미남 - 코인에 미친 남자",
+              "description": "무료 텔레그램방 입장 https://t.me/BIT_DTR 멤버십 가입 링크 (월 54000원) ...",
+              "videoId": "us_9y1gpUxM",
+              "thumbnail": "https://i.ytimg.com/vi/us_9y1gpUxM/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=us_9y1gpUxM"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
+            },
+            {
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
+            }
+          ],
+          "summary": "코인 한파 속 거래 판도가 변화하며 비트코인과 이더리움의 희비가 엇갈렸다"
+        },
+        {
           "title": "[마켓노트] 비정상의 정상화는 물가에서 시작된다",
           "link": "https://www.yna.co.kr/view/AKR20261230061100980",
           "pubDate": "Sat, 2 Jan 2027 10:30:03 +0900",
@@ -5644,28 +5733,20 @@
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 물가 영향 직접"
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 수출·환율 변동에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "NVDA",
-              "name": "엔비디아",
-              "changePct": -1.33,
-              "price": 135,
-              "currency": "USD",
-              "why": "간접 영향: AI·반도체 수요 증가"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "물가 안정을 통해 비정상을 정상화해야 한다는 마켓노트 의견이 제기됐다."
         },
         {
           "title": "[마이더스] 법인 대표의 1월…개정 세법으로 점검할 3가지",
@@ -5691,22 +5772,22 @@
           ],
           "relatedStocks": [
             {
-              "symbol": "005830.KS",
-              "name": "DB손해보험",
-              "changePct": -0.34,
-              "currency": "KRW",
-              "why": "간접 영향: 금융규제 변화에 민감",
-              "price": 177600
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
             },
             {
-              "symbol": "JPM",
-              "name": "JP모건",
-              "changePct": -0.95,
-              "price": 305,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 금융정책 반영"
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "법인 대표들이 개정 세법에 맞춰 1월에 점검해야 할 3가지 사항이다."
         },
         {
           "title": "[연합뉴스 이 시각 헤드라인] - 10:30",
@@ -5714,56 +5795,48 @@
           "pubDate": "Sat, 2 Jan 2027 10:30:00 +0900",
           "relatedVideos": [
             {
-              "title": "30/10 Pomodoro Method | Brown Noise for ADHD🎧 • Study With Me 2.5 Hours 🤎🍅",
-              "channel": "TicTac Cat",
-              "description": "No Music Bell Only | 2.5 Hour Study With Me for Deep Focus 30/10 Focus Loop [ 4 Rounds • Bell Only • Music-Free] Lock in ...",
-              "videoId": "UQFUsTObc2E",
-              "thumbnail": "https://i.ytimg.com/vi/UQFUsTObc2E/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=UQFUsTObc2E"
+              "title": "10-30 ft. Boi Weekend You Get Tattoo (Official Video)",
+              "channel": "Mattz Records",
+              "description": "This song is about being satisfied with who you are and not looking down on others regardless your condition, status or ...",
+              "videoId": "UB8tSYMeHMI",
+              "thumbnail": "https://i.ytimg.com/vi/UB8tSYMeHMI/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=UB8tSYMeHMI"
             },
             {
-              "title": "Քոչարների արտասովոր ընտանիքը. հայրս չէր սիրում, երբ խաղում էինք | Ռուբեն Քոչար | 10:30 Talks #61",
-              "channel": "10:30 Talks",
-              "description": "Այսօր Լիլ Արամին հյուրընկալել է կինոռեժիսոր, սցենարիստ, նկարիչ և ...",
-              "videoId": "1DZUzoV3BIA",
-              "thumbnail": "https://i.ytimg.com/vi/1DZUzoV3BIA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=1DZUzoV3BIA"
+              "title": "陶喆 David Tao – 飛機場的10:30 Airport In 10:30 (官方完整版MV)",
+              "channel": "Timeless Music",
+              "description": "收錄於陶喆David Tao / 陶喆同名專輯David Tao 1997年12月06日發行[ ♬ 數位收聽& 實體購買] https://TWBC.lnk.to/DavidTao_DT ...",
+              "videoId": "GurozK-HRTw",
+              "thumbnail": "https://i.ytimg.com/vi/GurozK-HRTw/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=GurozK-HRTw"
             },
             {
-              "title": "30/10 Pomodoro Timer with Brown Noise 🎧 2-Hour Study with Me for Deep Focus & ADHD ✨",
-              "channel": "Timer Palette",
-              "description": "Work in 30-minute focus sessions with 10-minute breaks, accompanied by brown noise to help you concentrate. Repeat this ...",
-              "videoId": "2MHFeJBORyA",
-              "thumbnail": "https://i.ytimg.com/vi/2MHFeJBORyA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=2MHFeJBORyA"
+              "title": "10:30",
+              "channel": "MIG",
+              "description": "Provided to YouTube by TuneCore 10:30 · Mig 10:30 ℗ 2026 Mig Released on: 2026-03-27 Rap: Mig Composer Lyricist: Mig ...",
+              "videoId": "WcrdA_qohm8",
+              "thumbnail": "https://i.ytimg.com/vi/WcrdA_qohm8/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=WcrdA_qohm8"
             }
           ],
           "relatedStocks": [
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 물가 변동 직접"
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 증권시장 변동성에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": -1.05,
-              "price": 457,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅테크 수요 증가"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "연합뉴스 오전 10시 30분 기준 주요 헤드라인 뉴스이다."
         },
         {
           "title": "[바이오사이언스] K바이오, 새해 JP모건 출격…글로벌 확장 승부수",
@@ -5797,30 +5870,17 @@
           ],
           "relatedStocks": [
             {
+              "symbol": "068270.KS",
+              "name": "셀트리온",
+              "changePct": 3.34
+            },
+            {
               "symbol": "207940.KS",
               "name": "삼성바이오로직스",
-              "changePct": 8.25,
-              "price": 1588000,
-              "currency": "KRW",
-              "why": "삼성바이오로직스 JP모건 출격 직접"
-            },
-            {
-              "symbol": "000100.KS",
-              "name": "유한양행",
-              "changePct": 2.5,
-              "currency": "KRW",
-              "why": "간접 영향: 바이오제약 시장 확대에 민감",
-              "price": 77800
-            },
-            {
-              "symbol": "JPM",
-              "name": "JP모건",
-              "changePct": -0.95,
-              "price": 305,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 금융수요 증가"
+              "changePct": 8.25
             }
-          ]
+          ],
+          "summary": "K바이오가 새해 JP모건에 출격해 글로벌 확장을 위한 승부수를 던진다."
         },
         {
           "title": "호남 반도체산단 북측에 44만평 규모 배후도시 구상",
@@ -5828,56 +5888,48 @@
           "pubDate": "Sat, 2 Jan 2027 09:03:01 +0900",
           "relatedVideos": [
             {
-              "title": "반도체 산단 판 커졌다…호남에 무슨 일이",
-              "channel": "서울경제TV",
-              "description": "본 방송은 12월 16일 촬영하였습니다. 시청에 참고하시길 바랍니다. #호남반도체 #반도체국가산단 #438만평 #광주전남 #반도체메가 ...",
-              "videoId": "9YDm27rRxx8",
-              "thumbnail": "https://i.ytimg.com/vi/9YDm27rRxx8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=9YDm27rRxx8"
-            },
-            {
-              "title": "규모 커지는 호남권 반도체 산단…팹 늘어나나? / KBS 2026.12.15.",
-              "channel": "KBS NEWS 전남광주",
-              "description": "[앵커] 호남권 반도체 산업단지의 규모가 당초 예정보다 배 가까이 커질 것으로 보입니다. 기존 계획인 4기보다 더 많은 반도체 공장이 ...",
-              "videoId": "QXEZex248ao",
-              "thumbnail": "https://i.ytimg.com/vi/QXEZex248ao/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=QXEZex248ao"
-            },
-            {
               "title": "호남 반도체산단 438만평, 그런데 공장은 왜 4기 그대로일까",
               "channel": "WISEKEY. 와이즈키",
               "description": "호남권 반도체 국가산업단지가 15일 국무회의 의결로 438만평으로 커졌습니다. 지난 7월 후보지보다 188만평이 늘었지만 우선 추진 ...",
               "videoId": "UUByEwG2gdw",
               "thumbnail": "https://i.ytimg.com/vi/UUByEwG2gdw/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=UUByEwG2gdw"
+            },
+            {
+              "title": "'주택도 다 해줄게'라더니…44만 평 배후도시, 가구 수는 '미정'",
+              "channel": "한입이슈",
+              "description": "예타 면제, 이대로 괜찮을까요? 여러분의 의견을 댓글로 남겨주세요! #호남반도체 #예타면제 #한입이슈 #Shorts 호남권 반도체 첨단 ...",
+              "videoId": "D6twpqfJ4eY",
+              "thumbnail": "https://i.ytimg.com/vi/D6twpqfJ4eY/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=D6twpqfJ4eY"
+            },
+            {
+              "title": "호남 반도체 배후도시 44만 평, 집 지을 땅은 19만 평입니다",
+              "channel": "JoyLab Research | 50+ 주식공부",
+              "description": "호남 반도체 산단 북쪽에 44만 평 배후도시를 만드는 구상이 공개됐습니다. 그중 집 지을 땅은 19만 평입니다. 공장은 2030년에 ...",
+              "videoId": "cOuBTf5-S7Y",
+              "thumbnail": "https://i.ytimg.com/vi/cOuBTf5-S7Y/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=cOuBTf5-S7Y"
             }
           ],
           "relatedStocks": [
             {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
+            },
+            {
               "symbol": "000660.KS",
               "name": "SK하이닉스",
-              "changePct": -2.42,
-              "price": 1129000,
-              "currency": "KRW",
-              "why": "SK하이닉스 반도체산단 직접"
+              "changePct": -2.42
             },
             {
-              "symbol": "000990.KS",
-              "name": "DB하이텍",
-              "changePct": -0.79,
-              "currency": "KRW",
-              "why": "간접 영향: 반도체 공급망 확대에 민감",
-              "price": 74900
-            },
-            {
-              "symbol": "TSM",
-              "name": "TSMC",
-              "changePct": -0.67,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 반도체 수요 증가",
-              "price": 339
+              "symbol": "042700.KS",
+              "name": "한미반도체",
+              "changePct": -1.16
             }
-          ]
+          ],
+          "summary": "호남 반도체산단 북측에 44만평 규모의 배후도시 구상이 마련됐다."
         },
         {
           "title": "'나의 아저씨' 수록곡 작곡가 \"다른 OST가 표절\" 주장 소송 패소",
@@ -5893,48 +5945,40 @@
               "url": "https://www.youtube.com/watch?v=A9FbBgXnMFM"
             },
             {
-              "title": "\"아무것도 아니야\"가 16부작을 구원한 이유 | 《나의 아저씨》 전편 해석",
-              "channel": "짝퉁다니엘의 드라마",
-              "description": "\"이지안과 박동훈은 사랑이었을까요, 구원이었을까요?\" 16부작 《나의 아저씨》를 관통하는 한 문장, \"아무것도 아니야\". 이 말이 왜 ...",
-              "videoId": "_rYO4ns9gPs",
-              "thumbnail": "https://i.ytimg.com/vi/_rYO4ns9gPs/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=_rYO4ns9gPs"
-            },
-            {
               "title": "나의아저씨 \"어른\" KBS 당신이 소원을 말하면 \"어린 날\" 곡의 코드진행 분위기가 매우 유사합니다.",
               "channel": "Sound T",
               "description": "너무나도 티가 나는 레퍼런스 2022년 8월에도 열심히 베낍니다. 관련소식 https://www.dailian.co.kr/news/view/1146563/?sc=Naver.",
               "videoId": "IM_3fsGqJnc",
               "thumbnail": "https://i.ytimg.com/vi/IM_3fsGqJnc/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=IM_3fsGqJnc"
+            },
+            {
+              "title": "\"아무것도 아니야\"가 16부작을 구원한 이유 | 《나의 아저씨》 전편 해석",
+              "channel": "짝퉁다니엘의 드라마",
+              "description": "\"이지안과 박동훈은 사랑이었을까요, 구원이었을까요?\" 16부작 《나의 아저씨》를 관통하는 한 문장, \"아무것도 아니야\". 이 말이 왜 ...",
+              "videoId": "_rYO4ns9gPs",
+              "thumbnail": "https://i.ytimg.com/vi/_rYO4ns9gPs/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=_rYO4ns9gPs"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "035720.KS",
-              "name": "카카오",
-              "changePct": 0.96,
-              "currency": "KRW",
-              "why": "카카오 음악 플랫폼 직접",
-              "price": 31650
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
             },
             {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": -1.52,
-              "price": 155300,
-              "currency": "KRW",
-              "why": "간접 영향: AI·인터넷 서비스 수요에 민감"
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": -0.78,
-              "price": 337,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 엔터테인먼트 수요"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "'나의 아저씨' 수록곡 작곡가가 다른 OST가 표절이라며 낸 소송에서 패"
         },
         {
           "title": "[코인인사이트] 거래도 상담도 멈췄다…'개점휴업' 코인 거래소",
@@ -5942,48 +5986,48 @@
           "pubDate": "Sat, 2 Jan 2027 09:00:01 +0900",
           "relatedVideos": [
             {
-              "title": "쇼킹부동산 - 부동산 멈췄다! 1억 하락 아파트 단지도 등장!",
-              "channel": "쇼킹부동산",
-              "description": "[쇼킹부동산] 부동산 멈췄다! 1억 하락 아파트 단지도 등장! - 현재 부동산 시장 상황 정리와 향후 전망 - 한국부동산원 통계 분석 및 주요 ...",
-              "videoId": "A1MWxSxe-E0",
-              "thumbnail": "https://i.ytimg.com/vi/A1MWxSxe-E0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=A1MWxSxe-E0"
+              "title": "거래도 가격도 모두 멈췄다.. 부동산 국가 비상 사태!",
+              "channel": "정창래의 부동산 성공투자",
+              "description": "00:00 부동산 분위기 심상치 않다 01:03 부동산 국가 비상 사태? 02:45 작년과 똑같은 부동산 시장 상황 04:23 전세와 금리 변수가 ...",
+              "videoId": "lqJ3za7rxtU",
+              "thumbnail": "https://i.ytimg.com/vi/lqJ3za7rxtU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=lqJ3za7rxtU"
             },
             {
-              "title": "재무팀이 5,500만 원 출장비 대납을 요구하자 유럽 컨소시엄 회담을 연기했다… 진실을 안 회장님이 경악하며 그 자리에서 재무팀 18명 전원을 퇴출시켰다",
-              "channel": "직장인 사이다",
-              "description": "직장인 사이다 #직장 드라마 #직장인 이야기 공식 특별 승인 공문이 없는 한, 단 일 원도 송금하지 않겠습니다.” 3000억 원 유럽 계약을 ...",
-              "videoId": "QAACdFKO7l0",
-              "thumbnail": "https://i.ytimg.com/vi/QAACdFKO7l0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=QAACdFKO7l0"
+              "title": "금값 3,600달러 붕괴… 일본은 금 거래까지 멈췄다",
+              "channel": "제이디(JD)의 금은보석",
+              "description": "네이버 예약 https://m.site.naver.com/1hUv8 ━━━━━━━━━━━━━━━ 대구 동성로 정일품보석 박대표 (삼성금거래소 ...",
+              "videoId": "Muono-7TFG8",
+              "thumbnail": "https://i.ytimg.com/vi/Muono-7TFG8/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Muono-7TFG8"
             },
             {
-              "title": "\"줄 서서 오던 곳인데\" 폐업 간판만 남은 국내 겨울 여행지 몰락 TOP7",
-              "channel": "경제상담소",
-              "description": "겨울여행 #스키장 #눈축제 #온천 #국내여행 한때 겨울 손님으로 발 디딜 틈 없던 국내 여행지 일곱 곳, 그 많던 손님은 어디로 갔을까요 ...",
-              "videoId": "d4ZgoshSvck",
-              "thumbnail": "https://i.ytimg.com/vi/d4ZgoshSvck/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=d4ZgoshSvck"
+              "title": "해커도 12만 2,300개 담은 이더리움, 털린 날 저점 21시간째 안 내줬다｜바이낸스는 남은 몫 시장에서 산다 [이더리움 10월 31일 시황]",
+              "channel": "차트 지니어스",
+              "description": "디파이 시장도 멈췄다 https://mobile.newsis.com/view_amp.html?ar_id=NISX20261030_0003847944 - 바이낸스 공지 (2026.10.31) ...",
+              "videoId": "QYofALIQWWE",
+              "thumbnail": "https://i.ytimg.com/vi/QYofALIQWWE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=QYofALIQWWE"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005830.KS",
-              "name": "DB손해보험",
-              "changePct": -0.34,
-              "currency": "KRW",
-              "why": "간접 영향: 금융규제 변화에 민감",
-              "price": 177600
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
             },
             {
-              "symbol": "BAC",
-              "name": "뱅크오브아메리카",
-              "changePct": -0.45,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 금융정책 반영",
-              "price": 46
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "거래와 상담이 멈춰 서며 코인 거래소가 개점휴업 상태에 빠졌다."
         },
         {
           "title": "지역화폐 '양평통보' 인센티브 8→11% 인상",
@@ -6019,28 +6063,20 @@
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 지역화폐 영향 직접"
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 소비·지역경제 변동에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "WMT",
-              "name": "월마트",
-              "changePct": -0.07,
-              "price": 123,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 소비재 수요"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "양평군이 지역화폐 '양평통보'의 인센티브를 8%에서 11%로 인상했다."
         },
         {
           "title": "[신간] 일상의 언어로 쓴 경제 에세이…'경제가 이렇게 쉬웠어요?'",
@@ -6048,12 +6084,12 @@
           "pubDate": "Sat, 2 Jan 2027 08:00:05 +0900",
           "relatedVideos": [
             {
-              "title": "새해부터 또 열심히 살아야 할까｜우리가 놓치고 살아온 세 가지",
-              "channel": "이교수의 책과 사람",
-              "description": "열심히 살수록 행복해지고 있을까요? 2027년 첫 방송에서 이현정 교수가 『길 잃기 안내서』(리베카 솔닛), 『아무것도 하지 않는 ...",
-              "videoId": "XAEt8f7tqn8",
-              "thumbnail": "https://i.ytimg.com/vi/XAEt8f7tqn8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=XAEt8f7tqn8"
+              "title": "✨에세이스트 정여울 작가의 일상을 빛나게 만드는 에세이 수업 l 정여울의 에세이 글쓰기 수업",
+              "channel": "MKYU Official",
+              "description": "요즘 일상의 기쁨, 어디서 찾고 계시나요? [끝까지 쓰는 용기], [그때 알았더라면 좋았던 것들]의 정여울 작가는 일상의 기쁨을 찾아가는 ...",
+              "videoId": "7fpATN79NPE",
+              "thumbnail": "https://i.ytimg.com/vi/7fpATN79NPE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=7fpATN79NPE"
             },
             {
               "title": "베스트셀러 경제/경영 \"자본주의 시대에서 살아남기 위한 최소한의 경제 공부\"",
@@ -6064,40 +6100,32 @@
               "url": "https://www.youtube.com/watch?v=Vrau_d53VZY"
             },
             {
-              "title": "이한상 교수의 경영의 언어: 일등신문이라는 조선일보, 괜찮은 기사, 읽을거리도 풍부하지만 경제 사설은 엉터리투성이 — 앤트로픽과 '황금주' 사설",
-              "channel": "경영의 언어: The Language of Business",
-              "description": "조선일보는 2026년 10월 29일 사설에서 앤트로픽 창업자들의 '황금주'를 부러워하며 \"경영권 보호는 제도보다 기업가에 대한 신뢰 ...",
-              "videoId": "7PVk4DF3sVA",
-              "thumbnail": "https://i.ytimg.com/vi/7PVk4DF3sVA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=7PVk4DF3sVA"
+              "title": "새해부터 또 열심히 살아야 할까｜우리가 놓치고 살아온 세 가지",
+              "channel": "이교수의 책과 사람",
+              "description": "이현정 교수와 함께 읽는 온라인 독서모임 「북클럽 조이」, 1월 10일(일) 저녁 8시 『광장』으로 시작합니다 ...",
+              "videoId": "XAEt8f7tqn8",
+              "thumbnail": "https://i.ytimg.com/vi/XAEt8f7tqn8/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=XAEt8f7tqn8"
             }
           ],
           "relatedStocks": [
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 경제 에세이 직접"
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 증권시장 변동성에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": -1.05,
-              "price": 457,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅테크 수요"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "일상의 언어로 쓴 경제 에세이 신간 '경제가 이렇게 쉬웠어요?'가 출간됐"
         },
         {
           "title": "[다음주 경제] 수출 호황에 외환보유액 4천500억달러 넘었나",
@@ -6121,40 +6149,32 @@
               "url": "https://www.youtube.com/watch?v=aEvdI7-MQ6E"
             },
             {
-              "title": "[🔴이슈] 지난해 수출 1조 1,931억 달러로 역대 최대…세계 4위 전망/2027년 1월 2일(토)/KBS",
+              "title": "지난해 수출 1조 1,931억 달러로 역대 최대…세계 4위 전망 / KBS 2027.01.01.",
               "channel": "KBS News",
               "description": "지난해 우리나라 수출이 1조 2천억 달러에 육박하며 역대 최대를 기록했습니다. 반도체 호황에 힘입어 우리나라 수출 순위도 중국과 ...",
-              "videoId": "fu1I_AVsBTQ",
-              "thumbnail": "https://i.ytimg.com/vi/fu1I_AVsBTQ/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=fu1I_AVsBTQ"
+              "videoId": "qHwSsZ8v2f0",
+              "thumbnail": "https://i.ytimg.com/vi/qHwSsZ8v2f0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=qHwSsZ8v2f0"
             }
           ],
           "relatedStocks": [
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 수출 호황 직접"
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 환율·외환보유액 변동에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "TSLA",
-              "name": "테슬라",
-              "changePct": 0.63,
-              "price": 390,
-              "currency": "USD",
-              "why": "간접 영향: 전기차 수요 증가"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "다음 주 경제 지표로 수출 호황에 따른 외환보유액 4천500억달러 돌파 "
         },
         {
           "title": "경남도, 새해 노인 일자리 8만4천개 공급…작년보다 9천개 늘려",
@@ -6190,28 +6210,20 @@
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 노인 일자리 직접"
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 지역경제·소비에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "AMZN",
-              "name": "아마존",
-              "changePct": -0.67,
-              "price": 270,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 유통 수요"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "경남도가 새해 노인 일자리 8만4천개를 공급해 작년보다 9천개 늘렸다."
         },
         {
           "title": "새해에도 인천 연안여객선 유류할증료 최고 단계…9개월 연속",
@@ -6247,28 +6259,20 @@
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 연안여객선 유류할증료 직접"
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 에너지·유류 가격 변동에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "XOM",
-              "name": "엑슨모빌",
-              "changePct": 1.19,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 에너지 수요",
-              "price": 164
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "새해에도 인천 연안여객선 유류할증료가 최고 단계를 유지하며 9개월 연속 "
         },
         {
           "title": "SK하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥",
@@ -6284,12 +6288,12 @@
               "url": "https://www.youtube.com/watch?v=nd56yDqZteM"
             },
             {
-              "title": "삼성전자 27만원 vs 69만원…SK하이닉스는 목표가만 295만원 차이",
-              "channel": "서울경제TV",
-              "description": "삼성전자 #SK하이닉스 #반도체주 #목표주가 #증권가리포트 #HBM #주식전망 #국내증시 #투자판단 #경제뉴스.",
-              "videoId": "rWrrrB5By20",
-              "thumbnail": "https://i.ytimg.com/vi/rWrrrB5By20/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=rWrrrB5By20"
+              "title": "[SK하이닉스 주가전망] 그룹 본사 핵심 자리까지 꿰찼는데 왜 팔렸나?! 반등 전에 반드시 확인할 '이 물량'!",
+              "channel": "자본시장특파원",
+              "description": "SK하이닉스 주가 전망 | 9개월 영업익 181조, 그룹 본사 집결과 강남 신사옥까지 SK하이닉스가 12월 30일 종가 1129000원으로 고점 ...",
+              "videoId": "9txy23P1fpg",
+              "thumbnail": "https://i.ytimg.com/vi/9txy23P1fpg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=9txy23P1fpg"
             },
             {
               "title": "SK하이닉스, 세계 최대 공장 준공...\"46조 투자\" / YTN",
@@ -6302,36 +6306,36 @@
           ],
           "relatedStocks": [
             {
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
+            },
+            {
               "symbol": "000660.KS",
               "name": "SK하이닉스",
-              "changePct": -2.42,
-              "price": 1129000,
-              "currency": "KRW",
-              "why": "SK하이닉스 전략·영업 직접"
+              "changePct": -2.42
             },
             {
-              "symbol": "000990.KS",
-              "name": "DB하이텍",
-              "changePct": -0.79,
-              "currency": "KRW",
-              "why": "간접 영향: 반도체 공급망 확대에 민감",
-              "price": 74900
-            },
-            {
-              "symbol": "AMD",
-              "name": "AMD",
-              "changePct": -1.41,
-              "price": 466,
-              "currency": "USD",
-              "why": "간접 영향: AI·반도체 수요"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "SK하이닉스가 그룹 본사에 전략과 영업을 모으고 강남에 신사옥을 마련한다"
         },
         {
           "title": "[바이오2027] ①국산 에페 가세로 3파전 된 비만약 시장…경쟁 본격화할까",
           "link": "https://www.yna.co.kr/view/AKR20261225028300017",
           "pubDate": "Sat, 2 Jan 2027 07:01:01 +0900",
           "relatedVideos": [
+            {
+              "title": "국산 비만약 '에페' 13만원, 진짜 제일 이득일까? 위고비·마운자로 3파전",
+              "channel": "냥냥머니톡",
+              "description": "국산 첫 비만약 '에페'가 허가를 받았는데, 한미약품 주가는 6거래일 만에 28%나 빠졌어요. 가격은 위고비보다 싸고 마운자로의 거의 ...",
+              "videoId": "TTQUbn5yK18",
+              "thumbnail": "https://i.ytimg.com/vi/TTQUbn5yK18/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=TTQUbn5yK18"
+            },
             {
               "title": "마운자로 사러 일본 안 가도 된다…국산 비만약 '에페', 미친 가격 파장",
               "channel": "서울경제TV",
@@ -6347,56 +6351,27 @@
               "videoId": "j15IepmJUKo",
               "thumbnail": "https://i.ytimg.com/vi/j15IepmJUKo/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=j15IepmJUKo"
-            },
-            {
-              "title": "에페 1년 넘게 맞으면 체중은 얼마나 줄까? 64주 결과와 알아 둘 5가지",
-              "channel": "함께해요 건강생활",
-              "description": "반값이라던 국산 비만약 에페, 넷째 달에는 얼마가 될까요? 처방이 시작되고 두 달 가까이 지나는 동안 새로 알려진 것 다섯 가지를, ...",
-              "videoId": "JezBam8RlY8",
-              "thumbnail": "https://i.ytimg.com/vi/JezBam8RlY8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=JezBam8RlY8"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "000100.KS",
-              "name": "유한양행",
-              "changePct": 2.5,
-              "currency": "KRW",
-              "why": "유한양행 비만약 시장 직접",
-              "price": 77800
+              "symbol": "068270.KS",
+              "name": "셀트리온",
+              "changePct": 3.34
             },
             {
               "symbol": "207940.KS",
               "name": "삼성바이오로직스",
-              "changePct": 8.25,
-              "price": 1588000,
-              "currency": "KRW",
-              "why": "간접 영향: 바이오제약 경쟁에 민감"
-            },
-            {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": -1.05,
-              "price": 457,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅테크 수요"
+              "changePct": 8.25
             }
-          ]
+          ],
+          "summary": "국산 에페의 가세로 3파전이 된 비만약 시장의 본격적인 경쟁 여부이다."
         },
         {
           "title": "새해 첫주 크레딧 493억 발행…CJ제일제당 등 수요예측도 줄줄이",
           "link": "https://www.yna.co.kr/view/AKR20261231122700008",
           "pubDate": "Sat, 2 Jan 2027 07:01:00 +0900",
           "relatedVideos": [
-            {
-              "title": "새해 은행 대출 문턱 낮춘다..신용대출 한도 확대 / 알찬뉴스 / SBS 모닝와이드",
-              "channel": "SBS 뉴스",
-              "description": "새해부터 일부 은행의 대출 문턱이 낮아집니다. 그동안 줄어들었던 신용대출 한도가 다시 확대되고, 주택담보대출도 일부 제한이 ...",
-              "videoId": "yBiuTNkFwYA",
-              "thumbnail": "https://i.ytimg.com/vi/yBiuTNkFwYA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=yBiuTNkFwYA"
-            },
             {
               "title": "가혹했던 2026년‥개미 새해 소원은 '무난함' (2027.01.01/뉴스투데이/MBC)",
               "channel": "MBCNEWS",
@@ -6406,40 +6381,40 @@
               "url": "https://www.youtube.com/watch?v=jwGsqb9U00g"
             },
             {
-              "title": "일본 무역수지 적자…경상수지 흑자 전망…내 가계는? [1/2 점심]",
-              "channel": "스푼패밀리 뉴스",
-              "description": "경상 흑자 0:55 ② 양평통보 인센티브 11%로 올림 1:33 ③ 인천 여객선 유류할증료 최고 단계 2:19 ④ 새해 첫주 크레딧 493억 발행 ...",
-              "videoId": "hILNlwOahsU",
-              "thumbnail": "https://i.ytimg.com/vi/hILNlwOahsU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=hILNlwOahsU"
+              "title": "(신년특집) 2027년, 의외의 호재가.. 있다?",
+              "channel": "크립토tv",
+              "description": "이번 시간에는 #2027 #크립토 시장에서 좋은 성과를 기대해 볼 수 있는 주요 이벤트와 그 이유에 대해 살펴 봅니다. 모두 새해 복 많이 ...",
+              "videoId": "wrqE-TibHNY",
+              "thumbnail": "https://i.ytimg.com/vi/wrqE-TibHNY/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=wrqE-TibHNY"
+            },
+            {
+              "title": "'27년 코로나 특별채무조정 5.4조 원! 별도 신청 없이 채권 일괄 매입! 새출발기금 6.6조 원 추가 지원!",
+              "channel": "y경영연구소_연규서tv",
+              "description": "이억원 금융위원장은 '26.12.29.(화) 전통시장(서울 공릉동도깨비시장)을 방문해 민생현장을 살피고 최근 관계부처 합동으로 발표한 ...",
+              "videoId": "1z9p_cH9wY8",
+              "thumbnail": "https://i.ytimg.com/vi/1z9p_cH9wY8/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=1z9p_cH9wY8"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "097950.KS",
-              "name": "CJ제일제당",
-              "changePct": 1.44,
-              "currency": "KRW",
-              "why": "CJ제일제당 크레딧 발행 직접",
-              "price": 189800
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 증권시장 변동성에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "JPM",
-              "name": "JP모건",
-              "changePct": -0.95,
-              "price": 305,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 금융수요"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "새해 첫 주 크레딧이 493억 발행되고 CJ제일제당 등의 수요예측이 줄줄"
         },
         {
           "title": "[신상잇슈] 스타벅스 '라이스 크림 라테'·파리바게뜨 '복떡이 케이크'",
@@ -6447,48 +6422,40 @@
           "pubDate": "Sat, 2 Jan 2027 07:00:02 +0900",
           "relatedVideos": [
             {
-              "title": "2027년의 시작, 스타벅스 뉴이어 라이스 크림 라떼 & 럭키 밀키 양 케이크 vs 세다람쥐 마카다미아넛 중 원픽은?🌅 (Feat. 붉은 양의 해🐏)",
-              "channel": "먹텔라 | 홈먹방·신상리뷰",
-              "description": "안녕하세요! ⭐️먹텔라⭐️ 입니다. 오늘은 2027년 붉은 양의 해를 맞이하여 [스타벅스]의 “Bring On Happier Days 신메뉴 2종”과 ...",
-              "videoId": "xpPjDFQSKyE",
-              "thumbnail": "https://i.ytimg.com/vi/xpPjDFQSKyE/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=xpPjDFQSKyE"
-            },
-            {
               "title": "오늘부터 스타벅스 누룽지 라떼 6,700원, 1/3까지 빙쉐 1+1 | '붉은 양의 해' 신년 한정 디저트 5가지 총정리 (발매·마감 캘린더)",
               "channel": "서울한입",
               "description": "오늘(2027년 1월 1일)부터 열리는 '붉은 양의 해' 신년 한정 디저트를 5개 브랜드로 정리했습니다. 가격·판매 기간·주의 조건과 다음 주 ...",
               "videoId": "iSvollQRt5o",
               "thumbnail": "https://i.ytimg.com/vi/iSvollQRt5o/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=iSvollQRt5o"
+            },
+            {
+              "title": "2027년의 시작, 스타벅스 뉴이어 라이스 크림 라떼 & 럭키 밀키 양 케이크 vs 세다람쥐 마카다미아넛 중 원픽은?🌅 (Feat. 붉은 양의 해🐏)",
+              "channel": "먹텔라 | 홈먹방·신상리뷰",
+              "description": "안녕하세요! ⭐️먹텔라⭐️ 입니다. 오늘은 2027년 붉은 양의 해를 맞이하여 [스타벅스]의 “Bring On Happier Days 신메뉴 2종”과 ...",
+              "videoId": "xpPjDFQSKyE",
+              "thumbnail": "https://i.ytimg.com/vi/xpPjDFQSKyE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=xpPjDFQSKyE"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "035720.KS",
-              "name": "카카오",
-              "changePct": 0.96,
-              "currency": "KRW",
-              "why": "카카오 스타벅스 협업 직접",
-              "price": 31650
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
             },
             {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": -1.52,
-              "price": 155300,
-              "currency": "KRW",
-              "why": "간접 영향: AI·인터넷 서비스 수요에 민감"
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "AAPL",
-              "name": "애플",
-              "changePct": -0.78,
-              "price": 337,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 소비재 수요"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "스타벅스의 라이스 크림 라테와 파리바게뜨의 복떡이 케이크 등 신상이 출시"
         },
         {
           "title": "[금주핫템] 코웨이 '비렉스 세렌토 프레임'·형지엘리트 '워크웨어'",
@@ -6504,40 +6471,40 @@
               "url": "https://www.youtube.com/watch?v=En07nGKkqEM"
             },
             {
-              "title": "[COWAY BEREX] 비렉스 스마트 매트리스의 탄생 스토리",
-              "channel": "COWAY",
-              "description": "초개인화 시대의 수면 패러다임 비렉스 스마트 매트리스를 만나다! “침대에 나를 맞추는 시대”에서 “침대가 나를 맞추는 시대”로 ...",
-              "videoId": "2falPLMevPQ",
-              "thumbnail": "https://i.ytimg.com/vi/2falPLMevPQ/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=2falPLMevPQ"
-            },
-            {
               "title": "[COWAY BEREX] 코웨이 비렉스 트리플체어 | 워크, 릴랙스, 마사지를 한 번에 (종합 편)",
               "channel": "COWAY",
               "description": "워크, 릴랙스, 마사지 3가지 능력을 하나의 의자에! 집무실, 서재, 거실 등 어떤 공간에도 완벽하게 어울리는 비렉스 트리플체어를 소개 ...",
               "videoId": "aASJD0WqKdg",
               "thumbnail": "https://i.ytimg.com/vi/aASJD0WqKdg/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=aASJD0WqKdg"
+            },
+            {
+              "title": "[COWAY BEREX] 비렉스 스마트 매트리스의 탄생 스토리",
+              "channel": "COWAY",
+              "description": "초개인화 시대의 수면 패러다임 비렉스 스마트 매트리스를 만나다! “침대에 나를 맞추는 시대”에서 “침대가 나를 맞추는 시대”로 ...",
+              "videoId": "2falPLMevPQ",
+              "thumbnail": "https://i.ytimg.com/vi/2falPLMevPQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=2falPLMevPQ"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005830.KS",
-              "name": "DB손해보험",
-              "changePct": -0.34,
-              "currency": "KRW",
-              "why": "간접 영향: 금융규제 변화에 민감",
-              "price": 177600
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
             },
             {
-              "symbol": "BAC",
-              "name": "뱅크오브아메리카",
-              "changePct": -0.45,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 금융정책",
-              "price": 46
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "코웨이 비렉스 세렌토 프레임과 형지엘리트 워크웨어가 금주 핫템으로 꼽혔다"
         },
         {
           "title": "작년 국내기업 반덤핑 조사신청 15건 역대 최다…4년새 3배로",
@@ -6545,12 +6512,20 @@
           "pubDate": "Sat, 2 Jan 2027 06:31:00 +0900",
           "relatedVideos": [
             {
-              "title": "우리 기업들 작년 반덤핑 조사신청 역대 최다 / YTN 사이언스",
-              "channel": "YTN 사이언스 투데이",
-              "description": "지난해 국내 기업들이 정부에 반덤핑 조사 등 무역구제를 신청한 건수가 역대 최다를 기록한 것으로 나타났습니다. 산업통상부 무역 ...",
-              "videoId": "NsXtbu4o39g",
-              "thumbnail": "https://i.ytimg.com/vi/NsXtbu4o39g/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=NsXtbu4o39g"
+              "title": "日 기업, 미국서 한국 기업 15곳 ‘반덤핑’ 혐의 제소 / KBS뉴스(News)",
+              "channel": "KBS News",
+              "description": "흔히 호치키스로 불리죠. 스테이플러에 사용되는 철심이 미국에서 공정 가격 이하로 판매되고 있다며 일본 기업이 우리나라 기업 15곳 ...",
+              "videoId": "dKvABy_K5m0",
+              "thumbnail": "https://i.ytimg.com/vi/dKvABy_K5m0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=dKvABy_K5m0"
+            },
+            {
+              "title": "[자막뉴스] 日 기업, 미국서 한국 기업 15곳 ‘반덤핑 혐의’ 제소 / KBS뉴스(News)",
+              "channel": "KBS News",
+              "description": "스테이플러 안에 들어가는 'ㄷ'자 모양의 철심은 사무실에서 흔히 볼 수 있는 사무용품입니다. 지난해 우리나라는 687만 2천 달러, 우리 ...",
+              "videoId": "Q2gstAgvDI4",
+              "thumbnail": "https://i.ytimg.com/vi/Q2gstAgvDI4/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Q2gstAgvDI4"
             },
             {
               "title": "반덤핑관세조치ㅣ귀에 쏙쏙 통상 사전 [1분 통상 EP.1] #Shorts",
@@ -6559,34 +6534,26 @@
               "videoId": "93zhamAMy3Q",
               "thumbnail": "https://i.ytimg.com/vi/93zhamAMy3Q/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=93zhamAMy3Q"
-            },
-            {
-              "title": "우리 기업들 작년 반덤핑 조사신청 역대 최다 / YTN",
-              "channel": "YTN",
-              "description": "지난해 국내 기업들이 정부에 반덤핑 조사 등 무역구제를 신청한 건수가 역대 최다를 기록한 것으로 나타났습니다. 산업통상부 무역 ...",
-              "videoId": "-2M260MY5Hk",
-              "thumbnail": "https://i.ytimg.com/vi/-2M260MY5Hk/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=-2M260MY5Hk"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005830.KS",
-              "name": "DB손해보험",
-              "changePct": -0.34,
-              "currency": "KRW",
-              "why": "간접 영향: 금융규제 변화에 민감",
-              "price": 177600
+              "symbol": "005930.KS",
+              "name": "삼성전자",
+              "changePct": -2.54
             },
             {
-              "symbol": "JPM",
-              "name": "JP모건",
-              "changePct": -0.95,
-              "price": 305,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 금융수요"
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
+            },
+            {
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
-          ]
+          ],
+          "summary": "작년 국내 기업의 반덤핑 조사 신청이 15건으로 역대 최다를 기록했다."
         },
         {
           "title": "대구 서구, 취약계층 일자리 사업 추진…4일부터 모집",
@@ -6622,85 +6589,20 @@
             {
               "symbol": "005930.KS",
               "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 일자리 사업 직접"
+              "changePct": -2.54
             },
             {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 지역경제·소비에 민감",
-              "price": 25600
+              "symbol": "000660.KS",
+              "name": "SK하이닉스",
+              "changePct": -2.42
             },
             {
-              "symbol": "WMT",
-              "name": "월마트",
-              "changePct": -0.07,
-              "price": 123,
-              "currency": "USD",
-              "why": "간접 영향: 글로벌 유통 수요"
-            }
-          ]
-        },
-        {
-          "title": "[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약",
-          "link": "https://www.yna.co.kr/view/AKR20261230162100003",
-          "pubDate": "Sat, 2 Jan 2027 06:05:00 +0900",
-          "relatedVideos": [
-            {
-              "title": "디에이치반포124, 로또청약 30억 원으로 논란인 신축아파트 │분양가, 청약, 커뮤니티",
-              "channel": "수덕PD",
-              "description": "00:00 디에이치반포124 모델하우스 후기 02:42 반포디에이치클래스트였던 곳 05:08 디에이치반포124 커뮤니티 10:09 디에이치 ...",
-              "videoId": "IJeGKBb_QzA",
-              "thumbnail": "https://i.ytimg.com/vi/IJeGKBb_QzA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=IJeGKBb_QzA"
-            },
-            {
-              "title": "디에이치 반포124 청약, 내가 당첨될 집엔 겨울 해가 몇 시간 들까?",
-              "channel": "위성임장",
-              "description": "디에이치 반포124 청약에는 일반분양 1801가구가 나오는데, 같은 84㎡에 층과 값까지 같아도 겨울에 햇빛이 드는 시간은 집마다 ...",
-              "videoId": "V1VX8egTEhI",
-              "thumbnail": "https://i.ytimg.com/vi/V1VX8egTEhI/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=V1VX8egTEhI"
-            },
-            {
-              "title": "【디에이치 반포124】청약분석,분양가,모집공고,특별공급,1주택자추첨,다자녀,신혼부부,생애최초,신생아,가점제/추첨제,평면도,단지배치도,동호수배치도,커뮤니티",
-              "channel": "월용이의 모모청약",
-              "description": "【단톡방개설】청약뉴스,무순위줍줍,정책변경 https://blog.naver.com/sunman30/224426005845 【멤버십】당첨도 시켜주고 매수 ...",
-              "videoId": "ICO3qA-JC2Y",
-              "thumbnail": "https://i.ytimg.com/vi/ICO3qA-JC2Y/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=ICO3qA-JC2Y"
+              "symbol": "005380.KS",
+              "name": "현대차",
+              "changePct": 0.16
             }
           ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54,
-              "price": 176500,
-              "currency": "KRW",
-              "why": "삼성전자 청약 직접"
-            },
-            {
-              "symbol": "005940.KS",
-              "name": "NH투자증권",
-              "changePct": 0.2,
-              "currency": "KRW",
-              "why": "간접 영향: 부동산·금리 변동에 민감",
-              "price": 25600
-            },
-            {
-              "symbol": "MSFT",
-              "name": "마이크로소프트",
-              "changePct": -1.05,
-              "price": 457,
-              "currency": "USD",
-              "why": "간접 영향: AI·빅테크 수요"
-            }
-          ]
+          "summary": "대구 서구가 취약계층 일자리 사업을 추진하고 4일부터 참여자를 모집한다."
         }
       ]
     },
@@ -6708,765 +6610,572 @@
       "title": "오늘의 세계주요뉴스",
       "items": [
         {
-          "title": "[속보] 이란 원자력청 \"포르도 핵시설 공격 받아\" <현지 매체>",
-          "link": "https://www.yna.co.kr/view/AKR20270102040900079",
-          "pubDate": "Sat, 2 Jan 2027 12:14:00 +0900",
+          "title": "[美 이란공격 재개] '모든 폭탄의 어머니' 초대형 비핵폭탄 투하(종합)",
+          "link": "https://www.yna.co.kr/view/AKR20270102032551071",
+          "pubDate": "Sat, 2 Jan 2027 15:18:57 +0900",
           "relatedVideos": [
             {
-              "title": "이란 포르도 핵시설 폭격 작전: B-2 스텔스의 '미드나잇 해머' 실제 상황 #shorts",
-              "channel": "거인의 일생",
-              "description": "전 세계를 깜짝 놀라게 했던 미국의 비밀 군사 작전, 코드네임 '미드나잇 해머(Midnight Hammer)'의 전말을 공개합니다. 본 영상은 ...",
-              "videoId": "-PmLSW5D-SU",
-              "thumbnail": "https://i.ytimg.com/vi/-PmLSW5D-SU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=-PmLSW5D-SU"
-            },
-            {
-              "title": "\"현대전에서 유례 찾기 힘든 규모\"… 美·이스라엘, 새해 첫날 이란 공습 재개·테헤란 폭발음",
-              "channel": "야간데스크",
-              "description": "미국과 이스라엘이 새해 첫날인 1일(현지시간) 이란 내 여러 목표물을 다시 공습했다고 미국 매체 악시오스가 양국 당국자를 인용해 ...",
-              "videoId": "pEvHniocStY",
-              "thumbnail": "https://i.ytimg.com/vi/pEvHniocStY/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=pEvHniocStY"
-            },
-            {
-              "title": "미국, 이란 포르도 등 3개 핵시설 타격(벙커버스터 투하),성공적",
-              "channel": "U스튜디오-c1o",
-              "description": "포르도 는 이란의 핵시설 심장부입니다 B-2(스텔스 폭격기)로 이란 핵시설 3개소 타격, 성공적이라고 하나 지켜봐야.",
-              "videoId": "OKxZDcV0uxg",
-              "thumbnail": "https://i.ytimg.com/vi/OKxZDcV0uxg/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=OKxZDcV0uxg"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "대만 부총통, 오스트리아 깜짝 방문…\"문화외교 위한 것\"",
-          "link": "https://www.yna.co.kr/view/AKR20270102040000009",
-          "pubDate": "Sat, 2 Jan 2027 12:09:36 +0900",
-          "relatedVideos": [
-            {
-              "title": "Taiwan's representative to Austria shocks crowd conducting orchestra",
-              "channel": "Formosa English News",
-              "description": "During Taiwan's National Day celebration in Austria, a surprise stole the show. The de facto ambassador to the country, Liu ...",
-              "videoId": "jxSaivLyK5s",
-              "thumbnail": "https://i.ytimg.com/vi/jxSaivLyK5s/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=jxSaivLyK5s"
-            },
-            {
-              "title": "대만 부총통 뉴욕 방문‥중국 강력 반발 #Shorts (MBC뉴스)",
-              "channel": "MBCNEWS",
-              "description": "MBC&iMBC 무단 전재, 재배포 및 이용(AI학습 포함)금지.",
-              "videoId": "l8R1rp730L0",
-              "thumbnail": "https://i.ytimg.com/vi/l8R1rp730L0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=l8R1rp730L0"
-            },
-            {
-              "title": "중국군, 대만 부총통 미국 방문에 군용기·군함 띄워 무력시위 / 연합뉴스TV (YonhapnewsTV)",
-              "channel": "순현우",
-              "videoId": "hl1h2n1hQE0",
-              "thumbnail": "https://i.ytimg.com/vi/hl1h2n1hQE0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=hl1h2n1hQE0"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "[美 이란공격 재개] 이란 안보수장 \"역내 넘어 美·이스라엘 이익에 치명타\"",
-          "link": "https://www.yna.co.kr/view/AKR20270102039300079",
-          "pubDate": "Sat, 2 Jan 2027 12:02:11 +0900",
-          "relatedVideos": [
-            {
-              "title": "[이슈픽] \"이스라엘군, 이란 안보수장 라리자니 사살\"…미 해병대 수천 명 '중동행' 포착 / YTN",
-              "channel": "YTN",
-              "description": "도널드 트럼프 대통령이 호르무즈 해협 개방을 공언했지만, 상황은 녹록지 않습니다. 단순한 해상 호위만으로는 한계가 있다는 분석 ...",
-              "videoId": "tnsDgdYDQmo",
-              "thumbnail": "https://i.ytimg.com/vi/tnsDgdYDQmo/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=tnsDgdYDQmo"
-            },
-            {
-              "title": "[속보] 이스라엘 국방 \"이란 안보수장 라리자니 제거\"/'중동행' 美해병대원 태운 상륙함 포착…이란 '석유 심장' 장악 특수작전 임박/2026년 3월 17일(화)/KBS",
+              "title": "[현장영상] 미군, 이란에 ‘모든 폭탄의 어머니’ 투하…이란은 미사일 반격 / KBS 2027.01.02.",
               "channel": "KBS News",
-              "description": "이란의 안보수장 격인 알리 라리자니 최고국가안보회의 사무총장이 이스라엘군의 표적 공습에 사망했다고 이스라엘 국방부가 현지 ...",
-              "videoId": "zuBgaJfX4_8",
-              "thumbnail": "https://i.ytimg.com/vi/zuBgaJfX4_8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=zuBgaJfX4_8"
+              "description": "미 중부사령부는 이번 공습에서 이란의 한 섬에 '모든 폭탄의 어머니'로 불리는 초대형 비핵폭탄 MOAB를 투하했다며 영상을 공개 ...",
+              "videoId": "99myklYxWO4",
+              "thumbnail": "https://i.ytimg.com/vi/99myklYxWO4/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=99myklYxWO4"
             },
             {
-              "title": "이란 안보수장 \"미·이스라엘 목적은 이란의 근본적 해체\" / 연합뉴스TV (YonhapnewsTV)",
-              "channel": "연합뉴스TV",
-              "description": "이란 안보 수장인 알리 라리자니 최고 국가안보회의 사무총장이 미국과 이스라엘을 향해 이란을 분열시키려 한다고 비난했습니다.",
-              "videoId": "Ws4Q_IJYYqU",
-              "thumbnail": "https://i.ytimg.com/vi/Ws4Q_IJYYqU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=Ws4Q_IJYYqU"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "[美 이란공격 재개] 트럼프 \"이란 최고지도자·혁수대 수장 회의 추정 장소 공습\"",
-          "link": "https://www.yna.co.kr/view/AKR20270102037351071",
-          "pubDate": "Sat, 2 Jan 2027 11:52:42 +0900",
-          "relatedVideos": [
-            {
-              "title": "[LIVE] [속보] 트럼프 \"이란 최고지도자·혁명수비대 수장 회의 추정지 공습\" / JTBC News",
+              "title": "[LIVE] 미, 이란에 '폭탄의 어머니' 투하…\"가장 강력한 재래식 폭탄\" / JTBC News",
               "channel": "JTBC News",
-              "description": "도널드 트럼프 미국 대통령이 미국과 이스라엘의 대이란 합동 공습 과정에서 이란 최고지도자와 군부 최고 수뇌부가 모인 것으로 추정 ...",
-              "videoId": "cqKlb5l6HlA",
-              "thumbnail": "https://i.ytimg.com/vi/cqKlb5l6HlA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=cqKlb5l6HlA"
+              "description": "미국이 이란을 공습하면서 '모든 폭탄의 어머니'로 불리는 초대형 재래식 폭탄을 투하한 것으로 전해졌습니다. 핵무기를 제외하면 미군 ...",
+              "videoId": "XInc1C3XjH8",
+              "thumbnail": "https://i.ytimg.com/vi/XInc1C3XjH8/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=XInc1C3XjH8"
             },
             {
-              "title": "트럼프 \"이란 최고지도자·혁수대 수장 회의 추정 장소 공습\"…사망 확률 \"70대 30\" 🚨 #Shorts",
-              "channel": "고판석의 취미생활",
-              "description": "트럼프 미국 대통령이 뉴욕타임스와의 인터뷰에서, 미국이 이란 최고지도자 모즈타바 하메네이와 이슬람혁명수비대(IRGC) 사령관 ...",
-              "videoId": "YBMyzzN5vos",
-              "thumbnail": "https://i.ytimg.com/vi/YBMyzzN5vos/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=YBMyzzN5vos"
-            },
-            {
-              "title": "[속보] 트럼프 \"최고지도자·혁수대 수장 회의 장소 공습\" / 연합뉴스TV (YonhapnewsTV)",
+              "title": "2017년 이어 다시 등장한 괴물…美, 이란에 '9.8톤' 초대형 폭탄까지 투하 [이슈ZIP]/ 연합뉴스TV(YonhapnewsTV)",
               "channel": "연합뉴스TV",
-              "description": "미국과 이스라엘이 새해 첫날 이란 공습을 재개를 했는데요. 트럼프 미 대통령이 이란의 최고지도자 혁명수비대 수장 회의 장소를 공습 ...",
-              "videoId": "eQM_NqXMWAc",
-              "thumbnail": "https://i.ytimg.com/vi/eQM_NqXMWAc/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=eQM_NqXMWAc"
+              "description": "미군이 현지시간 1일 이란에 대한 대대적 공습을 감행하면서 '모든 폭탄의 어머니'로 불리는 초대형 비핵폭탄을 투하했습니다.",
+              "videoId": "Ow8OOkWgO8w",
+              "thumbnail": "https://i.ytimg.com/vi/Ow8OOkWgO8w/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Ow8OOkWgO8w"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": -0.78,
+              "currency": "USD",
+              "why": "직접 관련: 미군의 주요 미사일 및 폭탄 제조사입니다.",
+              "price": 208
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "LMT",
+              "name": "록히드마틴",
+              "changePct": -0.86,
+              "currency": "USD",
+              "why": "직접 관련: 미군의 주요 전투기 및 무기 체계 공급사입니다.",
+              "price": 629
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
+              "symbol": "012450.KS",
+              "name": "한화에어로스페이스",
+              "changePct": -3.47,
+              "currency": "KRW",
+              "why": "간접 영향: 글로벌 지정학적 위기 고조로 방산 수요 증가 기대.",
+              "price": 750000
             }
-          ]
+          ],
+          "summary": "미국의 이란 공격 재개로 초대형 비핵폭탄이 투과되는 등 종합적인 상황이다"
         },
         {
-          "title": "[美 이란공격 재개] 무력으로 이란 굴복 노리는 트럼프…확전 부메랑 되나",
-          "link": "https://www.yna.co.kr/view/AKR20270102035700071",
-          "pubDate": "Sat, 2 Jan 2027 11:52:17 +0900",
+          "title": "세계의 날씨(1월2일)",
+          "link": "https://www.yna.co.kr/view/AKR20270102050300009",
+          "pubDate": "Sat, 2 Jan 2027 15:00:30 +0900",
           "relatedVideos": [
             {
-              "title": "트럼프, 이란 다시 때렸다 \"유례없는 규모\" | 월드 브리핑 #shorts",
-              "channel": "월드 브리핑",
-              "description": "트럼프 미국 대통령이 미국과 이스라엘이 이란을 다시 공격했다고 밝혔습니다. 이란 국영매체는 테헤란 등에서 폭발이 있었다고 ...",
-              "videoId": "vDxouuF_560",
-              "thumbnail": "https://i.ytimg.com/vi/vDxouuF_560/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=vDxouuF_560"
+              "title": "세계의 날씨와 자연을 알아봐 | 지구와 우주 | 과학동화 | 깨비키즈 KEBIKIDS",
+              "channel": "깨비키즈 [KEBIKIDS]",
+              "description": "세계 여러 나라의 날씨와 자연의 특성을 알아봅니다. ☆ 깨비키즈 구독하기 ...",
+              "videoId": "i7bDx08i6jw",
+              "thumbnail": "https://i.ytimg.com/vi/i7bDx08i6jw/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=i7bDx08i6jw"
             },
             {
-              "title": "트럼프, 이란전 대규모 작전 재검토…쿠바 협상도 난항",
-              "channel": "1분정리",
-              "description": "이란전이 열 달째 이어지는 가운데 트럼프 미국 대통령이 다시 대규모 군사 작전을 검토하고 있습니다. 쿠바에서는 공습 뒤 협상이 더 ...",
-              "videoId": "mKZpio-q-Hg",
-              "thumbnail": "https://i.ytimg.com/vi/mKZpio-q-Hg/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=mKZpio-q-Hg"
+              "title": "\"전 세계가 멸망하고 있다?\" 심상치 않은 세계 날씨의 변화 / KNN",
+              "channel": "KNN NEWS",
+              "description": "knn뉴스 #우박 #엘니뇨 제주 서귀포의 한 마당에 우박이 쏟아졌습니다. 제보 카톡 : 'KNN' 친구추가 메일 : knnstorynews@gmail.com ...",
+              "videoId": "BoWJVViTKCg",
+              "thumbnail": "https://i.ytimg.com/vi/BoWJVViTKCg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=BoWJVViTKCg"
             },
             {
-              "title": "트럼프, 이란 대응 회의…군사 행동 재개도 검토 보도",
-              "channel": "이슈텐",
-              "description": "복수 보도에 따르면 도널드 트럼프 미국 대통령의 안보팀이 현지시간 30일 플로리다에서 이란 대응을 논의했다. 관계자들은 군사 행동 ...",
-              "videoId": "lFyUT48bPiA",
-              "thumbnail": "https://i.ytimg.com/vi/lFyUT48bPiA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=lFyUT48bPiA"
+              "title": "고삐 풀려버린 슈퍼 엘니뇨…전 세계 극한으로 쓸어버리는 중 [지금이뉴스] / YTN",
+              "channel": "YTN",
+              "description": "2일 경남 양산에서 한국 기상관측사상 최고기온인 42.5도가 기록되는 등 전세계가 폭염에 시달리면서 세계 곳곳에서 기후변화로 폭염, ...",
+              "videoId": "JdvKTzbFiMw",
+              "thumbnail": "https://i.ytimg.com/vi/JdvKTzbFiMw/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=JdvKTzbFiMw"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "000810.KS",
+              "name": "삼성화재",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 기상 이변은 보험사의 손해율 산정에 영향을 줍니다.",
+              "price": 602000
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "015760.KS",
+              "name": "한국전력",
+              "changePct": -1.27,
+              "currency": "KRW",
+              "why": "간접 영향: 기온 변화에 따른 전력 수요 변동 민감도가 높습니다.",
+              "price": 27200
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
+              "symbol": "000720.KS",
+              "name": "현대건설",
+              "changePct": -2.79,
+              "currency": "KRW",
+              "why": "간접 영향: 기상 조건은 건설 현장 공정 및 비용에 영향을 줍니다.",
+              "price": 90700
             }
-          ]
+          ],
+          "summary": "세계의 날씨 정보가 1월 2일 기준으로 제공된다."
         },
         {
-          "title": "[美 이란공격 재개] 트럼프, 새해벽두 전쟁 불길…쿠바 나흘만에 이란 때렸다",
-          "link": "https://www.yna.co.kr/view/AKR20270102036800072",
-          "pubDate": "Sat, 2 Jan 2027 11:49:05 +0900",
-          "relatedVideos": [],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "[美 이란공격 재개] 이란 매체 \"사이드 잘릴리 전 핵협상 대표, 공습에 사망\"",
-          "link": "https://www.yna.co.kr/view/AKR20270102038100079",
-          "pubDate": "Sat, 2 Jan 2027 11:41:45 +0900",
+          "title": "[美 이란공격 재개] 미군 \"장대한 분노 작전 재개\"…초대형폭탄 투하 확인",
+          "link": "https://www.yna.co.kr/view/AKR20270102048100009",
+          "pubDate": "Sat, 2 Jan 2027 14:35:30 +0900",
           "relatedVideos": [
             {
-              "title": "이란 매체 \"사이드 잘릴리 전 핵협상 대표, 공습에 사망\"",
-              "channel": "연합뉴스경제TV",
-              "description": "shorts #쇼츠 #이란 #핵협상 #핵무기 #공습 #전쟁 #폭격 #트럼프 #미군 사이드 잘릴리 전 이란 핵협상 대표가 미국과 이스라엘의 이란 ...",
-              "videoId": "Mr-70jMg7Ok",
-              "thumbnail": "https://i.ytimg.com/vi/Mr-70jMg7Ok/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=Mr-70jMg7Ok"
+              "title": "트럼프, '장대한 분노' 작전 다시 꺼내나...중동 전역 확전 위기 [이슈픽] / YTN",
+              "channel": "YTN",
+              "description": "트럼프 미국 대통령이 이란을 상대로 또다시 군사작전에 들어갈 가능성을 시사했습니다. 지난 2월에 벌인 '장대한 분노' 작전을 재개할 ...",
+              "videoId": "0HFEd9uBzeQ",
+              "thumbnail": "https://i.ytimg.com/vi/0HFEd9uBzeQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=0HFEd9uBzeQ"
             },
             {
-              "title": "협상 시한 종료 후 최악의 대치 국면 #미국 #이란 #양해각서 #트럼프 #호르무즈 #핵무기",
+              "title": "미 중부사령부, 이란 상대 '장대한 분노' 군사 작전 영상 공개",
+              "channel": "중앙일보",
+              "description": "중앙일보 구독하기 https://www.youtube.com/c/JoongAngIlbo?sub_confirmation=1 미국 중부사령부(CENTCOM)이 이란 상대 '장대 ...",
+              "videoId": "B55gI1VG960",
+              "thumbnail": "https://i.ytimg.com/vi/B55gI1VG960/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=B55gI1VG960"
+            },
+            {
+              "title": "이란전 '장대한 분노' 작전 이후... 미군 18명 전사·757명 부상",
               "channel": "OBS뉴스",
-              "description": "미국 #이란 #양해각서 #트럼프 #호르무즈 #핵무기.",
-              "videoId": "3EK01w9o630",
-              "thumbnail": "https://i.ytimg.com/vi/3EK01w9o630/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=3EK01w9o630"
-            },
-            {
-              "title": "이란 전 핵협상 대표 잘릴리 사망 보도…어떤 인물인가 #Shorts",
-              "channel": "알고보니 Algoboni",
-              "description": "2027년 1월 2일 기준 | 알고보니 이란 국영방송이 전 핵협상 수석대표 사이드 잘릴리의 사망을 보도했습니다. 안보회의 사무총장과 ...",
-              "videoId": "UNq7kV5V09U",
-              "thumbnail": "https://i.ytimg.com/vi/UNq7kV5V09U/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=UNq7kV5V09U"
+              "description": "미국이 지난 2월 28일 이란 공격을 개시한 이후 전쟁 과정에서 전사한 미군이 18명에 달하는 것으로 나타났습니다. CNN은 미 국방부 ...",
+              "videoId": "Su4QZtWEvOg",
+              "thumbnail": "https://i.ytimg.com/vi/Su4QZtWEvOg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Su4QZtWEvOg"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "LMT",
+              "name": "록히드마틴",
+              "changePct": -0.86,
+              "currency": "USD",
+              "why": "직접 관련: 미군의 대규모 군사 작전에 무기 체계를 공급합니다.",
+              "price": 629
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "BA",
+              "name": "보잉",
+              "changePct": -1,
+              "currency": "USD",
+              "why": "직접 관련: 군사 작전에 사용되는 항공기 및 방산 장비를 제조합니다.",
+              "price": 159
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
+              "symbol": "064350.KS",
+              "name": "현대로템",
+              "changePct": -1.72,
+              "currency": "KRW",
+              "why": "간접 영향: 국제 분쟁 확산에 따른 방산 섹터 전반의 심리적 수혜.",
+              "price": 74200
             }
-          ]
+          ],
+          "summary": "미군이 장대한 분노 작전을 재개하며 초대형폭탄 투하 사실을 확인했다."
         },
         {
-          "title": "[美 이란공격 재개] 이란, 이스라엘·UAE 등에 미사일 반격…중동 확전(종합2보)",
-          "link": "https://www.yna.co.kr/view/AKR20270102022752099",
-          "pubDate": "Sat, 2 Jan 2027 11:40:39 +0900",
+          "title": "[美 이란공격 재개] 이란 혁수대 \"페르시아만·오만해 유조선 접안 전면 금지\"",
+          "link": "https://www.yna.co.kr/view/AKR20270102047500079",
+          "pubDate": "Sat, 2 Jan 2027 14:28:09 +0900",
           "relatedVideos": [
             {
-              "title": "이란, 이스라엘 보복 공격…UAE서 폭발음·쿠웨이트 공습 사이렌 / KBS 2027.01.02.",
+              "title": "[현장연결] ‘유조선 피격’ 불바다 된 페르시아만…이란 “유가 200달러 각오하라” [9시 뉴스] / KBS  2026.03.12.",
               "channel": "KBS News",
-              "description": "미국과 이스라엘의 대규모 공습에 이란은 즉각 이스라엘에 미사일 수십 기를 발사하는 등 보복에 나섰습니다. 아랍에미리트 두바이 ...",
-              "videoId": "mxSboJetasY",
-              "thumbnail": "https://i.ytimg.com/vi/mxSboJetasY/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=mxSboJetasY"
+              "description": "이란이 세계 경제에 충격을 주겠단 전략을 더 거세게 밀어붙이고 있습니다. 아라비아반도 북쪽의 이라크에서 남쪽 오만까지, 전 해역 ...",
+              "videoId": "yYXaFuJJ0fo",
+              "thumbnail": "https://i.ytimg.com/vi/yYXaFuJJ0fo/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=yYXaFuJJ0fo"
             },
             {
-              "title": "미국·이스라엘의 이란 공습부터 미사일 반격까지｜실전 시뮬레이션",
-              "channel": "이다봄",
-              "description": "테헤란에서 포착된 불기둥, 미군과 이스라엘군의 출격, 그리고 이란의 미사일 반격까지. 2027년 1월 2일 오전 보도를 바탕으로 41초에 ...",
-              "videoId": "JUwln81svUo",
-              "thumbnail": "https://i.ytimg.com/vi/JUwln81svUo/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=JUwln81svUo"
+              "title": "2026년 호르무즈 해협 봉쇄, 이란 혁명수비대 유조선 전원 격침 경고...브렌트유 126달러 폭등",
+              "channel": "코리아 비하인드",
+              "description": "2026년 2월 28일, 전 세계 원유의 20퍼센트가 지나가는 폭 33킬로미터의 호르무즈 해협이 완전히 멈췄습니다. 이란과 오만 사이 좁은 ...",
+              "videoId": "WuTT1vgHXBc",
+              "thumbnail": "https://i.ytimg.com/vi/WuTT1vgHXBc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=WuTT1vgHXBc"
             },
             {
-              "title": "미국·이스라엘, 이란 공습 재개…이란도 탄도미사일로 반격",
-              "channel": "사건40초",
-              "description": "이란 현지 시각 1월 2일 새벽, 미국과 이스라엘의 공습이 재개됐습니다. 이란도 이스라엘을 향해 탄도미사일을 발사했습니다.",
-              "videoId": "QrELZV3CH4A",
-              "thumbnail": "https://i.ytimg.com/vi/QrELZV3CH4A/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=QrELZV3CH4A"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "日, '어린이 입맛' 줄고 쓴맛 즐겨…맞벌이 증가·코로나 영향",
-          "link": "https://www.yna.co.kr/view/AKR20270102037500073",
-          "pubDate": "Sat, 2 Jan 2027 11:39:42 +0900",
-          "relatedVideos": [],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "러·우크라 새해 휴전 종료…상대방 수천차례 휴전 위반 주장",
-          "link": "https://www.yna.co.kr/view/AKR20270102037200009",
-          "pubDate": "Sat, 2 Jan 2027 11:32:20 +0900",
-          "relatedVideos": [
-            {
-              "title": "\"미국 중재에 감사하다\"…러우 전쟁, 새해 휴전 첫날 또다시 '깜짝 합의' [이슈픽] / YTN",
-              "channel": "YTN",
-              "description": "러·우크라, 새해 휴전 첫날 포로 350명씩 추가 맞교환 (261231 조수현 기자) 2. 트럼프 \"푸틴, 종전 원한다는 강한 느낌 받아\" (261230 ...",
-              "videoId": "6mM9W1iS5hs",
-              "thumbnail": "https://i.ytimg.com/vi/6mM9W1iS5hs/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=6mM9W1iS5hs"
-            },
-            {
-              "title": "트럼프 \"러·우크라, 포로 1천400명 추가 교환…새해맞이 휴전\"",
-              "channel": "연합뉴스경제TV",
-              "description": "shorts #쇼츠 #트럼프 #러시아 #우크라이나 #포로교환 #새해휴전 #러우전쟁 #벨라루스 #트루스소셜 트럼프 미국 대통령은 러시아와 ...",
-              "videoId": "DOHD7VzY0xM",
-              "thumbnail": "https://i.ytimg.com/vi/DOHD7VzY0xM/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=DOHD7VzY0xM"
-            },
-            {
-              "title": "러·우크라 새해 휴전 돌입…직전까지 난타전 \"北미사일 사용\" / 연합뉴스 (Yonhapnews)",
-              "channel": "연합뉴스 Yonhapnews",
-              "description": "러·우크라 새해 휴전 돌입…직전까지 난타전 \"北미사일 사용\" (서울=연합뉴스) 난타전을 이어온 러시아와 우크라이나가 새해를 앞두고 ...",
-              "videoId": "F1gvBYAM4S8",
-              "thumbnail": "https://i.ytimg.com/vi/F1gvBYAM4S8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=F1gvBYAM4S8"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "[속보] 트럼프 \"이란 최고지도자·혁수대 수장 회의 추정 장소 공습\"",
-          "link": "https://www.yna.co.kr/view/AKR20270102037300071",
-          "pubDate": "Sat, 2 Jan 2027 11:31:04 +0900",
-          "relatedVideos": [
-            {
-              "title": "[LIVE] [속보] 트럼프 \"이란 최고지도자·혁명수비대 수장 회의 추정지 공습\" / JTBC News",
-              "channel": "JTBC News",
-              "description": "도널드 트럼프 미국 대통령이 미국과 이스라엘의 대이란 합동 공습 과정에서 이란 최고지도자와 군부 최고 수뇌부가 모인 것으로 추정 ...",
-              "videoId": "cqKlb5l6HlA",
-              "thumbnail": "https://i.ytimg.com/vi/cqKlb5l6HlA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=cqKlb5l6HlA"
-            },
-            {
-              "title": "트럼프 \"이란 최고지도자·혁수대 수장 회의 추정 장소 공습\"…사망 확률 \"70대 30\" 🚨 #Shorts",
-              "channel": "고판석의 취미생활",
-              "description": "트럼프 미국 대통령이 뉴욕타임스와의 인터뷰에서, 미국이 이란 최고지도자 모즈타바 하메네이와 이슬람혁명수비대(IRGC) 사령관 ...",
-              "videoId": "YBMyzzN5vos",
-              "thumbnail": "https://i.ytimg.com/vi/YBMyzzN5vos/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=YBMyzzN5vos"
-            },
-            {
-              "title": "[속보] 트럼프 \"최고지도자·혁수대 수장 회의 장소 공습\" / 연합뉴스TV (YonhapnewsTV)",
+              "title": "이란 봉쇄에 멈춘 유조선…호르무즈 긴장 고조 / 연합뉴스TV(YonhapnewsTV)",
               "channel": "연합뉴스TV",
-              "description": "미국과 이스라엘이 새해 첫날 이란 공습을 재개를 했는데요. 트럼프 미 대통령이 이란의 최고지도자 혁명수비대 수장 회의 장소를 공습 ...",
-              "videoId": "eQM_NqXMWAc",
-              "thumbnail": "https://i.ytimg.com/vi/eQM_NqXMWAc/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=eQM_NqXMWAc"
+              "description": "이란 #유조선 #호르무즈 ▣ 연합뉴스TV 다큐멘터리 전문 채널 '다큐디깅' 구독하기 https://www.youtube.com/@moneymove_TV ...",
+              "videoId": "Nn8YG8aL7jc",
+              "thumbnail": "https://i.ytimg.com/vi/Nn8YG8aL7jc/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Nn8YG8aL7jc"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "011200.KS",
+              "name": "HMM",
+              "changePct": 3.59,
+              "currency": "KRW",
+              "why": "간접 영향: 해상 경로 봉쇄로 인한 운임 상승 가능성에 민감합니다.",
+              "price": 24550
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "010950.KS",
+              "name": "S-Oil",
+              "changePct": 0.61,
+              "currency": "KRW",
+              "why": "간접 영향: 호르무즈 해협 긴장으로 인한 원유 수급 불안 및 유가 변동.",
+              "price": 99000
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
+              "symbol": "XOM",
+              "name": "엑슨모빌",
+              "changePct": 1.19,
+              "currency": "USD",
+              "why": "간접 영향: 중동발 공급 차질 우려에 따른 국제 유가 상승 수혜.",
+              "price": 164
             }
-          ]
+          ],
+          "summary": "이란 혁수대가 페르시아만과 오만해 유조선 접안을 전면 금지했다."
         },
         {
-          "title": "[美 이란공격 재개] 트럼프 \"공격 계속…곡괭이산 타격 가능성 매우 커\"",
-          "link": "https://www.yna.co.kr/view/AKR20270102036600071",
-          "pubDate": "Sat, 2 Jan 2027 11:21:59 +0900",
+          "title": "[美 이란공격 재개] UAE 두바이서 방공 요격 파편에 3명 사상",
+          "link": "https://www.yna.co.kr/view/AKR20270102047400009",
+          "pubDate": "Sat, 2 Jan 2027 14:25:13 +0900",
+          "relatedVideos": [
+            {
+              "title": "[🔴속보] 이란, UAE 탄도미사일·순항미사일·드론 공격…\"총 19기 요격 했지만 13명 부상\" / 연합뉴스TV(YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "아랍에미리트 국방부는 현지시간 4일 이란에서 발사된 것으로 추정되는 미사일과 드론 총 19발을 성공적으로 요격했다고 발표 ...",
+              "videoId": "9cgiUn2vH8w",
+              "thumbnail": "https://i.ytimg.com/vi/9cgiUn2vH8w/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=9cgiUn2vH8w"
+            },
+            {
+              "title": "[현장] 두바이서 파편 추락, 민간인 사망…GPS 돌연 먹통 됐다 / SBS 8뉴스",
+              "channel": "SBS 뉴스",
+              "description": "〈앵커〉 이란의 공격이 다시 이어지면서 두바이에서는 또 민간인 희생자가 나왔습니다. 이번에는 두바이로 가보겠습니다. 권영인 ...",
+              "videoId": "OHusqcvvFwk",
+              "thumbnail": "https://i.ytimg.com/vi/OHusqcvvFwk/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=OHusqcvvFwk"
+            },
+            {
+              "title": "반복된 공습에 두바이 초긴장…주재원들 철수 움직임 / 연합뉴스TV (YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "[앵커] 중동 내 미국의 핵심 동맹이자 미군 기지가 있는 아랍에미리트는 이란의 주요 공격 대상이 되고 있습니다. 두바이 국제공항은 ...",
+              "videoId": "8s50Q8Id2rU",
+              "thumbnail": "https://i.ytimg.com/vi/8s50Q8Id2rU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=8s50Q8Id2rU"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": -0.78,
+              "currency": "USD",
+              "why": "직접 관련: 패트리어트 등 방공 미사일 시스템을 공급하는 기업입니다.",
+              "price": 208
+            },
+            {
+              "symbol": "272210.KS",
+              "name": "한화시스템",
+              "changePct": 2.27,
+              "currency": "KRW",
+              "why": "간접 영향: 중동 지역 방공망 강화 수요 증가에 따른 수혜 기대.",
+              "price": 81100
+            },
+            {
+              "symbol": "028260.KS",
+              "name": "삼성물산",
+              "changePct": -3.71,
+              "price": 298500,
+              "currency": "KRW",
+              "why": "간접 영향: 중동 지역 인프라 안전 및 건설 사업 리스크 노출."
+            }
+          ],
+          "summary": "UAE 두바이에서 방공 요격 파편으로 인해 3명의 사상자가 발생했다."
+        },
+        {
+          "title": "[美 이란공격 재개] 이란, 중동 곳곳에 대대적 보복…8개월여만 전면 확전",
+          "link": "https://www.yna.co.kr/view/AKR20270102046300079",
+          "pubDate": "Sat, 2 Jan 2027 14:08:48 +0900",
+          "relatedVideos": [
+            {
+              "title": "이란, 이스라엘·미군기지 보복 공습...중동전쟁 비화 우려 / YTN",
+              "channel": "YTN",
+              "description": "[앵커] 중동 정세가 최악의 위기로 치닫고 있습니다. 미국과 이스라엘이 이란을 겨냥한 대대적인 군사작전에 들어가자 이란은 중동 내 ...",
+              "videoId": "G1f9aFRBI7M",
+              "thumbnail": "https://i.ytimg.com/vi/G1f9aFRBI7M/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=G1f9aFRBI7M"
+            },
+            {
+              "title": "[라이브] 이란 \"미 해군기지 무력화\" 대대적 보복..미군 사망자 발생, 트럼프 \"복수할 것\"｜이란-이스라엘 충돌 다시보기 / YTN 밀덕스",
+              "channel": "YTN 밀덕스",
+              "description": "미국과 이스라엘, 이란 간의 교전이 사흘째 이어지고 있습니다. 이번엔 레바논의 친이란 무장단체인 헤즈볼라도 이스라엘 공격에 나섰 ...",
+              "videoId": "4U0GEj3LnUA",
+              "thumbnail": "https://i.ytimg.com/vi/4U0GEj3LnUA/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=4U0GEj3LnUA"
+            },
+            {
+              "title": "이란도 이틀째 반격 \"최대 보복\"…중동 곳곳 불기둥 '아비규환' [뉴스7]",
+              "channel": "뉴스TVCHOSUN",
+              "description": "이란 도 가만 있지 않았는데요, 역대 최대의 보복을 다짐하며 이틀째 공격에 나섰습니다. #이스라엘 은 물론이고, 미군 기지들이 표적이 ...",
+              "videoId": "RSKBB5HXhNw",
+              "thumbnail": "https://i.ytimg.com/vi/RSKBB5HXhNw/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=RSKBB5HXhNw"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "CVX",
+              "name": "셰브론",
+              "changePct": 1.29,
+              "currency": "USD",
+              "why": "간접 영향: 전면전 확산에 따른 유가 급등 시 수익성이 개선됩니다.",
+              "price": 216
+            },
+            {
+              "symbol": "047810.KS",
+              "name": "한국항공우주",
+              "changePct": -1.67,
+              "currency": "KRW",
+              "why": "간접 영향: 글로벌 안보 위기 심화로 인한 방산 수출 기회 확대.",
+              "price": 111600
+            },
+            {
+              "symbol": "JPM",
+              "name": "JP모건",
+              "changePct": -0.95,
+              "price": 305,
+              "currency": "USD",
+              "why": "간접 영향: 전쟁 리스크로 인한 시장 변동성 확대 및 안전 자산 선호."
+            }
+          ],
+          "summary": "이란이 중동 곳곳에 대대적인 보복을 가하며 8개월여 만에 전면 확전됐다."
+        },
+        {
+          "title": "[美 이란공격 재개] 日총리 \"사태 조기 진정 중요…추이 주시\"",
+          "link": "https://www.yna.co.kr/view/AKR20270102046200073",
+          "pubDate": "Sat, 2 Jan 2027 13:55:25 +0900",
           "relatedVideos": [],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "시진핑 \"부패는 당의 최대 위험\"…5중전회 연설문 공개",
-          "link": "https://www.yna.co.kr/view/AKR20270102035800009",
-          "pubDate": "Sat, 2 Jan 2027 11:21:50 +0900",
-          "relatedVideos": [
-            {
-              "title": "숙청되는 시진핑 사람들, 군부 쿠데타 가능성은 / 이철 박사",
-              "channel": "와이스트릿 - 지식과 자산의 복리효과",
-              "description": "\"눈 건강, 두뇌 건강, 활력까지 한 번에!\" 와이즈 부스터 https://vo.la/fbnMRe 올해의 책! '내 인생을 바꾼 하루 한장' ...",
-              "videoId": "UzBjmbgVNiw",
-              "thumbnail": "https://i.ytimg.com/vi/UzBjmbgVNiw/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=UzBjmbgVNiw"
-            },
-            {
-              "title": "시진핑의 인민해방군 불신...부패의 악순환 #ytn #ytn실시간 #지금이뉴스",
-              "channel": "YTN",
-              "description": "저작권자(c) YTN 무단전재, 재배포 및 AI 데이터 활용 금지]",
-              "videoId": "7LHqA90yYV0",
-              "thumbnail": "https://i.ytimg.com/vi/7LHqA90yYV0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=7LHqA90yYV0"
-            },
-            {
-              "title": "“시진핑의 최대 우군은 트럼프”",
-              "channel": "스픽스",
-              "description": "김종대 #시진핑 #트럼프 #미7함대 #남중국해.",
-              "videoId": "VuA8HQoaHUg",
-              "thumbnail": "https://i.ytimg.com/vi/VuA8HQoaHUg/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=VuA8HQoaHUg"
-            }
-          ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "096770.KS",
+              "name": "SK이노베이션",
+              "changePct": 2.47,
+              "price": 99400,
+              "currency": "KRW",
+              "why": "간접 영향: 에너지 수입 의존도가 높은 국가의 정유사로서 유가 주시."
             },
             {
               "symbol": "005380.KS",
               "name": "현대차",
-              "changePct": 0.16
+              "changePct": 0.16,
+              "price": 318500,
+              "currency": "KRW",
+              "why": "간접 영향: 중동 정세 불안에 따른 글로벌 공급망 및 소비 심리 위축."
+            },
+            {
+              "symbol": "GS",
+              "name": "골드만삭스",
+              "changePct": -0.77,
+              "currency": "USD",
+              "why": "간접 영향: 국제 정세 변화에 따른 원자재 가격 및 거시 경제 분석.",
+              "price": 797
             }
-          ]
+          ],
+          "summary": "일본 총리가 사태의 조기 진정이 중요하며 추이를 주시하겠다고 밝혔다."
         },
         {
-          "title": "[美 이란공격 재개] \"미국, 이란 곡괭이산 타격\"<이스라엘 매체>",
-          "link": "https://www.yna.co.kr/view/AKR20270102036200009",
-          "pubDate": "Sat, 2 Jan 2027 11:21:11 +0900",
+          "title": "[美 이란공격 재개] 이란, 유엔 안보리 긴급회의 소집 요청",
+          "link": "https://www.yna.co.kr/view/AKR20270102046100009",
+          "pubDate": "Sat, 2 Jan 2027 13:50:20 +0900",
           "relatedVideos": [
             {
-              "title": "트럼프, 이란 곡괭이산 추가 타격 시사…실제 공습 여부 주목 | HRN 속보 브리핑",
-              "channel": "헤르츠 래피드 뉴스",
-              "description": "... 미국의 이란 곡괭이산 실제 추가 타격 결정 여부와 구체적인 공격 시점·규모 - 곡괭이산 지하 터널 내부의 정확한 용도와 우라늄 농축· ...",
-              "videoId": "L4noQhPjIiw",
-              "thumbnail": "https://i.ytimg.com/vi/L4noQhPjIiw/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=L4noQhPjIiw"
+              "title": "안보리 오늘 긴급회의 소집…이란의 이스라엘 공격 논의 / 연합뉴스TV (YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "안보리 오늘 긴급회의 소집…이란의 이스라엘 공격 논의 유엔 안전보장이사회가 우리 시간으로 오늘(15일) 이란의 이스라엘 공격에 ...",
+              "videoId": "kKZlJcaVJHY",
+              "thumbnail": "https://i.ytimg.com/vi/kKZlJcaVJHY/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=kKZlJcaVJHY"
             },
             {
-              "title": "[속보] 트럼프, 이란 곡괭이산 추가 타격 시사…실제 공습 여부 주목 | HRN",
-              "channel": "헤르츠 래피드 뉴스",
-              "description": "... 미국의 이란 곡괭이산 실제 추가 타격 결정 여부와 구체적인 공격 시점·규모 - 곡괭이산 지하 터널 내부의 정확한 용도와 우라늄 농축· ...",
-              "videoId": "XIhHIprkuBU",
-              "thumbnail": "https://i.ytimg.com/vi/XIhHIprkuBU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=XIhHIprkuBU"
+              "title": "[이슈] 유엔 안보리, 15일 '이란 사태' 긴급회의…미국이 요청 / 미국 이어 유럽도 \"이란 즉시 떠나라\"…영국은 대사관 임시 폐쇄 | MBN NEWS",
+              "channel": "MBN News",
+              "description": "이란 정권의 반정부 시위대 유혈 진압 사태와 관련해 미국이 군사 개입을 경고한 가운데 유엔 안전보장이사회가 긴급회의를 엽니다.",
+              "videoId": "k6ntf0hcIhE",
+              "thumbnail": "https://i.ytimg.com/vi/k6ntf0hcIhE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=k6ntf0hcIhE"
             },
             {
-              "title": "[🔴이슈를 켜라] [속보]“美, 곡괭이산 공격 통보”…‘죽음의 백조’ B-1 폭격기 출격 / 채널A",
-              "channel": "채널A News",
-              "description": "미군의 공격수위는 갈수록 높아지고 있습니다. 전투재개 이후 처음으로 '죽음의 백조'라 불리는 B-1 장거리 폭격기로 이란 혁명수비대 ...",
-              "videoId": "-F-JLSGwgd4",
-              "thumbnail": "https://i.ytimg.com/vi/-F-JLSGwgd4/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=-F-JLSGwgd4"
+              "title": "안보리 긴급 소집…유럽·중동 \"확전 차단\" 촉구 / 연합뉴스TV (YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "[앵커] 미국과 이스라엘이 이란을 겨냥한 대대적인 군사작전을 단행한 가운데, , 유엔 안전보장이사회가 긴급 회의를 소집했습니다.",
+              "videoId": "gbcczDm_A8I",
+              "thumbnail": "https://i.ytimg.com/vi/gbcczDm_A8I/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=gbcczDm_A8I"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "005490.KS",
+              "name": "POSCO홀딩스",
+              "changePct": 3.19,
+              "price": 291500,
+              "currency": "KRW",
+              "why": "간접 영향: 국제 정세 불안에 따른 원자재 가격 변동 리스크 노출."
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "105560.KS",
+              "name": "KB금융",
+              "changePct": -1.66,
+              "price": 142400,
+              "currency": "KRW",
+              "why": "간접 영향: 지정학적 리스크로 인한 환율 및 금리 변동성 확대."
             },
             {
-              "symbol": "035420.KS",
-              "name": "NAVER",
-              "changePct": -1.52
+              "symbol": "LMT",
+              "name": "록히드마틴",
+              "changePct": -0.86,
+              "currency": "USD",
+              "why": "간접 영향: 외교적 해결 실패 시 군사적 긴장 지속에 따른 수요 유지.",
+              "price": 629
             }
-          ]
+          ],
+          "summary": "이란이 유엔 안보리 긴급회의 소집을 공식 요청했다."
         },
         {
-          "title": "[美 이란공격 재개] 유가 재급등 우려…브렌트유 100달러 재돌파하나",
-          "link": "https://www.yna.co.kr/view/AKR20270102036000009",
-          "pubDate": "Sat, 2 Jan 2027 11:20:14 +0900",
+          "title": "[美 이란공격 재개] 이란 적신월사 \"27개주 이상 피격…주거지역도\"",
+          "link": "https://www.yna.co.kr/view/AKR20270102045900009",
+          "pubDate": "Sat, 2 Jan 2027 13:47:27 +0900",
           "relatedVideos": [
             {
-              "title": "중동 불안에 유가 급등…트럼프 “이란이 유가 상승 조장” [9시 뉴스] / KBS  2026.10.23.",
+              "title": "트럼프 \"하메네이 사망 확률 70대30\"…이란 27개 주 피격·중동 7개국 확전 총정리",
+              "channel": "오늘딱이슈",
+              "description": "2027년 1월 2일, 중동이 전면전으로 번졌습니다. 미국과 이스라엘이 현지 시간 1월 1일 저녁 이란 공습을 전격 재개하자, 이란은 ...",
+              "videoId": "Nb860SV9CPU",
+              "thumbnail": "https://i.ytimg.com/vi/Nb860SV9CPU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Nb860SV9CPU"
+            },
+            {
+              "title": "이란 적신월사 “201명 사망, 747명 부상” / KBS  2026.03.01.",
               "channel": "KBS News",
-              "description": "이같은 중동의 불안한 상황에 국제 유가는 다시 급등했습니다. 트럼프 미국 대통령은 국제 유가 상승이 선거에 악재로 떠오르자 이란이 ...",
-              "videoId": "anQQUdbjttw",
-              "thumbnail": "https://i.ytimg.com/vi/anQQUdbjttw/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=anQQUdbjttw"
+              "description": "미국과 이스라엘의 공격을 받은 이란에서 최소 201명이 사망하고 747명이 부상했다고 이란 적신월사가 밝혔습니다. 적신월사는 이란 ...",
+              "videoId": "u7PirG2TK9c",
+              "thumbnail": "https://i.ytimg.com/vi/u7PirG2TK9c/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=u7PirG2TK9c"
             },
             {
-              "title": "[월가월부 속보] 작전명 '진정한 동맹' ... 모즈타바 하메네이 사망 가능성 I 트럼프 오늘밤 11시 기자회견",
-              "channel": "매경 월가월부",
-              "description": "... 도발 행위 09:06 중동 전면전 위기·국제유가 급등 우려 12:34 연준 1월 금리인상 확률 89.6% 유지 14:44 월가 S&P500 목표치 8325· ...",
-              "videoId": "CMJ_w8yoFiY",
-              "thumbnail": "https://i.ytimg.com/vi/CMJ_w8yoFiY/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=CMJ_w8yoFiY"
-            },
-            {
-              "title": "유가 상승 '악재' 되나?…증시 악영향 우려 / SBS",
-              "channel": "SBS 뉴스",
-              "description": "〈앵커〉 국제 유가는 이미 급등세를 보이고 있고, 주요국 증시들도 대체로 떨어졌습니다. 이란 공습 이후 오늘(3일) 처음 열리는 우리 ...",
-              "videoId": "_MTpkRdA9TU",
-              "thumbnail": "https://i.ytimg.com/vi/_MTpkRdA9TU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=_MTpkRdA9TU"
+              "title": "[🔴속보] 이란서 최소 555명 사망·131개 도시 피격…현지 매체 적신월사 발표 인용 보도 / 연합뉴스TV(YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "이란서 최소 555명 사망·131개 도시 피격…현지 매체 적신월사 발표 인용 보도 #이란 #폭격 #공격 #하메네이 #암살 #사망 #부상 ...",
+              "videoId": "m07ojPOt1fE",
+              "thumbnail": "https://i.ytimg.com/vi/m07ojPOt1fE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=m07ojPOt1fE"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "000720.KS",
+              "name": "현대건설",
+              "changePct": -2.79,
+              "currency": "KRW",
+              "why": "간접 영향: 전후 복구 사업 및 중동 건설 현장 안전 관리 이슈.",
+              "price": 90700
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "047040.KS",
+              "name": "대우건설",
+              "changePct": -1.59,
+              "currency": "KRW",
+              "why": "간접 영향: 중동 지역 주거 및 인프라 파괴에 따른 복구 수요 가능성.",
+              "price": 11780
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
+              "symbol": "UNH",
+              "name": "유나이티드헬스",
+              "changePct": 0.17,
+              "currency": "USD",
+              "why": "간접 영향: 대규모 인명 피해 발생 시 글로벌 헬스케어 심리 영향.",
+              "price": 350
             }
-          ]
+          ],
+          "summary": "이란 적신월사는 27개주 이상이 주거지역을 포함해 피격당했다고 밝혔다."
         },
         {
-          "title": "[美 이란공격 재개] 이스라엘 총리 \"앞으로 며칠 힘든 시기…작전 길어질수도\"(종합)",
-          "link": "https://www.yna.co.kr/view/AKR20270102027651108",
-          "pubDate": "Sat, 2 Jan 2027 11:14:08 +0900",
+          "title": "[美 이란공격 재개] 중동 하늘길 또 마비…두바이 국제공항 지연·결항 속출",
+          "link": "https://www.yna.co.kr/view/AKR20270102044000108",
+          "pubDate": "Sat, 2 Jan 2027 13:42:59 +0900",
           "relatedVideos": [
             {
-              "title": "이스라엘 '비상 정부' 구성되나...네타냐후의 암흑 빛 미래 [자막뉴스] / YTN",
-              "channel": "YTN",
-              "description": "이스라엘 야권 지도자, 아이젠코트가 대통령 관저를 방문해 공식적으로 차기 정부 구성 권한을 부여받았습니다. [이츠하크 헤르조그 ...",
-              "videoId": "suInqbr8DC0",
-              "thumbnail": "https://i.ytimg.com/vi/suInqbr8DC0/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=suInqbr8DC0"
+              "title": "두바이 등 중동 하늘길 마비…특별여행주의보 발령 [굿모닝 MBN]",
+              "channel": "MBN News",
+              "description": "【 앵커멘트 】 중동 소식 조금 더 짚어 보겠습니다. 미국과 이스라엘의 공격에 이란이 대대적인 반격에 나서면서 중동 하늘길도 마비 ...",
+              "videoId": "SQFbm6fqwzg",
+              "thumbnail": "https://i.ytimg.com/vi/SQFbm6fqwzg/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=SQFbm6fqwzg"
             },
             {
-              "title": "이스라엘 여야 모두 과반 실패…네타냐후 과도총리 유지",
-              "channel": "1분정리",
-              "description": "이스라엘 총선에서 여야 모두 정부를 구성할 과반 의석을 확보하지 못한 상황을 전합니다. 네타냐후 총리는 새 정부가 출범할 때까지 ...",
-              "videoId": "F_YfkIWwA34",
-              "thumbnail": "https://i.ytimg.com/vi/F_YfkIWwA34/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=F_YfkIWwA34"
+              "title": "중동 하늘길 폐쇄! 두바이 공항 마비에 한국인 여행객들 발 묶였다 [세상만사] #두바이국제공항 #허브공항마비 #중동지역",
+              "channel": "YTN dmb",
+              "description": "중동 지역 전황이 악화하면서 이란뿐 아니라 인근 국가들의 공항이 폐쇄되는 경우가 늘고 있습니다. 특히 두바이 공항과 같은 허브공항 ...",
+              "videoId": "iNYi2kVTeOU",
+              "thumbnail": "https://i.ytimg.com/vi/iNYi2kVTeOU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=iNYi2kVTeOU"
             },
             {
-              "title": "19년 집권 네타냐후 실각… 이스라엘 새 총리 탄생 #shorts",
-              "channel": "뉴스한입 NewsBite",
-              "description": "가디 아이젠코트 야샤르당 대표가 이끄는 이스라엘 새 연정이 10일(현지시간) 크네세트 신임투표를 찬성 58표, 반대 50표로 통과 ...",
-              "videoId": "yf9RPnrRYSY",
-              "thumbnail": "https://i.ytimg.com/vi/yf9RPnrRYSY/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=yf9RPnrRYSY"
+              "title": "중동 '하늘길 마비' 사흘째…UAE 항공사들 제한적 운항 재개",
+              "channel": "연합뉴스경제TV",
+              "description": "shorts #쇼츠 #중동 #하늘길 #마비 #UAE #항공사 미국과 이스라엘의 이란 공습으로 중동 하늘길이 사흘째 마비된 가운데, 아랍 ...",
+              "videoId": "eAg1ZYuPyhA",
+              "thumbnail": "https://i.ytimg.com/vi/eAg1ZYuPyhA/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=eAg1ZYuPyhA"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "003490.KS",
+              "name": "대한항공",
+              "changePct": -0.34,
+              "currency": "KRW",
+              "why": "간접 영향: 중동 노선 우회 및 유가 상승에 따른 비용 증가 부담.",
+              "price": 29700
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "089590.KQ",
+              "name": "제주항공",
+              "changePct": 3.27,
+              "currency": "KRW",
+              "why": "간접 영향: 국제 유가 상승에 따른 항공유 비용 부담 증가.",
+              "price": 9800
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
-        },
-        {
-          "title": "[속보] 사우디 \"이란이 쏜 탄도미사일 5발 요격\" <AFP>",
-          "link": "https://www.yna.co.kr/view/AKR20270102035000108",
-          "pubDate": "Sat, 2 Jan 2027 11:02:43 +0900",
-          "relatedVideos": [
-            {
-              "title": "사우디, 이란 탄도미사일 5발 요격…트럼프 \"필요시 B-2\"·곡괭이산 타격 시사 #shorts",
-              "channel": "castle_waterz",
-              "description": "2027년 1월 2일 오전, 이란이 쏜 탄도미사일 5발을 사우디아라비아가 요격했습니다. 트럼프 대통령은 이란 공격이 끝나려면 멀었다며 ...",
-              "videoId": "-whUABcjg8c",
-              "thumbnail": "https://i.ytimg.com/vi/-whUABcjg8c/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=-whUABcjg8c"
-            },
-            {
-              "title": "사우디 \"이란 탄도미사일 5발 요격\"…트럼프 \"B-2 투입·곡괭이산 타격 가능성\" 🚨 #Shorts",
-              "channel": "고판석의 취미생활",
-              "description": "사우디아라비아가 이란에서 발사된 탄도미사일 5발을 요격했다고 발표한 가운데, 도널드 트럼프 미국 대통령은 \"이란 공격은 끝나 ...",
-              "videoId": "iDs0l_hMABI",
-              "thumbnail": "https://i.ytimg.com/vi/iDs0l_hMABI/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=iDs0l_hMABI"
-            },
-            {
-              "title": "[속보] 이란, 사우디아라비아에 탄도미사일 공격…사우디 “7발 요격” [현장영상] / 채널A",
-              "channel": "채널A News",
-              "description": "도널드 트럼프 미국 대통령이 이란을 향해 휴전에 합의하라고 최후 통첩을 한 가운데 이란이 사우디아라비아 동부 지역을 겨냥해 탄도 ...",
-              "videoId": "_ErDiaCEiiA",
-              "thumbnail": "https://i.ytimg.com/vi/_ErDiaCEiiA/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=_ErDiaCEiiA"
+              "symbol": "BA",
+              "name": "보잉",
+              "changePct": -1,
+              "currency": "USD",
+              "why": "간접 영향: 항공 운항 차질 및 항공사들의 기재 운용 계획 변경.",
+              "price": 159
             }
           ],
-          "relatedStocks": [
-            {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
-            },
-            {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
-            },
-            {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
-            }
-          ]
+          "summary": "중동 하늘길이 다시 마비되며 두바이 국제공항에서 지연과 결항이 속출했다."
         },
         {
-          "title": "[속보] 트럼프 \"이란 공격 끝나려면 멀었다…필요시 B-2 투입\"",
-          "link": "https://www.yna.co.kr/view/AKR20270102034300071",
-          "pubDate": "Sat, 2 Jan 2027 10:56:43 +0900",
+          "title": "美 이란 공격 재개에 시민단체 \"국제법 유린한 명백한 침략행위\"",
+          "link": "https://www.yna.co.kr/view/AKR20270102043800004",
+          "pubDate": "Sat, 2 Jan 2027 13:26:51 +0900",
           "relatedVideos": [
             {
-              "title": "\"끝나려면 멀었다\"… 트럼프, 이란 공습 장기전 예고·보복에 두바이 폭발음, 외교부 대책회의",
-              "channel": "야간데스크",
-              "description": "도널드 트럼프 미국 대통령이 새해 첫날 재개한 이란 공습과 관련해 \"이란 공격은 끝나려면 아직 멀었다\"며, 필요하면 B-2 폭격기도 ...",
-              "videoId": "3Ot2gA8IxD8",
-              "thumbnail": "https://i.ytimg.com/vi/3Ot2gA8IxD8/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=3Ot2gA8IxD8"
-            },
-            {
-              "title": "사우디 \"이란 탄도미사일 5발 요격\"…트럼프 \"B-2 투입·곡괭이산 타격 가능성\" 🚨 #Shorts",
-              "channel": "고판석의 취미생활",
-              "description": "트럼프 대통령 폭스뉴스 인터뷰 (연합뉴스·로이터) 트럼프 대통령은 폭스뉴스 인터뷰에서 \"이란 공격은 끝나려면 멀었다\", \"협상보다 ...",
-              "videoId": "iDs0l_hMABI",
-              "thumbnail": "https://i.ytimg.com/vi/iDs0l_hMABI/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=iDs0l_hMABI"
+              "title": "미국, 이란 대규모 공습 재개…미사일 보복에 유가 급등, 비트코인 급락",
+              "channel": "1분 충격팩트",
+              "description": "\"미국, 이란 대규모 공습 재개…미사일 보복에 유가 급등, 비트코인 급락\" 미국 현지시간 2027년 1월 1일, 미국과 이스라엘이 이란 전역 ...",
+              "videoId": "Ecx8yDXRppU",
+              "thumbnail": "https://i.ytimg.com/vi/Ecx8yDXRppU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Ecx8yDXRppU"
             },
             {
               "title": "트럼프 이란 공격 재개 검토, 뉴욕증시도 흔들 | 12월 31일 저녁 30초 뉴스",
@@ -7475,121 +7184,489 @@
               "videoId": "DNnn5Idvu4Y",
               "thumbnail": "https://i.ytimg.com/vi/DNnn5Idvu4Y/hqdefault.jpg",
               "url": "https://www.youtube.com/watch?v=DNnn5Idvu4Y"
+            },
+            {
+              "title": "[속보] 미국·이스라엘, 이란 공습 재개…이란은 미사일 반격 | 트럼프 추가 경고 #shorts",
+              "channel": "시장 나침반",
+              "description": "미국과 이스라엘이 이란에 대한 대규모 공습을 재개했습니다. (1월 2일 오전 9시 한국시간 기준, 상황이 빠르게 바뀔 수 있습니다) ...",
+              "videoId": "g6hLB7X-h68",
+              "thumbnail": "https://i.ytimg.com/vi/g6hLB7X-h68/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=g6hLB7X-h68"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "035420.KS",
+              "name": "NAVER",
+              "changePct": -1.52,
+              "price": 155300,
+              "currency": "KRW",
+              "why": "간접 영향: 국제적 이슈에 대한 여론 형성 및 뉴스 소비 증가."
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "035720.KS",
+              "name": "카카오",
+              "changePct": 0.96,
+              "currency": "KRW",
+              "why": "간접 영향: 사회적 갈등 및 이슈 확산에 따른 플랫폼 트래픽 영향.",
+              "price": 31650
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
+              "symbol": "055550.KS",
+              "name": "신한지주",
+              "changePct": -1.71,
+              "price": 86200,
+              "currency": "KRW",
+              "why": "간접 영향: 지정학적 불확실성 증대에 따른 금융 시장 변동성 관리."
             }
-          ]
+          ],
+          "summary": "미국의 이란 공격 재개에 대해 시민단체가 국제법을 유린한 침략행위라고 규"
         },
         {
-          "title": "[속보] 트럼프 \"이란 곡괭이산 타격 가능성 매우 크다\" <폭스뉴스>",
-          "link": "https://www.yna.co.kr/view/AKR20270102034200071",
-          "pubDate": "Sat, 2 Jan 2027 10:55:41 +0900",
-          "relatedVideos": [
-            {
-              "title": "사우디 \"이란 탄도미사일 5발 요격\"…트럼프 \"B-2 투입·곡괭이산 타격 가능성\" 🚨 #Shorts",
-              "channel": "고판석의 취미생활",
-              "description": "곡괭이산' 타격 가능성 언급 트럼프 대통령은 \"끝나기 전에 이란의 곡괭이산(쿠헤 콜랑)을 타격할 가능성이 매우 크다\"고 덧붙였습니다.",
-              "videoId": "iDs0l_hMABI",
-              "thumbnail": "https://i.ytimg.com/vi/iDs0l_hMABI/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=iDs0l_hMABI"
-            },
-            {
-              "title": "트럼프, 이란 곡괭이산 추가 타격 시사…실제 공습 여부 주목 | HRN 속보 브리핑",
-              "channel": "헤르츠 래피드 뉴스",
-              "description": "도널드 트럼프 미국 대통령이 현지시간 9일(한국시간 10일 새벽) 백악관 하누카 리셉션에서 앞선 공습으로 이란 핵 프로그램을 파괴 ...",
-              "videoId": "L4noQhPjIiw",
-              "thumbnail": "https://i.ytimg.com/vi/L4noQhPjIiw/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=L4noQhPjIiw"
-            },
-            {
-              "title": "[속보] 트럼프, 이란 곡괭이산 추가 타격 시사…실제 공습 여부 주목 | HRN",
-              "channel": "헤르츠 래피드 뉴스",
-              "description": "도널드 트럼프 미국 대통령이 현지시간 9일(한국시간 10일 새벽) 백악관 하누카 리셉션에서 앞선 공습으로 이란 핵 프로그램을 파괴 ...",
-              "videoId": "XIhHIprkuBU",
-              "thumbnail": "https://i.ytimg.com/vi/XIhHIprkuBU/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=XIhHIprkuBU"
-            }
-          ],
+          "title": "[美 이란공격 재개] 주이스라엘 中대사관, 국민에 안전조치 당부",
+          "link": "https://www.yna.co.kr/view/AKR20270102043600009",
+          "pubDate": "Sat, 2 Jan 2027 13:22:24 +0900",
+          "relatedVideos": [],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "032680.KQ",
+              "name": "하나투어",
+              "changePct": 1.54,
+              "currency": "KRW",
+              "why": "간접 영향: 중동 지역 여행 위험 고조로 인한 여행 수요 위축.",
+              "price": 855
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "020560.KS",
+              "name": "아시아나항공",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 해당 지역 운항 안전 우려 및 승객 감소 가능성.",
+              "price": 8550
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
+              "symbol": "V",
+              "name": "비자",
+              "changePct": -2,
+              "price": 434,
+              "currency": "USD",
+              "why": "간접 영향: 분쟁 지역 내 결제 활동 감소 및 글로벌 소비 심리 위축."
             }
-          ]
+          ],
+          "summary": "주이스라엘 중국대사관이 자국 국민에게 안전조치를 취해달라고 당부했다."
         },
         {
-          "title": "진보당, 美 '이란 공습'에 \"정부, 청해부대 우회파병 중단해야\"",
-          "link": "https://www.yna.co.kr/view/AKR20270102032700001",
-          "pubDate": "Sat, 2 Jan 2027 10:46:15 +0900",
+          "title": "[美 이란공격 재개] 이스라엘 국방 \"대화의 시간 끝나…수개월간 공습 준비\"",
+          "link": "https://www.yna.co.kr/view/AKR20270102041800079",
+          "pubDate": "Sat, 2 Jan 2027 13:17:01 +0900",
+          "relatedVideos": [],
+          "relatedStocks": [
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": -0.78,
+              "currency": "USD",
+              "why": "직접 관련: 이스라엘의 방어 체계인 아이언 돔 관련 기술 협력사.",
+              "price": 208
+            },
+            {
+              "symbol": "012450.KS",
+              "name": "한화에어로스페이스",
+              "changePct": -3.47,
+              "currency": "KRW",
+              "why": "간접 영향: 장기전 돌입 가능성에 따른 탄약 및 무기 수요 지속.",
+              "price": 750000
+            },
+            {
+              "symbol": "064350.KS",
+              "name": "현대로템",
+              "changePct": -1.72,
+              "currency": "KRW",
+              "why": "간접 영향: 지상전 및 군사적 긴장 장기화에 따른 방산 섹터 관심.",
+              "price": 74200
+            }
+          ],
+          "summary": "이스라엘 국방장관이 대화의 시간이 끝났으며 수개월간의 공습을 준비한다고 "
+        },
+        {
+          "title": "[美 이란공격 재개] 이란, 거의 전면적 인터넷 차단…영공도 폐쇄",
+          "link": "https://www.yna.co.kr/view/AKR20270102043300099",
+          "pubDate": "Sat, 2 Jan 2027 13:15:59 +0900",
           "relatedVideos": [
             {
-              "title": "청해부대 개입, 전쟁 계획과 무엇이 다릅니까? #호르무즈 #파병반대 #청해부대",
-              "channel": "진보당 진보TV",
-              "description": "온라인 당원가입 : https://jinboparty.com/pages/?p=34&u=W&step 진보당 후원 계좌 : 농협 301-0221-3827-11 후원 문의 ...",
-              "videoId": "1BT1ThPSjAM",
-              "thumbnail": "https://i.ytimg.com/vi/1BT1ThPSjAM/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=1BT1ThPSjAM"
+              "title": "인터넷 먹통에 영공 전면 폐쇄…이란, 세상과 완전히 끊겼다 [이슈ZIP]/ 연합뉴스TV(YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "미국과 이스라엘이 이란을 다시 공격한 직후 이란 전역에서 거의 인터넷이 차단됐다고 인터넷 모니터링 단체 넷블록스(NetBlocks)가 ...",
+              "videoId": "4GmY_f_Fnnk",
+              "thumbnail": "https://i.ytimg.com/vi/4GmY_f_Fnnk/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=4GmY_f_Fnnk"
             },
             {
-              "title": "미국도 끝내려는 전쟁에 파병? 청해부대 ‘꼼수 파병’ 철회하십시오",
-              "channel": "진보당 진보TV",
-              "description": "호르무즈 #파병 #우회파병 온라인 당원가입 : https://jinboparty.com/pages/?p=34&u=W&step 진보당 후원 계좌 : 농협 ...",
-              "videoId": "9QA2Pv6yw-g",
-              "thumbnail": "https://i.ytimg.com/vi/9QA2Pv6yw-g/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=9QA2Pv6yw-g"
+              "title": "\"체제 붕괴 늦추려는 의도\" 이란, 인터넷 차단...미국은 하메네이 암살 전 해킹｜지금 이 뉴스",
+              "channel": "JTBC News",
+              "description": "이란 전역에서 또 인터넷이 차단됐습니다. 가디언은 현지 시간 2일 이란 내 인터넷이 끊겼다며 휴대전화 통화만 일부 가능한 상태라고 ...",
+              "videoId": "aSq7TxOhgUI",
+              "thumbnail": "https://i.ytimg.com/vi/aSq7TxOhgUI/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=aSq7TxOhgUI"
             },
             {
-              "title": "진보당 \"청해부대 꼼수 파병 즉각 철회하라\"",
-              "channel": "오마이TV",
-              "description": "진보당 김종훈 당대표와 윤종오 원내대표, 정혜경 원내부대표, 손솔 의원, 송영주 최고위원 등 의원단들이 10일 서울 종로구 청와대 앞 ...",
-              "videoId": "r69ZUFsAuzI",
-              "thumbnail": "https://i.ytimg.com/vi/r69ZUFsAuzI/hqdefault.jpg",
-              "url": "https://www.youtube.com/watch?v=r69ZUFsAuzI"
+              "title": "이란 인터넷 연결률 8%로 급락…영공도 폐쇄, 차단 주체는 미확인",
+              "channel": "하루 생각공장",
+              "description": "공습 재개 직후 이란의 인터넷 연결률이 일주일 평균 80% 이상에서 8%로 떨어져 거의 전면 차단 상태가 됐습니다(확인, 넷블록스 ...",
+              "videoId": "dTeNp962Ld0",
+              "thumbnail": "https://i.ytimg.com/vi/dTeNp962Ld0/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=dTeNp962Ld0"
             }
           ],
           "relatedStocks": [
             {
-              "symbol": "005930.KS",
-              "name": "삼성전자",
-              "changePct": -2.54
+              "symbol": "017670.KS",
+              "name": "SK텔레콤",
+              "changePct": 0.13,
+              "price": 74600,
+              "currency": "KRW",
+              "why": "간접 영향: 글로벌 통신 인프라 단절에 따른 로밍 및 통신망 영향."
             },
             {
-              "symbol": "000660.KS",
-              "name": "SK하이닉스",
-              "changePct": -2.42
+              "symbol": "003490.KS",
+              "name": "대한항공",
+              "changePct": -0.34,
+              "currency": "KRW",
+              "why": "간접 영향: 영공 폐쇄로 인한 항로 우회 및 연료비 증가.",
+              "price": 29700
             },
             {
-              "symbol": "005380.KS",
-              "name": "현대차",
-              "changePct": 0.16
+              "symbol": "QCOM",
+              "name": "퀄컴",
+              "changePct": -1.31,
+              "price": 158,
+              "currency": "USD",
+              "why": "간접 영향: 통신 장비 및 모바일 칩셋의 글로벌 공급망 불안 요소."
             }
-          ]
+          ],
+          "summary": "이란이 거의 전면적으로 인터넷을 차단하고 영공도 폐쇄했다."
+        },
+        {
+          "title": "인니 술라웨시섬 폭우로 돌발 홍수…최소 18명 사망·실종",
+          "link": "https://www.yna.co.kr/view/AKR20270102042400084",
+          "pubDate": "Sat, 2 Jan 2027 12:58:54 +0900",
+          "relatedVideos": [
+            {
+              "title": "폭우로 인도네시아 수마트라 섬 산사태…최소 10명 사망 / 채널A / 이야기 더",
+              "channel": "이야기 더",
+              "description": "폭우로 인도네시아 수마트라 섬 산사태…최소 10명 사망 인도네시아, 11월부터 4월까지 '우기'…피해 빈번 우기로 일주일 동안 폭우…",
+              "videoId": "LD-4iXDKO_c",
+              "thumbnail": "https://i.ytimg.com/vi/LD-4iXDKO_c/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=LD-4iXDKO_c"
+            },
+            {
+              "title": "인도네시아 술라웨시섬 홍수ㆍ산사태…26명 사망ㆍ24명 실종 / 연합뉴스TV (YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "인도네시아 술라웨시섬 홍수ㆍ산사태…26명 사망ㆍ24명 실종 인도네시아 술라웨시섬 남부 지역에서 폭우로 제방이 무너지고 산사태 ...",
+              "videoId": "ZnOlJ700fzE",
+              "thumbnail": "https://i.ytimg.com/vi/ZnOlJ700fzE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=ZnOlJ700fzE"
+            },
+            {
+              "title": "인니 술라웨시 섬 홍수·산사태...59명 사망·25명 실종 / YTN",
+              "channel": "YTN",
+              "description": "인도네시아 술라웨시 섬 남부에서 발생한 홍수와 산사태로 인한 사망자가 59명으로 늘어났습니다. 인도네시아 재난 당국 대변인은 남( ...",
+              "videoId": "4JLYPda5MfQ",
+              "thumbnail": "https://i.ytimg.com/vi/4JLYPda5MfQ/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=4JLYPda5MfQ"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "005830.KS",
+              "name": "DB손해보험",
+              "changePct": -0.34,
+              "currency": "KRW",
+              "why": "간접 영향: 자연재해 발생에 따른 보험금 지급 및 손해율 변동.",
+              "price": 177600
+            },
+            {
+              "symbol": "000720.KS",
+              "name": "현대건설",
+              "changePct": -2.79,
+              "currency": "KRW",
+              "why": "간접 영향: 동남아 지역 인프라 복구 및 방재 시설 수요 기대.",
+              "price": 90700
+            },
+            {
+              "symbol": "CAT",
+              "name": "캐터필러",
+              "changePct": -1.11,
+              "currency": "USD",
+              "why": "간접 영향: 홍수 피해 복구를 위한 건설 및 중장비 수요 발생.",
+              "price": 568
+            }
+          ],
+          "summary": "인도네시아 술라웨시섬에서 폭우로 돌발 홍수가 발생해 최소 18명이 사망하"
+        },
+        {
+          "title": "[美 이란공격 재개] '탄광 속 카나리아' 비트코인 급락세",
+          "link": "https://www.yna.co.kr/view/AKR20270102042300009",
+          "pubDate": "Sat, 2 Jan 2027 12:56:09 +0900",
+          "relatedVideos": [],
+          "relatedStocks": [
+            {
+              "symbol": "039490.KS",
+              "name": "키움증권",
+              "changePct": -6.08,
+              "currency": "KRW",
+              "why": "간접 영향: 위험 자산 회피 심리 확산에 따른 거래 대금 변동.",
+              "price": 224000
+            },
+            {
+              "symbol": "005940.KS",
+              "name": "NH투자증권",
+              "changePct": 0.2,
+              "currency": "KRW",
+              "why": "간접 영향: 투자 심리 위축에 따른 증권 시장 전반의 변동성 확대.",
+              "price": 25600
+            },
+            {
+              "symbol": "GS",
+              "name": "골드만삭스",
+              "changePct": -0.77,
+              "currency": "USD",
+              "why": "간접 영향: 글로벌 금융 시장의 위험 자산 선호도 변화에 민감합니다.",
+              "price": 797
+            }
+          ],
+          "summary": "미국의 이란 공격 재개 소식에 탄광 속 카나리아로 불리는 비트코인이 급락"
+        },
+        {
+          "title": "[美 이란공격 재개] 이란 시민들 \"지긋지긋하고 불안해…짐 싸서 떠날 준비\"",
+          "link": "https://www.yna.co.kr/view/AKR20270102042200009",
+          "pubDate": "Sat, 2 Jan 2027 12:55:27 +0900",
+          "relatedVideos": [
+            {
+              "title": "일촉즉발, 이란 vs 이스라엘과 미국.. 이란 시위 지켜보는 이스라엘의 속내 #교양이를부탁해",
+              "channel": "교양이를 부탁해",
+              "description": "[비즈니스 문의] 교양이를 부탁해, 출연•협찬•콘텐츠 문의: sbs_explained@sbs.co.kr 들을수록 똑똑해지는 지식뉴스, 교양이를 부탁해 ...",
+              "videoId": "D3iE-1XU4xA",
+              "thumbnail": "https://i.ytimg.com/vi/D3iE-1XU4xA/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=D3iE-1XU4xA"
+            },
+            {
+              "title": "\"미국 공격만이 희망\" [3만 명 사망] 이란 시위대의 충격 고백",
+              "channel": "지금미국뉴스",
+              "description": "\"우리는 단지 미국과 이스라엘의 공격을 기다리고 있습니다. 이것만이 이 정권을 끝낼 수 있습니다.\" 지난 12월 말 시작된 이란 시위 ...",
+              "videoId": "XN80F6Zty7k",
+              "thumbnail": "https://i.ytimg.com/vi/XN80F6Zty7k/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=XN80F6Zty7k"
+            },
+            {
+              "title": "'21명 사망' 이란 반정부 시위 확산...매일 부추기는 트럼프 / YTN",
+              "channel": "YTN",
+              "description": "[앵커] 이란의 반정부 시위로 숨진 사람이 최소 21명으로 늘어난 가운데 시위가 해외로 확산하고 있습니다. 이런 와중에 트럼프 미국 ...",
+              "videoId": "0yHrY-h8CLI",
+              "thumbnail": "https://i.ytimg.com/vi/0yHrY-h8CLI/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=0yHrY-h8CLI"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "139480.KS",
+              "name": "이마트",
+              "changePct": 3.64,
+              "currency": "KRW",
+              "why": "간접 영향: 전쟁 불안에 따른 생필품 사재기 등 소비 패턴 변화.",
+              "price": 76800
+            },
+            {
+              "symbol": "097950.KS",
+              "name": "CJ제일제당",
+              "changePct": 1.44,
+              "currency": "KRW",
+              "why": "간접 영향: 비상식량 수요 및 글로벌 곡물 가격 변동 영향.",
+              "price": 189800
+            },
+            {
+              "symbol": "WMT",
+              "name": "월마트",
+              "changePct": -0.07,
+              "price": 123,
+              "currency": "USD",
+              "why": "간접 영향: 글로벌 지정학적 위기 시 생필품 유통망의 중요성 부각."
+            }
+          ],
+          "summary": "이란 시민들이 지긋지긋하고 불안하다며 짐을 싸서 떠날 준비를 하고 있다고"
+        },
+        {
+          "title": "[美 이란공격 재개] 트럼프, 두 개의 전쟁 동시 진행하나…쿠바도 위기감 고조",
+          "link": "https://www.yna.co.kr/view/AKR20270102042100087",
+          "pubDate": "Sat, 2 Jan 2027 12:53:02 +0900",
+          "relatedVideos": [
+            {
+              "title": "트럼프, '두 전쟁 종식론' 주장…\"성과 나올수도\" / 연합뉴스TV (YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "미국 중앙정보국 CIA 국장이 극비리에 러시아를 방문한 가운데, 도널드 트럼프 대통령은 \"이제 뭔가 성과가 나올 수 있다\"고 주장 ...",
+              "videoId": "Bmz8_vAJXyY",
+              "thumbnail": "https://i.ytimg.com/vi/Bmz8_vAJXyY/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=Bmz8_vAJXyY"
+            },
+            {
+              "title": "트럼프 사실상 전쟁 승리 선언 #뉴픽",
+              "channel": "뉴픽_newpick",
+              "description": "미국 #트럼프 #이스라엘 #이란 #중동전쟁 트렌드를 읽고 싶다면? 요즘 세대가 주목한 채널A 뉴스를 다 모았다! Copyright C 채널A.",
+              "videoId": "B9S2KGHKPuE",
+              "thumbnail": "https://i.ytimg.com/vi/B9S2KGHKPuE/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=B9S2KGHKPuE"
+            },
+            {
+              "title": "트럼프, 이란 다시 때렸다 \"유례없는 규모\" | 월드 브리핑 #shorts",
+              "channel": "월드 브리핑",
+              "description": "트럼프 미국 대통령이 미국과 이스라엘이 이란을 다시 공격했다고 밝혔습니다. 이란 국영매체는 테헤란 등에서 폭발이 있었다고 ...",
+              "videoId": "vDxouuF_560",
+              "thumbnail": "https://i.ytimg.com/vi/vDxouuF_560/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=vDxouuF_560"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "LMT",
+              "name": "록히드마틴",
+              "changePct": -0.86,
+              "currency": "USD",
+              "why": "직접 관련: 미국의 국방 정책 변화와 군사력 증강의 핵심 수혜주.",
+              "price": 629
+            },
+            {
+              "symbol": "RTX",
+              "name": "RTX",
+              "changePct": -0.78,
+              "currency": "USD",
+              "why": "직접 관련: 다발적 분쟁 발생 시 미사일 방어 시스템 수요 급증.",
+              "price": 208
+            },
+            {
+              "symbol": "012450.KS",
+              "name": "한화에어로스페이스",
+              "changePct": -3.47,
+              "currency": "KRW",
+              "why": "간접 영향: 미국 중심의 우방국 무기 체계 현대화 수요 증가.",
+              "price": 750000
+            }
+          ],
+          "summary": "트럼프가 두 개의 전쟁을 동시에 진행하는 가운데 쿠바에서도 위기감이 고조"
+        },
+        {
+          "title": "[美 이란공격 재개] 이란 원자력청 \"포르도 핵시설 피격…방사능 위험 없어\"",
+          "link": "https://www.yna.co.kr/view/AKR20270102041700079",
+          "pubDate": "Sat, 2 Jan 2027 12:43:39 +0900",
+          "relatedVideos": [
+            {
+              "title": "[속보] 포르도 핵시설 피격·전 핵대표 사망…지도부 겨냥 | 60화",
+              "channel": "Chuls 나우",
+              "description": "[속보] 포르도 핵시설 피격·전 핵대표 사망…지도부 겨냥 | 60화 이란 원자력청(AEOI)이 국영TV를 통해 포르도(Fordow) 지하 핵시설이 ...",
+              "videoId": "0yl0X-QOw3A",
+              "thumbnail": "https://i.ytimg.com/vi/0yl0X-QOw3A/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=0yl0X-QOw3A"
+            },
+            {
+              "title": "[시사쇼 정치다] 포르도 핵시설에 '폭탄 구멍 6개'… 트럼프 \"핵농축 시설 완전 제거\"",
+              "channel": "시사팩트 오늘",
+              "description": "미국이 벙커버스터 폭탄을 전격적으로 투하하면서, 이란 핵시설이 실제로 얼마나 피해를 입었는지에 관심이 쏠립니다. 미국은 이란의 ...",
+              "videoId": "MV3Zv49v5PY",
+              "thumbnail": "https://i.ytimg.com/vi/MV3Zv49v5PY/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=MV3Zv49v5PY"
+            },
+            {
+              "title": "이란 포르도 핵시설 폭격 작전: B-2 스텔스의 '미드나잇 해머' 실제 상황 #shorts",
+              "channel": "거인의 일생",
+              "description": "전 세계를 깜짝 놀라게 했던 미국의 비밀 군사 작전, 코드네임 '미드나잇 해머(Midnight Hammer)'의 전말을 공개합니다. 본 영상은 ...",
+              "videoId": "-PmLSW5D-SU",
+              "thumbnail": "https://i.ytimg.com/vi/-PmLSW5D-SU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=-PmLSW5D-SU"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "034020.KS",
+              "name": "두산에너빌리티",
+              "changePct": 0.36,
+              "currency": "KRW",
+              "why": "간접 영향: 핵시설 관련 이슈 발생 시 원자력 안전 및 기술 부각.",
+              "price": 56100
+            },
+            {
+              "symbol": "015760.KS",
+              "name": "한국전력",
+              "changePct": -1.27,
+              "currency": "KRW",
+              "why": "간접 영향: 글로벌 에너지 안보 및 원자력 발전 리스크 민감도.",
+              "price": 27200
+            },
+            {
+              "symbol": "000720.KS",
+              "name": "현대건설",
+              "changePct": -2.79,
+              "currency": "KRW",
+              "why": "간접 영향: 원전 건설 및 유지보수 관련 기술력을 보유한 건설사.",
+              "price": 90700
+            }
+          ],
+          "summary": "이란 원자력청은 포르도 핵시설이 피격됐으나 방사능 위험은 없다고 밝혔다."
+        },
+        {
+          "title": "[美 이란공격 재개] 이스라엘 교민 \"사이렌에 가족과 방공호 대피\"",
+          "link": "https://www.yna.co.kr/view/AKR20270102041600108",
+          "pubDate": "Sat, 2 Jan 2027 12:41:54 +0900",
+          "relatedVideos": [
+            {
+              "title": "이스라엘 교민, 잠도 방공호에서…‘일상이 된 사이렌’ / 채널A / 뉴스A",
+              "channel": "채널A News",
+              "description": "이스라엘 교민, 잠도 방공호에서…'일상이 된 사이렌' 이스라엘에 남아있는 우리 교민들은 밤낮으로 계속되는 공습경보와 대피 생활로 ...",
+              "videoId": "aGe12LmJFsU",
+              "thumbnail": "https://i.ytimg.com/vi/aGe12LmJFsU/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=aGe12LmJFsU"
+            },
+            {
+              "title": "공습사이렌으로 방공호로 대피하는 유대인 아이들 #israel #war #iran #prayforisrael #amisraelchai #💔",
+              "channel": "One New Man TV",
+              "videoId": "xI6hECjggZo",
+              "thumbnail": "https://i.ytimg.com/vi/xI6hECjggZo/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=xI6hECjggZo"
+            },
+            {
+              "title": "[뉴스포커스] \"사이렌 울려 방공호로 대피\"…이스라엘 교민 현지 상황은 / 연합뉴스TV (YonhapnewsTV)",
+              "channel": "연합뉴스TV",
+              "description": "[뉴스포커스] \"사이렌 울려 방공호로 대피\"…이스라엘 교민 현지 상황은 [전화연결 : 황영신 이스라엘 교민] 이란의 이스라엘 본토 공격 ...",
+              "videoId": "dwFPvdlUFFk",
+              "thumbnail": "https://i.ytimg.com/vi/dwFPvdlUFFk/hqdefault.jpg",
+              "url": "https://www.youtube.com/watch?v=dwFPvdlUFFk"
+            }
+          ],
+          "relatedStocks": [
+            {
+              "symbol": "272210.KS",
+              "name": "한화시스템",
+              "changePct": 2.27,
+              "currency": "KRW",
+              "why": "간접 영향: 이스라엘식 방공 시스템 및 경보 체계 관련 기술 부각.",
+              "price": 81100
+            },
+            {
+              "symbol": "000810.KS",
+              "name": "삼성화재",
+              "changePct": 0,
+              "currency": "KRW",
+              "why": "간접 영향: 전쟁 리스크에 따른 해외 거주자 및 자산 보험 이슈.",
+              "price": 602000
+            },
+            {
+              "symbol": "LMT",
+              "name": "록히드마틴",
+              "changePct": -0.86,
+              "currency": "USD",
+              "why": "간접 영향: 민간인 보호를 위한 방어용 무기 체계의 중요성 증대.",
+              "price": 629
+            }
+          ],
+          "summary": "이스라엘 교민이 사이렌 울림에 따라 가족과 함께 방공호로 대피했다고 전했"
         }
       ]
     }
@@ -7601,7 +7678,7 @@
     "usEtfs": 24,
     "economyRss": 120,
     "worldRss": 120,
-    "youtubeHeadlines": 37,
+    "youtubeHeadlines": 36,
     "marketContextItems": 9,
     "dipKr": 20,
     "dipUs": 20,
@@ -7641,7 +7718,7 @@
       "key": "usdkrw",
       "label": "원/달러",
       "value": 1326.8,
-      "changePct": -0.28,
+      "changePct": -0.51,
       "decimals": 2,
       "suffix": "원"
     },
@@ -7679,90 +7756,21 @@
   ],
   "note": "가격·등락률은 네이버 증권(국내주식·ETF) / Yahoo Finance(해외주식·ETF) 기준, 뉴스 제목은 연합뉴스 RSS 기준입니다. 내일 주목은 가능성 신호이며 상승을 보장하지 않습니다.",
   "briefing": {
-    "headline": "코스피 5,177.80 하락 — 오늘 볼 것 3가지",
+    "headline": "미 이란공격 재개와 글로벌 시장 영향",
     "lines": [
-      "간밤 미국장은 S&P 500 7,265.61(▼0.90%), 나스닥 24,493.17(▼0.96%)로 마감했어요. 변동성 지표 VIX는 17.69(▲5.17%)예요.",
-      "국내 지수는 코스피 5,177.80(▼1.16%), 코스닥 779.11(▲2.27%)예요. 원/달러 1,326.80원(▼0.28%), 미국 10년물 5.20%(▲2.85%), WTI 유가 $80.64(▲5.61%), 금 $3,588.9(▲1.56%).",
-      "오늘 경제 뉴스는 “[마켓노트] 비정상의 정상화는 물가에서 시작된다” 등이 중심이에요. 국내 주목 1위는 삼성바이오로직스(주목 점수 89)이에요. 가능성은 신호일 뿐 상승을 보장하지 않아요."
+      "간밤 미국장은 S&P 500이 -0.9%, 나스닥이 -0.96% 하락하고 VIX는 17.69로 5.17% 올랐습니다.",
+      "WTI 유가가 80.64달러로 5.61% 상승한 가운데, 코스피는 5177.8로 마감된 바 있습니다.",
+      "미 이란공격 재개 보도와 K바이오의 JP모건 출격 소식이 다음 거래일 흐름에 영향을 줄 것으로 보입니다."
     ],
-    "source": "rule"
+    "source": "gemini"
   },
   "todayKeywords": {
-    "source": "rule",
+    "source": "gemini",
     "items": [
-      {
-        "keyword": "미국 정책",
-        "why": "미국 정책은 수출과 환율을 통해 한국 회사들에도 영향을 줘요.",
-        "heat": 100,
-        "relatedStocks": [
-          {
-            "symbol": "005930.KS",
-            "name": "삼성전자",
-            "changePct": -2.54,
-            "price": 176500,
-            "currency": "KRW"
-          },
-          {
-            "symbol": "005380.KS",
-            "name": "현대차",
-            "changePct": 0.16,
-            "price": 318500,
-            "currency": "KRW"
-          },
-          {
-            "symbol": "NVDA",
-            "name": "엔비디아",
-            "changePct": -1.33,
-            "price": 135,
-            "currency": "USD",
-            "why": "미국 정책와 연결되는 종목이에요"
-          }
-        ],
-        "headlines": [
-          {
-            "title": "[美 이란공격 재개] 트럼프 \"이란 최고지도자·혁수대 수장 회의 추정 장소 공습\"",
-            "link": "https://www.yna.co.kr/view/AKR20270102037351071"
-          },
-          {
-            "title": "[美 이란공격 재개] 무력으로 이란 굴복 노리는 트럼프…확전 부메랑 되나",
-            "link": "https://www.yna.co.kr/view/AKR20270102035700071"
-          },
-          {
-            "title": "[美 이란공격 재개] 트럼프, 새해벽두 전쟁 불길…쿠바 나흘만에 이란 때렸다",
-            "link": "https://www.yna.co.kr/view/AKR20270102036800072"
-          }
-        ],
-        "relatedVideos": [
-          {
-            "title": "[LIVE] [속보] 트럼프 \"이란 최고지도자·혁명수비대 수장 회의 추정지 공습\" / JTBC News",
-            "channel": "JTBC News",
-            "description": "도널드 트럼프 미국 대통령이 미국과 이스라엘의 대이란 합동 공습 과정에서 이란 최고지도자와 군부 최고 수뇌부가 모인 것으로 추정 ...",
-            "videoId": "cqKlb5l6HlA",
-            "thumbnail": "https://i.ytimg.com/vi/cqKlb5l6HlA/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=cqKlb5l6HlA"
-          },
-          {
-            "title": "트럼프 \"이란 최고지도자·혁수대 수장 회의 추정 장소 공습\"…사망 확률 \"70대 30\" 🚨 #Shorts",
-            "channel": "고판석의 취미생활",
-            "description": "트럼프 미국 대통령이 뉴욕타임스와의 인터뷰에서, 미국이 이란 최고지도자 모즈타바 하메네이와 이슬람혁명수비대(IRGC) 사령관 ...",
-            "videoId": "YBMyzzN5vos",
-            "thumbnail": "https://i.ytimg.com/vi/YBMyzzN5vos/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=YBMyzzN5vos"
-          },
-          {
-            "title": "[속보] 트럼프 \"최고지도자·혁수대 수장 회의 장소 공습\" / 연합뉴스TV (YonhapnewsTV)",
-            "channel": "연합뉴스TV",
-            "description": "미국과 이스라엘이 새해 첫날 이란 공습을 재개를 했는데요. 트럼프 미 대통령이 이란의 최고지도자 혁명수비대 수장 회의 장소를 공습 ...",
-            "videoId": "eQM_NqXMWAc",
-            "thumbnail": "https://i.ytimg.com/vi/eQM_NqXMWAc/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=eQM_NqXMWAc"
-          }
-        ]
-      },
       {
         "keyword": "물가·고용",
         "why": "물가와 고용 숫자는 금리 결정의 근거라 시장 전체가 주목해요.",
-        "heat": 63,
+        "heat": 100,
         "relatedStocks": [
           {
             "symbol": "105560.KS",
@@ -7831,9 +7839,80 @@
         ]
       },
       {
+        "keyword": "가상자산",
+        "why": "코인 가격이 흔들리면 관련 금융·플랫폼 종목도 함께 움직여요.",
+        "heat": 100,
+        "relatedStocks": [
+          {
+            "symbol": "035720.KS",
+            "name": "카카오",
+            "changePct": 0.96,
+            "currency": "KRW",
+            "why": "가상자산와 연결되는 종목이에요",
+            "price": 31650
+          },
+          {
+            "symbol": "039490.KS",
+            "name": "키움증권",
+            "changePct": -6.08,
+            "currency": "KRW",
+            "why": "가상자산와 연결되는 종목이에요",
+            "price": 224000
+          },
+          {
+            "symbol": "005940.KS",
+            "name": "NH투자증권",
+            "changePct": 0.2,
+            "currency": "KRW",
+            "why": "가상자산와 연결되는 종목이에요",
+            "price": 25600
+          }
+        ],
+        "headlines": [
+          {
+            "title": "[코인프리즘] 코인 한파 속 거래 판도 변화…비트코인·이더리움 희비",
+            "link": "https://www.yna.co.kr/view/AKR20270101054400002"
+          },
+          {
+            "title": "[코인인사이트] 거래도 상담도 멈췄다…'개점휴업' 코인 거래소",
+            "link": "https://www.yna.co.kr/view/AKR20270101059600002"
+          },
+          {
+            "title": "[美 이란공격 재개] '탄광 속 카나리아' 비트코인 급락세",
+            "link": "https://www.yna.co.kr/view/AKR20270102042300009"
+          }
+        ],
+        "relatedVideos": [
+          {
+            "title": "비트코인 또 손절했어요..",
+            "channel": "퇴근후차트",
+            "description": "비트코인 #비트코인단타 #코인단타 #코인장투 #비트코인하는법 #비트코인선물거래 #비트코인선물 #코인선물거래 #코인선물.",
+            "videoId": "0N1ScsJ8j8E",
+            "thumbnail": "https://i.ytimg.com/vi/0N1ScsJ8j8E/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=0N1ScsJ8j8E"
+          },
+          {
+            "title": "비트코인 기다리던 51K 뚫기 쉽지않다?! (feat. 30억 트레이더가 본 위아래 유동성)",
+            "channel": "코인깡패",
+            "description": "코깡의 트레이더 아지트 (공부방) - https://cryptomagz.co.kr/boards/QxBtX1WuHlKRylbKLopF/ggrUqAKsck3IstYL3EJ9?rc=cg ...",
+            "videoId": "NYejT0qF8r0",
+            "thumbnail": "https://i.ytimg.com/vi/NYejT0qF8r0/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=NYejT0qF8r0"
+          },
+          {
+            "title": "비트코인 조만간 반전이 일어납니다",
+            "channel": "코미남 - 코인에 미친 남자",
+            "description": "무료 텔레그램방 입장 https://t.me/BIT_DTR 멤버십 가입 링크 (월 54000원) ...",
+            "videoId": "us_9y1gpUxM",
+            "thumbnail": "https://i.ytimg.com/vi/us_9y1gpUxM/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=us_9y1gpUxM"
+          }
+        ]
+      },
+      {
         "keyword": "바이오",
         "why": "신약 임상 결과 하나에 주가가 크게 오르내리는 업종이에요.",
-        "heat": 55,
+        "heat": 80,
         "relatedStocks": [
           {
             "symbol": "068270.KS",
@@ -7898,7 +7977,7 @@
       {
         "keyword": "반도체",
         "why": "AI와 전자제품의 핵심 부품이라, 반도체 뉴스는 삼성전자·SK하이닉스 같은 큰 회사 주가에 바로 영향을 줘요.",
-        "heat": 48,
+        "heat": 60,
         "relatedStocks": [
           {
             "symbol": "005930.KS",
@@ -7930,216 +8009,91 @@
         ],
         "relatedVideos": [
           {
-            "title": "반도체 산단 판 커졌다…호남에 무슨 일이",
-            "channel": "서울경제TV",
-            "description": "본 방송은 12월 16일 촬영하였습니다. 시청에 참고하시길 바랍니다. #호남반도체 #반도체국가산단 #438만평 #광주전남 #반도체메가 ...",
-            "videoId": "9YDm27rRxx8",
-            "thumbnail": "https://i.ytimg.com/vi/9YDm27rRxx8/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=9YDm27rRxx8"
-          },
-          {
-            "title": "규모 커지는 호남권 반도체 산단…팹 늘어나나? / KBS 2026.12.15.",
-            "channel": "KBS NEWS 전남광주",
-            "description": "[앵커] 호남권 반도체 산업단지의 규모가 당초 예정보다 배 가까이 커질 것으로 보입니다. 기존 계획인 4기보다 더 많은 반도체 공장이 ...",
-            "videoId": "QXEZex248ao",
-            "thumbnail": "https://i.ytimg.com/vi/QXEZex248ao/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=QXEZex248ao"
-          },
-          {
             "title": "호남 반도체산단 438만평, 그런데 공장은 왜 4기 그대로일까",
             "channel": "WISEKEY. 와이즈키",
             "description": "호남권 반도체 국가산업단지가 15일 국무회의 의결로 438만평으로 커졌습니다. 지난 7월 후보지보다 188만평이 늘었지만 우선 추진 ...",
             "videoId": "UUByEwG2gdw",
             "thumbnail": "https://i.ytimg.com/vi/UUByEwG2gdw/hqdefault.jpg",
             "url": "https://www.youtube.com/watch?v=UUByEwG2gdw"
+          },
+          {
+            "title": "'주택도 다 해줄게'라더니…44만 평 배후도시, 가구 수는 '미정'",
+            "channel": "한입이슈",
+            "description": "예타 면제, 이대로 괜찮을까요? 여러분의 의견을 댓글로 남겨주세요! #호남반도체 #예타면제 #한입이슈 #Shorts 호남권 반도체 첨단 ...",
+            "videoId": "D6twpqfJ4eY",
+            "thumbnail": "https://i.ytimg.com/vi/D6twpqfJ4eY/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=D6twpqfJ4eY"
+          },
+          {
+            "title": "호남 반도체 배후도시 44만 평, 집 지을 땅은 19만 평입니다",
+            "channel": "JoyLab Research | 50+ 주식공부",
+            "description": "호남 반도체 산단 북쪽에 44만 평 배후도시를 만드는 구상이 공개됐습니다. 그중 집 지을 땅은 19만 평입니다. 공장은 2030년에 ...",
+            "videoId": "cOuBTf5-S7Y",
+            "thumbnail": "https://i.ytimg.com/vi/cOuBTf5-S7Y/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=cOuBTf5-S7Y"
           }
         ]
       },
       {
-        "keyword": "에너지·유가",
-        "why": "유가와 전기 요금은 정유·전력 회사뿐 아니라 물가 전체에 영향을 줘요.",
-        "heat": 48,
+        "keyword": "방산·조선",
+        "why": "해외 수주 뉴스가 나오면 조선·방산 회사가 크게 움직이는 경우가 많아요.",
+        "heat": 60,
         "relatedStocks": [
           {
-            "symbol": "096770.KS",
-            "name": "SK이노베이션",
-            "changePct": 2.47,
-            "price": 99400,
+            "symbol": "012450.KS",
+            "name": "한화에어로스페이스",
+            "changePct": -3.47,
             "currency": "KRW",
-            "why": "에너지·유가와 연결되는 종목이에요"
+            "why": "방산·조선와 연결되는 종목이에요",
+            "price": 750000
           },
           {
-            "symbol": "015760.KS",
-            "name": "한국전력",
-            "changePct": -1.27,
+            "symbol": "042660.KS",
+            "name": "한화오션",
+            "changePct": 0.76,
             "currency": "KRW",
-            "why": "에너지·유가와 연결되는 종목이에요",
-            "price": 27200
+            "why": "방산·조선와 연결되는 종목이에요",
+            "price": 53000
           },
           {
-            "symbol": "XOM",
-            "name": "엑슨모빌",
-            "changePct": 1.19,
-            "currency": "USD",
-            "why": "에너지·유가와 연결되는 종목이에요",
-            "price": 164
+            "symbol": "064350.KS",
+            "name": "현대로템",
+            "changePct": -1.72,
+            "currency": "KRW",
+            "why": "방산·조선와 연결되는 종목이에요",
+            "price": 74200
           }
         ],
         "headlines": [
           {
-            "title": "[美 이란공격 재개] 유가 재급등 우려…브렌트유 100달러 재돌파하나",
-            "link": "https://www.yna.co.kr/view/AKR20270102036000009"
+            "title": "[美 이란공격 재개] 이란 혁수대 \"페르시아만·오만해 유조선 접안 전면 금지\"",
+            "link": "https://www.yna.co.kr/view/AKR20270102047500079"
           }
         ],
         "relatedVideos": [
           {
-            "title": "중동 불안에 유가 급등…트럼프 “이란이 유가 상승 조장” [9시 뉴스] / KBS  2026.10.23.",
+            "title": "[현장연결] ‘유조선 피격’ 불바다 된 페르시아만…이란 “유가 200달러 각오하라” [9시 뉴스] / KBS  2026.03.12.",
             "channel": "KBS News",
-            "description": "이같은 중동의 불안한 상황에 국제 유가는 다시 급등했습니다. 트럼프 미국 대통령은 국제 유가 상승이 선거에 악재로 떠오르자 이란이 ...",
-            "videoId": "anQQUdbjttw",
-            "thumbnail": "https://i.ytimg.com/vi/anQQUdbjttw/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=anQQUdbjttw"
+            "description": "이란이 세계 경제에 충격을 주겠단 전략을 더 거세게 밀어붙이고 있습니다. 아라비아반도 북쪽의 이라크에서 남쪽 오만까지, 전 해역 ...",
+            "videoId": "yYXaFuJJ0fo",
+            "thumbnail": "https://i.ytimg.com/vi/yYXaFuJJ0fo/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=yYXaFuJJ0fo"
           },
           {
-            "title": "[월가월부 속보] 작전명 '진정한 동맹' ... 모즈타바 하메네이 사망 가능성 I 트럼프 오늘밤 11시 기자회견",
-            "channel": "매경 월가월부",
-            "description": "... 도발 행위 09:06 중동 전면전 위기·국제유가 급등 우려 12:34 연준 1월 금리인상 확률 89.6% 유지 14:44 월가 S&P500 목표치 8325· ...",
-            "videoId": "CMJ_w8yoFiY",
-            "thumbnail": "https://i.ytimg.com/vi/CMJ_w8yoFiY/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=CMJ_w8yoFiY"
+            "title": "2026년 호르무즈 해협 봉쇄, 이란 혁명수비대 유조선 전원 격침 경고...브렌트유 126달러 폭등",
+            "channel": "코리아 비하인드",
+            "description": "2026년 2월 28일, 전 세계 원유의 20퍼센트가 지나가는 폭 33킬로미터의 호르무즈 해협이 완전히 멈췄습니다. 이란과 오만 사이 좁은 ...",
+            "videoId": "WuTT1vgHXBc",
+            "thumbnail": "https://i.ytimg.com/vi/WuTT1vgHXBc/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=WuTT1vgHXBc"
           },
           {
-            "title": "유가 상승 '악재' 되나?…증시 악영향 우려 / SBS",
-            "channel": "SBS 뉴스",
-            "description": "〈앵커〉 국제 유가는 이미 급등세를 보이고 있고, 주요국 증시들도 대체로 떨어졌습니다. 이란 공습 이후 오늘(3일) 처음 열리는 우리 ...",
-            "videoId": "_MTpkRdA9TU",
-            "thumbnail": "https://i.ytimg.com/vi/_MTpkRdA9TU/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=_MTpkRdA9TU"
-          }
-        ]
-      },
-      {
-        "keyword": "부동산",
-        "why": "집값과 대출 규제는 건설·은행·소비까지 연결돼요.",
-        "heat": 48,
-        "relatedStocks": [
-          {
-            "symbol": "000720.KS",
-            "name": "현대건설",
-            "changePct": -2.79,
-            "currency": "KRW",
-            "why": "부동산와 연결되는 종목이에요",
-            "price": 90700
-          },
-          {
-            "symbol": "105560.KS",
-            "name": "KB금융",
-            "changePct": -1.66,
-            "price": 142400,
-            "currency": "KRW",
-            "why": "부동산와 연결되는 종목이에요"
-          },
-          {
-            "symbol": "006360.KS",
-            "name": "GS건설",
-            "changePct": -0.78,
-            "currency": "KRW",
-            "why": "부동산와 연결되는 종목이에요",
-            "price": 31800
-          }
-        ],
-        "headlines": [
-          {
-            "title": "[부동산캘린더] 새해 첫주 디에이치 반포124 등 전국 2천83가구 청약",
-            "link": "https://www.yna.co.kr/view/AKR20261230162100003"
-          }
-        ],
-        "relatedVideos": [
-          {
-            "title": "디에이치반포124, 로또청약 30억 원으로 논란인 신축아파트 │분양가, 청약, 커뮤니티",
-            "channel": "수덕PD",
-            "description": "00:00 디에이치반포124 모델하우스 후기 02:42 반포디에이치클래스트였던 곳 05:08 디에이치반포124 커뮤니티 10:09 디에이치 ...",
-            "videoId": "IJeGKBb_QzA",
-            "thumbnail": "https://i.ytimg.com/vi/IJeGKBb_QzA/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=IJeGKBb_QzA"
-          },
-          {
-            "title": "디에이치 반포124 청약, 내가 당첨될 집엔 겨울 해가 몇 시간 들까?",
-            "channel": "위성임장",
-            "description": "디에이치 반포124 청약에는 일반분양 1801가구가 나오는데, 같은 84㎡에 층과 값까지 같아도 겨울에 햇빛이 드는 시간은 집마다 ...",
-            "videoId": "V1VX8egTEhI",
-            "thumbnail": "https://i.ytimg.com/vi/V1VX8egTEhI/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=V1VX8egTEhI"
-          },
-          {
-            "title": "【디에이치 반포124】청약분석,분양가,모집공고,특별공급,1주택자추첨,다자녀,신혼부부,생애최초,신생아,가점제/추첨제,평면도,단지배치도,동호수배치도,커뮤니티",
-            "channel": "월용이의 모모청약",
-            "description": "【단톡방개설】청약뉴스,무순위줍줍,정책변경 https://blog.naver.com/sunman30/224426005845 【멤버십】당첨도 시켜주고 매수 ...",
-            "videoId": "ICO3qA-JC2Y",
-            "thumbnail": "https://i.ytimg.com/vi/ICO3qA-JC2Y/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=ICO3qA-JC2Y"
-          }
-        ]
-      },
-      {
-        "keyword": "중국",
-        "why": "중국은 한국 수출의 큰 고객이라, 중국 뉴스는 반도체·화장품·철강에 닿아요.",
-        "heat": 48,
-        "relatedStocks": [
-          {
-            "symbol": "005930.KS",
-            "name": "삼성전자",
-            "changePct": -2.54,
-            "price": 176500,
-            "currency": "KRW"
-          },
-          {
-            "symbol": "090430.KS",
-            "name": "아모레퍼시픽",
-            "changePct": 1.43,
-            "currency": "KRW",
-            "why": "중국와 연결되는 종목이에요",
-            "price": 134500
-          },
-          {
-            "symbol": "051900.KS",
-            "name": "LG생활건강",
-            "changePct": -0.21,
-            "currency": "KRW",
-            "why": "중국와 연결되는 종목이에요",
-            "price": 238000
-          }
-        ],
-        "headlines": [
-          {
-            "title": "시진핑 \"부패는 당의 최대 위험\"…5중전회 연설문 공개",
-            "link": "https://www.yna.co.kr/view/AKR20270102035800009"
-          }
-        ],
-        "relatedVideos": [
-          {
-            "title": "숙청되는 시진핑 사람들, 군부 쿠데타 가능성은 / 이철 박사",
-            "channel": "와이스트릿 - 지식과 자산의 복리효과",
-            "description": "\"눈 건강, 두뇌 건강, 활력까지 한 번에!\" 와이즈 부스터 https://vo.la/fbnMRe 올해의 책! '내 인생을 바꾼 하루 한장' ...",
-            "videoId": "UzBjmbgVNiw",
-            "thumbnail": "https://i.ytimg.com/vi/UzBjmbgVNiw/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=UzBjmbgVNiw"
-          },
-          {
-            "title": "시진핑의 인민해방군 불신...부패의 악순환 #ytn #ytn실시간 #지금이뉴스",
-            "channel": "YTN",
-            "description": "저작권자(c) YTN 무단전재, 재배포 및 AI 데이터 활용 금지]",
-            "videoId": "7LHqA90yYV0",
-            "thumbnail": "https://i.ytimg.com/vi/7LHqA90yYV0/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=7LHqA90yYV0"
-          },
-          {
-            "title": "“시진핑의 최대 우군은 트럼프”",
-            "channel": "스픽스",
-            "description": "김종대 #시진핑 #트럼프 #미7함대 #남중국해.",
-            "videoId": "VuA8HQoaHUg",
-            "thumbnail": "https://i.ytimg.com/vi/VuA8HQoaHUg/hqdefault.jpg",
-            "url": "https://www.youtube.com/watch?v=VuA8HQoaHUg"
+            "title": "이란 봉쇄에 멈춘 유조선…호르무즈 긴장 고조 / 연합뉴스TV(YonhapnewsTV)",
+            "channel": "연합뉴스TV",
+            "description": "이란 #유조선 #호르무즈 ▣ 연합뉴스TV 다큐멘터리 전문 채널 '다큐디깅' 구독하기 https://www.youtube.com/@moneymove_TV ...",
+            "videoId": "Nn8YG8aL7jc",
+            "thumbnail": "https://i.ytimg.com/vi/Nn8YG8aL7jc/hqdefault.jpg",
+            "url": "https://www.youtube.com/watch?v=Nn8YG8aL7jc"
           }
         ]
       }
@@ -8161,44 +8115,54 @@
         "link": "https://www.google.com/search?q=%ED%98%84%EA%B8%88"
       },
       {
+        "keyword": "공명",
+        "traffic": "2만+",
+        "link": "https://www.google.com/search?q=%EA%B3%B5%EB%AA%85"
+      },
+      {
         "keyword": "서울역",
         "traffic": "2만+",
         "link": "https://www.google.com/search?q=%EC%84%9C%EC%9A%B8%EC%97%AD"
       },
       {
-        "keyword": "총학생회",
-        "traffic": "2만+",
-        "link": "https://www.google.com/search?q=%EC%B4%9D%ED%95%99%EC%83%9D%ED%9A%8C"
+        "keyword": "최정훈",
+        "traffic": "1만+",
+        "link": "https://www.google.com/search?q=%EC%B5%9C%EC%A0%95%ED%9B%88"
       },
       {
-        "keyword": "박보영",
+        "keyword": "보증금",
         "traffic": "1만+",
-        "link": "https://www.google.com/search?q=%EB%B0%95%EB%B3%B4%EC%98%81"
+        "link": "https://www.google.com/search?q=%EB%B3%B4%EC%A6%9D%EA%B8%88"
       },
       {
         "keyword": "임세령",
-        "traffic": "1만+",
+        "traffic": "2만+",
         "link": "https://www.google.com/search?q=%EC%9E%84%EC%84%B8%EB%A0%B9"
       },
       {
-        "keyword": "에스컬레이터",
-        "traffic": "1만+",
-        "link": "https://www.google.com/search?q=%EC%97%90%EC%8A%A4%EC%BB%AC%EB%A0%88%EC%9D%B4%ED%84%B0"
-      },
-      {
-        "keyword": "아버지",
-        "traffic": "1만+",
-        "link": "https://www.google.com/search?q=%EC%95%84%EB%B2%84%EC%A7%80"
-      },
-      {
-        "keyword": "군인",
+        "keyword": "우주소녀",
         "traffic": "5천+",
-        "link": "https://www.google.com/search?q=%EA%B5%B0%EC%9D%B8"
+        "link": "https://www.google.com/search?q=%EC%9A%B0%EC%A3%BC%EC%86%8C%EB%85%80"
+      },
+      {
+        "keyword": "자산",
+        "traffic": "5천+",
+        "link": "https://www.google.com/search?q=%EC%9E%90%EC%82%B0"
       },
       {
         "keyword": "최주환",
-        "traffic": "5천+",
+        "traffic": "1만+",
         "link": "https://www.google.com/search?q=%EC%B5%9C%EC%A3%BC%ED%99%98"
+      },
+      {
+        "keyword": "전기 자동차",
+        "traffic": "5천+",
+        "link": "https://www.google.com/search?q=%EC%A0%84%EA%B8%B0%20%EC%9E%90%EB%8F%99%EC%B0%A8"
+      },
+      {
+        "keyword": "불",
+        "traffic": "2천+",
+        "link": "https://www.google.com/search?q=%EB%B6%88"
       },
       {
         "keyword": "이승엽",
@@ -8206,9 +8170,9 @@
         "link": "https://www.google.com/search?q=%EC%9D%B4%EC%8A%B9%EC%97%BD"
       },
       {
-        "keyword": "우주소녀",
-        "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%EC%9A%B0%EC%A3%BC%EC%86%8C%EB%85%80"
+        "keyword": "아버지",
+        "traffic": "1만+",
+        "link": "https://www.google.com/search?q=%EC%95%84%EB%B2%84%EC%A7%80"
       },
       {
         "keyword": "동아일보",
@@ -8216,9 +8180,19 @@
         "link": "https://www.google.com/search?q=%EB%8F%99%EC%95%84%EC%9D%BC%EB%B3%B4"
       },
       {
-        "keyword": "엘니뇨",
+        "keyword": "비트코인",
+        "traffic": "1만+",
+        "link": "https://www.google.com/search?q=%EB%B9%84%ED%8A%B8%EC%BD%94%EC%9D%B8"
+      },
+      {
+        "keyword": "안세영",
         "traffic": "5천+",
-        "link": "https://www.google.com/search?q=%EC%97%98%EB%8B%88%EB%87%A8"
+        "link": "https://www.google.com/search?q=%EC%95%88%EC%84%B8%EC%98%81"
+      },
+      {
+        "keyword": "삼성 라이온즈",
+        "traffic": "5천+",
+        "link": "https://www.google.com/search?q=%EC%82%BC%EC%84%B1%20%EB%9D%BC%EC%9D%B4%EC%98%A8%EC%A6%88"
       },
       {
         "keyword": "리즈 유나이티드 대 에버턴",
@@ -8226,34 +8200,14 @@
         "link": "https://www.google.com/search?q=%EB%A6%AC%EC%A6%88%20%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C%20%EB%8C%80%20%EC%97%90%EB%B2%84%ED%84%B4"
       },
       {
-        "keyword": "자산",
-        "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%EC%9E%90%EC%82%B0"
-      },
-      {
-        "keyword": "붉은사막",
-        "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%EB%B6%89%EC%9D%80%EC%82%AC%EB%A7%89"
+        "keyword": "강원도민일보",
+        "traffic": "1천+",
+        "link": "https://www.google.com/search?q=%EA%B0%95%EC%9B%90%EB%8F%84%EB%AF%BC%EC%9D%BC%EB%B3%B4"
       },
       {
         "keyword": "종합병원",
         "traffic": "5천+",
         "link": "https://www.google.com/search?q=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90"
-      },
-      {
-        "keyword": "이란",
-        "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%EC%9D%B4%EB%9E%80"
-      },
-      {
-        "keyword": "전기 자동차",
-        "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%EC%A0%84%EA%B8%B0%20%EC%9E%90%EB%8F%99%EC%B0%A8"
-      },
-      {
-        "keyword": "삼성 라이온즈",
-        "traffic": "2천+",
-        "link": "https://www.google.com/search?q=%EC%82%BC%EC%84%B1%20%EB%9D%BC%EC%9D%B4%EC%98%A8%EC%A6%88"
       }
     ],
     "youtube": [
@@ -8276,13 +8230,13 @@
         "link": "https://www.youtube.com/watch?v=tHAlu85MvIc"
       },
       {
-        "title": "Mika Nakashima - 눈의 꽃[雪の華] 🎵\"저 가수 입니다🎤\" by 강남",
-        "keyword": "Mika Nakashima - 눈의 꽃[雪の華] 🎵\"저 가수 입니다🎤\" by 강남",
+        "title": "In Your Future",
+        "keyword": "In Your Future",
         "rank": 3,
-        "change": "+6",
-        "videoId": "R9MbxJD_CEU",
-        "thumbnail": "https://i.ytimg.com/vi/R9MbxJD_CEU/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=R9MbxJD_CEU"
+        "change": "NEW",
+        "videoId": "lzpa0-e1pP8",
+        "thumbnail": "https://i.ytimg.com/vi/lzpa0-e1pP8/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=lzpa0-e1pP8"
       },
       {
         "title": "기네스북 라이즈 [괴물컵]",
@@ -8294,13 +8248,13 @@
         "link": "https://www.youtube.com/watch?v=BzR0rIlBYQg"
       },
       {
-        "title": "Hide Me",
-        "keyword": "Hide Me",
+        "title": "Mika Nakashima - 눈의 꽃[雪の華] 🎵\"저 가수 입니다🎤\" by 강남",
+        "keyword": "Mika Nakashima - 눈의 꽃[雪の華] 🎵\"저 가수 입니다🎤\" by 강남",
         "rank": 5,
-        "change": "-4",
-        "videoId": "p2SSl_SPt1I",
-        "thumbnail": "https://i.ytimg.com/vi/p2SSl_SPt1I/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=p2SSl_SPt1I"
+        "change": "+2",
+        "videoId": "R9MbxJD_CEU",
+        "thumbnail": "https://i.ytimg.com/vi/R9MbxJD_CEU/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=R9MbxJD_CEU"
       },
       {
         "title": "The last elevator residents",
@@ -8312,13 +8266,13 @@
         "link": "https://www.youtube.com/watch?v=ZZImh_8EM88"
       },
       {
-        "title": "Beyond",
-        "keyword": "Beyond",
+        "title": "Hide Me",
+        "keyword": "Hide Me",
         "rank": 7,
-        "change": "-4",
-        "videoId": "s3Ht5X4EQIA",
-        "thumbnail": "https://i.ytimg.com/vi/s3Ht5X4EQIA/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=s3Ht5X4EQIA"
+        "change": "-6",
+        "videoId": "p2SSl_SPt1I",
+        "thumbnail": "https://i.ytimg.com/vi/p2SSl_SPt1I/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=p2SSl_SPt1I"
       },
       {
         "title": "총 500만원 투자 받은 마크 하코런",
@@ -8351,55 +8305,55 @@
         "title": "I learned about love",
         "keyword": "I learned about love",
         "rank": 11,
-        "change": "+6",
+        "change": "=",
         "videoId": "31qpbscfNLw",
         "thumbnail": "https://i.ytimg.com/vi/31qpbscfNLw/hqdefault.jpg",
         "link": "https://www.youtube.com/watch?v=31qpbscfNLw"
       },
       {
+        "title": "The last Elevator live nightmare💀💀 ///new horror game👻👻",
+        "keyword": "The last Elevator live nightmare💀💀 ///new horror game👻👻",
+        "rank": 12,
+        "change": "NEW",
+        "videoId": "5zF36e2I4DE",
+        "thumbnail": "https://i.ytimg.com/vi/5zF36e2I4DE/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=5zF36e2I4DE"
+      },
+      {
+        "title": "‘잔나비 - 주저하는 연인들을 위해’ Cover by WINTER",
+        "keyword": "‘잔나비 - 주저하는 연인들을 위해’ Cover by WINTER",
+        "rank": 13,
+        "change": "+6",
+        "videoId": "pKXURq9SpvM",
+        "thumbnail": "https://i.ytimg.com/vi/pKXURq9SpvM/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=pKXURq9SpvM"
+      },
+      {
         "title": "[ 불도그 LIVE 생방송 1/1 ] 리니지m + 리니지 클래식 한국복귀 새해복많이 받으세요~!",
         "keyword": "[ 불도그 LIVE 생방송 1/1 ] 리니지m + 리니지 클래식 한국복귀 새해복많이 받으세요~!",
-        "rank": 12,
+        "rank": 14,
         "change": "NEW",
         "videoId": "m8HfcU4AS2g",
         "thumbnail": "https://i.ytimg.com/vi/m8HfcU4AS2g/hqdefault.jpg",
         "link": "https://www.youtube.com/watch?v=m8HfcU4AS2g"
       },
       {
-        "title": "‘잔나비 - 주저하는 연인들을 위해’ Cover by WINTER",
-        "keyword": "‘잔나비 - 주저하는 연인들을 위해’ Cover by WINTER",
-        "rank": 13,
-        "change": "+16",
-        "videoId": "pKXURq9SpvM",
-        "thumbnail": "https://i.ytimg.com/vi/pKXURq9SpvM/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=pKXURq9SpvM"
-      },
-      {
-        "title": "날 막지마요",
-        "keyword": "날 막지마요",
-        "rank": 14,
-        "change": "-10",
-        "videoId": "UYJgD8M9IwY",
-        "thumbnail": "https://i.ytimg.com/vi/UYJgD8M9IwY/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=UYJgD8M9IwY"
-      },
-      {
-        "title": "Because I Will",
-        "keyword": "Because I Will",
+        "title": "Beyond",
+        "keyword": "Beyond",
         "rank": 15,
-        "change": "-10",
-        "videoId": "QVGUKYKZcE4",
-        "thumbnail": "https://i.ytimg.com/vi/QVGUKYKZcE4/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=QVGUKYKZcE4"
+        "change": "-12",
+        "videoId": "s3Ht5X4EQIA",
+        "thumbnail": "https://i.ytimg.com/vi/s3Ht5X4EQIA/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=s3Ht5X4EQIA"
       },
       {
-        "title": "[빅보스 1. 1 ] 리니지M :각성 뚤어봅시다.!!!",
-        "keyword": "[빅보스 1. 1 ] 리니지M :각성 뚤어봅시다.!!!",
+        "title": "*121,718*개의 포도로 와인 만들고 탈출하는 게임",
+        "keyword": "*121,718*개의 포도로 와인 만들고 탈출하는 게임",
         "rank": 16,
         "change": "NEW",
-        "videoId": "WeNv5CWzWQE",
-        "thumbnail": "https://i.ytimg.com/vi/WeNv5CWzWQE/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=WeNv5CWzWQE"
+        "videoId": "o2gGekUSXMQ",
+        "thumbnail": "https://i.ytimg.com/vi/o2gGekUSXMQ/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=o2gGekUSXMQ"
       },
       {
         "title": "Non-stop",
@@ -8411,38 +8365,38 @@
         "link": "https://www.youtube.com/watch?v=PsQ-JUE9cSY"
       },
       {
-        "title": "분산투자의 중요성을 깨달았습니다 [팡이요, 메이플스토리]",
-        "keyword": "분산투자의 중요성을 깨달았습니다 [팡이요, 메이플스토리]",
-        "rank": 18,
-        "change": "NEW",
-        "videoId": "r_fufUgOhuI",
-        "thumbnail": "https://i.ytimg.com/vi/r_fufUgOhuI/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=r_fufUgOhuI"
-      },
-      {
-        "title": "While Not",
-        "keyword": "While Not",
-        "rank": 19,
-        "change": "-12",
-        "videoId": "CMnSypIAVKA",
-        "thumbnail": "https://i.ytimg.com/vi/CMnSypIAVKA/hqdefault.jpg",
-        "link": "https://www.youtube.com/watch?v=CMnSypIAVKA"
-      },
-      {
         "title": "미쳐버린 퀄리티로 돌아온 잠뜰 TV 카드 게임",
         "keyword": "미쳐버린 퀄리티로 돌아온 잠뜰 TV 카드 게임",
-        "rank": 20,
+        "rank": 18,
         "change": "NEW",
         "videoId": "LOlce_W09Zw",
         "thumbnail": "https://i.ytimg.com/vi/LOlce_W09Zw/hqdefault.jpg",
         "link": "https://www.youtube.com/watch?v=LOlce_W09Zw"
+      },
+      {
+        "title": "Because I Will",
+        "keyword": "Because I Will",
+        "rank": 19,
+        "change": "-14",
+        "videoId": "QVGUKYKZcE4",
+        "thumbnail": "https://i.ytimg.com/vi/QVGUKYKZcE4/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=QVGUKYKZcE4"
+      },
+      {
+        "title": "분산투자의 중요성을 깨달았습니다 [팡이요, 메이플스토리]",
+        "keyword": "분산투자의 중요성을 깨달았습니다 [팡이요, 메이플스토리]",
+        "rank": 20,
+        "change": "NEW",
+        "videoId": "r_fufUgOhuI",
+        "thumbnail": "https://i.ytimg.com/vi/r_fufUgOhuI/hqdefault.jpg",
+        "link": "https://www.youtube.com/watch?v=r_fufUgOhuI"
       }
     ],
     "source": {
       "google": "trends-page",
       "youtube": "kworb-kr"
     },
-    "generatedAt": "2027-01-02T03:29:26.295Z"
+    "generatedAt": "2027-01-02T06:22:42.904Z"
   },
   "investorFlow": {
     "date": "2026-12-30",
@@ -30810,7 +30764,7 @@
           {
             "symbol": "207940.KS",
             "name": "삼성바이오로직스",
-            "score": 89,
+            "score": 85,
             "price": 1588000
           },
           {
@@ -30932,7 +30886,7 @@
           {
             "symbol": "TSLA",
             "name": "테슬라",
-            "score": 64,
+            "score": 65,
             "price": 390
           },
           {
@@ -31052,6 +31006,12 @@
         ],
         "krEtfs": [
           {
+            "symbol": "114800.KS",
+            "name": "KODEX 인버스",
+            "score": 85,
+            "price": 1253
+          },
+          {
             "symbol": "305540.KS",
             "name": "TIGER 2차전지TOP10",
             "score": 82,
@@ -31068,12 +31028,6 @@
             "name": "KODEX 코스닥150",
             "score": 73,
             "price": 12595
-          },
-          {
-            "symbol": "114800.KS",
-            "name": "KODEX 인버스",
-            "score": 66,
-            "price": 1253
           },
           {
             "symbol": "157450.KS",
@@ -31174,16 +31128,16 @@
         ],
         "usEtfs": [
           {
-            "symbol": "IBIT",
-            "name": "iShares Bitcoin Trust",
-            "score": 68,
-            "price": 28
-          },
-          {
             "symbol": "GLD",
             "name": "SPDR Gold",
-            "score": 64,
+            "score": 85,
             "price": 327
+          },
+          {
+            "symbol": "IBIT",
+            "name": "iShares Bitcoin Trust",
+            "score": 75,
+            "price": 28
           },
           {
             "symbol": "TLT",
